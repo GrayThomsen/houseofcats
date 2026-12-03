@@ -8,11 +8,10 @@ _psql user & database owner is houseofcats._
 ```
 | Credential | Value       |
 | ---------- | ----------- |
-| Host       | postgres    |
+| Host       | localhost   |
 | Port       | 5432        |
 | Username   | houseofcats |
 | Password   | pawsword    |
 | Database   | houseofcats |
 ```
 
-<!-- is postgres the host? -->
