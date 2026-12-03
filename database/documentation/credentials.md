@@ -1,6 +1,7 @@
 # Database Credentials
 
-Here you will find the necessary credentials to access the database.
+Here you will find the necessary credentials to access the database. <br>
+_psql user & database owner is houseofcats._
 
 ## Credentials
 
@@ -13,4 +14,5 @@ Here you will find the necessary credentials to access the database.
 | Password   | pawsword    |
 | Database   | houseofcats |
 ```
+
 <!-- is postgres the host? -->
