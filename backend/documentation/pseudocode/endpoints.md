@@ -1,0 +1,1 @@
+<!-- temporary endpoints pseudocode documentation -->
