@@ -11,6 +11,7 @@ A comprehensive list of tools and resources we used for design, development, and
 - [Trello](https://trello.com/) for project management and task tracking
 - [Adobe Suite](https://www.adobe.com/) for design and additional creative work
 - [Visual Studio Code](https://code.visualstudio.com/) for code editing and development
+- [REACT]
 - [GitHub](https://github.com/) for version control and collaboration
 - [DataGrip](https://www.jetbrains.com/datagrip/) for database management (our dbms)
 - [Bruno](https://bruno.com/) for testing fetch requests
