@@ -1,0 +1,16 @@
+info:
+  name: get rescue health journal
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: "{{localhost}}/rescues/1/health"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
