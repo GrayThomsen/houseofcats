@@ -4,6 +4,6 @@
   "private": true,
   "scripts": {
     "full-install": "npm install --prefix frontend && npm install --prefix backend",
-    "fi": "npm run full-install"
+    "fi": "npm run full-install && echo 'Frontend & Backend for houseofcats installed'"
   }
 }
