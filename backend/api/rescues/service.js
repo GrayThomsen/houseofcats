@@ -5,38 +5,53 @@ import createRescueDogSchema from "../../dto/rescue_schemas/createRescueDog.dto.
 import createRescueFishSchema from "../../dto/rescue_schemas/createRescueFish.dto.js";
 import createRescueRodentSchema from "../../dto/rescue_schemas/createRescueRodent.dto.js";
 
-const expansionTypes = new Map([
-  ["cat", {
-    names: ["cat", "kat"],
-    schema: createRescueCatSchema.omit({fk_rescue_id: true}),
-  }],
-  ["dog", {
-    names: ["dog", "hund"],
-    schema: createRescueDogSchema.omit({fk_rescue_id: true}),
-  }],
-  ["rodent", {
-    names: ["rodent", "gnaver"],
-    schema: createRescueRodentSchema.omit({fk_rescue_id: true}),
-  }],
-  ["fish", {
-    names: ["fish", "fisk"],
-    schema: createRescueFishSchema.omit({fk_rescue_id: true}),
-  }],
-  ["bird", {
-    names: ["bird", "fugl"],
-    schema: createRescueBirdSchema.omit({fk_rescue_id: true}),
-  }],
+const subTypes = new Map([
+  [
+    "cat",
+    {
+      names: ["cat", "kat"],
+      schema: createRescueCatSchema.omit({fk_rescue_id: true}),
+    },
+  ],
+  [
+    "dog",
+    {
+      names: ["dog", "hund"],
+      schema: createRescueDogSchema.omit({fk_rescue_id: true}),
+    },
+  ],
+  [
+    "rodent",
+    {
+      names: ["rodent", "gnaver"],
+      schema: createRescueRodentSchema.omit({fk_rescue_id: true}),
+    },
+  ],
+  [
+    "fish",
+    {
+      names: ["fish", "fisk"],
+      schema: createRescueFishSchema.omit({fk_rescue_id: true}),
+    },
+  ],
+  [
+    "bird",
+    {
+      names: ["bird", "fugl"],
+      schema: createRescueBirdSchema.omit({fk_rescue_id: true}),
+    },
+  ],
 ]);
 
 const getExpansionType = (speciesName) => {
   const normalizedName = speciesName.toLocaleLowerCase();
 
-  return [...expansionTypes.entries()].find(([, expansion]) =>
+  return [...subTypes.entries()].find(([, expansion]) =>
     expansion.names.includes(normalizedName),
   );
 };
 
-const expansionFields = [
+const subTypeFields = [
   "chipped",
   "grooming",
   "outdoor",
@@ -54,13 +69,13 @@ export const getRescueById = async (id) => {
 
 export const createRescue = async (rescueData) => {
   if (rescueData.fk_race_id === null) {
-    const providedExpansionField = expansionFields.find((field) =>
+    const providedSupTypeField = subTypeFields.find((field) =>
       Object.hasOwn(rescueData, field),
     );
 
-    if (providedExpansionField) {
+    if (providedSupTypeField) {
       const error = new Error(
-        `Expanded rescue field "${providedExpansionField}" requires a race`,
+        `Expanded rescue field "${providedSupTypeField}" requires a race`,
       );
       error.statusCode = 400;
       throw error;
@@ -82,13 +97,13 @@ export const createRescue = async (rescueData) => {
   const expansionEntry = getExpansionType(speciesName);
 
   if (!expansionEntry) {
-    const providedExpansionField = expansionFields.find((field) =>
+    const providedSubTypeField = subTypeFields.find((field) =>
       Object.hasOwn(rescueData, field),
     );
 
-    if (providedExpansionField) {
+    if (providedSubTypeField) {
       const error = new Error(
-        `Expanded rescue field "${providedExpansionField}" is not valid for species "${speciesName}"`,
+        `Expanded rescue field "${providedSubTypeField}" is not valid for species "${speciesName}"`,
       );
       error.statusCode = 400;
       throw error;
@@ -97,9 +112,9 @@ export const createRescue = async (rescueData) => {
     return rescuesRepository.createRescue(rescueData);
   }
 
-  const [type, expansion] = expansionEntry;
-  const schemaFields = Object.keys(expansion.schema.shape);
-  const invalidField = expansionFields.find(
+  const [type, subType] = expansionEntry;
+  const schemaFields = Object.keys(subType.schema.shape);
+  const invalidField = subTypeFields.find(
     (field) =>
       !schemaFields.includes(field) && Object.hasOwn(rescueData, field),
   );
@@ -112,13 +127,13 @@ export const createRescue = async (rescueData) => {
     throw error;
   }
 
-  const expansionData = Object.fromEntries(
+  const subTypeData = Object.fromEntries(
     schemaFields.map((field) => [field, rescueData[field]]),
   );
 
   let validatedExpansionData;
   try {
-    validatedExpansionData = await expansion.schema.parseAsync(expansionData);
+    validatedExpansionData = await subType.schema.parseAsync(subTypeData);
   } catch (error) {
     error.statusCode = 400;
     throw error;
