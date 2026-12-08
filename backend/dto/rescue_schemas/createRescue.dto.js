@@ -18,6 +18,11 @@ export const createRescueSchema = z.strictObject({
   fk_location_id: z.number().int().positive(),
   fk_status_id: z.number().int().positive(),
   notes: z.string().nullable(),
+  chipped: z.boolean().optional(),
+  grooming: z.boolean().optional(),
+  outdoor: z.boolean().optional(),
+  activity_level: z.string().trim().min(1).max(50).optional(),
+  living_space: z.string().trim().min(1).max(30).optional(),
 });
 
 export default createRescueSchema;

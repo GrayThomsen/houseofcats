@@ -1,10 +1,5 @@
 import * as rescuesServices from "./service.js";
 import createRescueSchema from "../../dto/rescue_schemas/createRescue.dto.js";
-import createRescueDogSchema from "../../dto/rescue_schemas/createRescueDog.dto.js";
-import createRescueCatSchema from "../../dto/rescue_schemas/createRescueCat.dto.js";
-import createRescueRodentSchema from "../../dto/rescue_schemas/createRescueRodent.dto.js";
-import createRescueFishSchema from "../../dto/rescue_schemas/createRescueFish.dto.js";
-import createRescueBirdSchema from "../../dto/rescue_schemas/createRescueBird.dto.js";
 
 //* Controller functions for checks and ballances with the data that is trying to reach the database.
 export const getAllRescues = async (req, res) => {
@@ -20,7 +15,7 @@ export const getAllRescues = async (req, res) => {
 };
 
 export const getRescueById = async (req, res) => {
-  const { id } = req.params;
+  const {id} = req.params;
   const rescue = await rescuesServices.getRescueById(id);
 
   if (!rescue) {
@@ -30,4 +25,19 @@ export const getRescueById = async (req, res) => {
   }
 
   res.status(200).json(rescue);
+};
+
+export const createRescue = async (req, res) => {
+  const {body} = req;
+  let rescueData;
+
+  try {
+    rescueData = await createRescueSchema.parseAsync(body);
+  } catch (error) {
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const newRescue = await rescuesServices.createRescue(rescueData);
+  res.status(201).json(newRescue);
 };

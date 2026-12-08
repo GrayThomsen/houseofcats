@@ -1,5 +1,5 @@
 import express from "express";
-import {getAllRescues, getRescueById} from "./controller.js";
+import {createRescue, getAllRescues, getRescueById} from "./controller.js";
 
 const router = express.Router();
 
@@ -9,7 +9,7 @@ const notImplemented = (req, res) => {
 };
 //* Structured in order of CRUD
 // Create
-router.post("/rescues", notImplemented);
+router.post("/rescues", createRescue);
 
 // Read
 router.get("/rescues", getAllRescues);
