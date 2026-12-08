@@ -22,7 +22,7 @@ export const getSpeciesByRaceId = async (raceId) => {
   return result.rows[0]?.name;
 };
 
-const createRescueExpansion = async (client, type, rescueId, data) => {
+const createRescueSubType = async (client, type, rescueId, data) => {
   const inserts = {
     cat: {
       text: /* SQL */ `INSERT INTO rescue_cats
@@ -76,7 +76,7 @@ const createRescueExpansion = async (client, type, rescueId, data) => {
   return result.rows[0];
 };
 
-export const createRescue = async (rescueData, expansion) => {
+export const createRescue = async (rescueData, subType) => {
   const client = await pool.connect();
 
   try {
@@ -127,17 +127,12 @@ export const createRescue = async (rescueData, expansion) => {
     );
 
     const rescue = result.rows[0];
-    const expansionData = expansion
-      ? await createRescueExpansion(
-          client,
-          expansion.type,
-          rescue.id,
-          expansion.data,
-        )
+    const subTypeData = subType
+      ? await createRescueSubType(client, subType.type, rescue.id, subType.data)
       : {};
 
     await client.query("COMMIT");
-    return {...rescue, ...expansionData};
+    return {...rescue, ...subTypeData};
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;
