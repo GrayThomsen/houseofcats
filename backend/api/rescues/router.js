@@ -1,13 +1,16 @@
 import express from "express";
-import * as rescuesController from ".controller.js";
+import {getAllRescues} from "./controller.js";
 
 const router = express.Router();
 
-// Ordered by CRUD areas
-
-router.post("/rescues", rescuesController.createRescue);
-router.get("/rescues", rescuesController.getAllRescues);
-router.put("/rescues", rescuesController.updateRescue);
-router.delete("/rescues", rescuesController.deleteRescue);
+//TODO: Just made to not get errors, while not having finished api-journeys
+const notImplemented = (req, res) => {
+  res.status(501).json({error: "Rescue endpoint not implemented"});
+};
+// Structured in order of CRUD
+router.post("/rescues", notImplemented);
+router.get("/rescues", getAllRescues);
+router.put("/rescues/:id", notImplemented);
+router.delete("/rescues/:id", notImplemented);
 
 export default router;
