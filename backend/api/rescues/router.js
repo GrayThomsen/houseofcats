@@ -1,5 +1,5 @@
 import express from "express";
-import {getAllRescues} from "./controller.js";
+import {getAllRescues, getRescueById} from "./controller.js";
 
 const router = express.Router();
 
@@ -7,10 +7,18 @@ const router = express.Router();
 const notImplemented = (req, res) => {
   res.status(501).json({error: "Rescue endpoint not implemented"});
 };
-// Structured in order of CRUD
+//* Structured in order of CRUD
+// Create
 router.post("/rescues", notImplemented);
+
+// Read
 router.get("/rescues", getAllRescues);
+router.get("/rescues/:id", getRescueById);
+
+// Update
 router.put("/rescues/:id", notImplemented);
+
+// Delete
 router.delete("/rescues/:id", notImplemented);
 
 export default router;

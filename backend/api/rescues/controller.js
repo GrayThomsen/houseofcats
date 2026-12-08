@@ -4,7 +4,7 @@ import createRescueDogSchema from "../../dto/rescue_schemas/createRescueDog.dto.
 import createRescueCatSchema from "../../dto/rescue_schemas/createRescueCat.dto.js";
 import createRescueRodentSchema from "../../dto/rescue_schemas/createRescueRodent.dto.js";
 import createRescueFishSchema from "../../dto/rescue_schemas/createRescueFish.dto.js";
-import createRescueBidSchema from "../../dto/rescue_schemas/createRescueBird.dto.js";
+import createRescueBirdSchema from "../../dto/rescue_schemas/createRescueBird.dto.js";
 
 //* Controller functions for checks and ballances with the data that is trying to reach the database.
 export const getAllRescues = async (req, res) => {
@@ -17,4 +17,17 @@ export const getAllRescues = async (req, res) => {
   }
 
   res.status(200).json(allRescues);
+};
+
+export const getRescueById = async (req, res) => {
+  const { id } = req.params;
+  const rescue = await rescuesServices.getRescueById(id);
+
+  if (!rescue) {
+    const error = new Error("Rescue not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  res.status(200).json(rescue);
 };
