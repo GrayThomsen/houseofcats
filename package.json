@@ -1,0 +1,9 @@
+{
+  "name": "houseofcats",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "full-install": "npm install --prefix frontend && npm install --prefix backend",
+    "fi": "npm run full-install && echo 'Frontend & Backend for houseofcats installed'"
+  }
+}
