@@ -12,7 +12,7 @@ export default (err, req, res, next) => {
   });
 };
 
-//* How it would have looked, if not for the use of variable status code.
+//* How it would have looked, if not for the use of variable status code that we have imported.
 // export default (err, req, res, next) => {
 //   let error = "";
 //   if (err.statusCode === 404) {
