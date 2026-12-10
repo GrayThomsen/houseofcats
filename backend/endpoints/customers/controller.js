@@ -26,3 +26,12 @@ export const getCustomerById = async (req, res) => {
   }
   return res.status(200).json(single.rows[0]);
 };
+
+export const deleteCustomer = async (req, res) => {
+  const id = req.params.id;
+  const single = await repository.deleteCustomer(id);
+
+  //TODO: send error if there isnt any customer with chosen id
+  // "no customer with chosen id"
+  return res.status(200).json(single, "customer succesfully deleted");
+};

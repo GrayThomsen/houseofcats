@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{localhost}}/customers/6"
+  url: "{{localhost}}/customers/8"
   auth: inherit
 
 settings:

@@ -22,10 +22,15 @@ export const createCustomer = async (customer) => {
     [address.street, address.house_number, address.floor ?? null, address.door ?? null, address.post_code, address.city, address.country, customer.first_name, customer.last_name, customer.phone_number, customer.email, customer.birthday_date],
   );
 
-  return data.rows[0];
+  return data.rows;
 };
 
 export const getCustomerById = async (id) => {
   const data = await pool.query(`SELECT * FROM customers WHERE id = $1`, [id]);
-  return data;
+  return data.rows;
+};
+
+export const deleteCustomer = async (id) => {
+  const data = await pool.query(`DELETE FROM customers WHERE id = $1  RETURNING *`, [id]);
+  return data.rows;
 };
