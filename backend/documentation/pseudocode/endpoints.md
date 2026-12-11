@@ -18,6 +18,44 @@ species-specific fields are required. The relevant schemas are in
 `dto/rescue_schemas/`. Other species and a null race do not accept those fields.
 Reads and writes include the applicable species-specific fields in the response.
 
-To run the rescue integration test, configure the backend database connection
-and run `node --test api/rescues/rescues.test.js` from the backend directory.
-The test uses temporary tables on one connection and does not change application data.
+# Reference data and health visits
+
+The `/species`, `/races`, `/vaccines`, `/statuses`, and `/health-visits`
+collections each support `POST`, `GET` (list), `GET /:id`, `PUT /:id` (complete
+replacement), and `DELETE /:id`. Lists return arrays; `?search=text` searches
+the name or title (and also the note for health visits), using case-insensitive
+literal substring matching. For health visits, `?rescue_id=1` filters by rescue.
+Missing records return 404, invalid input or references return 400, and deleting
+a referenced record returns 409. Successful deletes return 204.
+
+POST and PUT bodies:
+
+- Species: `{"name":"Cat"}`
+- Race: `{"name":"Maine Coon","fk_species_id":1}`
+- Vaccine: `{"title":"Rabies","made_for_fk_species":1}` (`title` may be null)
+- Adoption status: `{"title":"Available"}`
+- Health visit: `{"fk_rescue_id":1,"created_date":"2026-12-01T10:30:00","title":"Checkup","note":null,"updated_date":null}`
+
+Health visit `fk_rescue_id` and `updated_date` may be null. Timestamps are local,
+without a time zone, matching the database's `timestamp without time zone` type;
+use ISO format with seconds and optional fractional seconds, without `Z` or an
+offset. All listed body fields are required, including nullable fields.
+
+Changing a species name or moving a race to another species returns 409 while
+rescues use that classification. A race's name can still be changed.
+
+Vaccines administered during a visit are managed via:
+
+- `GET /health-visits/:id/vaccines`: list vaccines, or 404 for a missing visit.
+- `POST /health-visits/:id/vaccines`: link `{"fk_vaccine_id":1}`; returns 201,
+  400 for a missing referenced record, or 409 for a duplicate.
+- `DELETE /health-visits/:id/vaccines/:vaccineId`: remove a link; returns 204
+  or 404 if the link does not exist.
+
+These links record what was given; vaccine species is not enforced against the
+rescue. A vaccine or visit with links cannot be deleted until links are removed.
+
+To run the integration test, configure the backend database connection and run
+`node --test api/reference_data/reference_data.test.js` from the backend
+directory. It uses temporary tables on one connection and does not change
+application data.

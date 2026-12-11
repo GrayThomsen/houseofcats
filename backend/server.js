@@ -1,5 +1,7 @@
 import express from "express";
 import rescuesRouter from "./api/rescues/router.js";
+import referenceDataRouter from "./api/reference_data/router.js";
+import healthVisitsRouter from "./api/health_visits/router.js";
 import errorHandler from "./errors/errorhandler.js";
 
 const app = express();
@@ -11,6 +13,8 @@ app.get("/", (req, res) => {
 });
 
 app.use(rescuesRouter);
+app.use(referenceDataRouter);
+app.use(healthVisitsRouter);
 app.use(errorHandler);
 
 app.listen(3000, () => {

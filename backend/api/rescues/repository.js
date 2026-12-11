@@ -38,14 +38,16 @@ export const getRescueById = async (id) => {
   return result.rows[0] ? flattenRescue(result.rows[0]) : undefined;
 };
 
-export const getSpeciesByRaceId = async (raceId) => {
-  const result = await pool.query(
-    /* SQL */
-    `SELECT species.name
-     FROM races
-     JOIN species ON species.id = races.fk_species_id
-     WHERE races.id = $1`,
+export const getSpeciesByRaceId = async (raceId, client) => {
+  const race = await client.query(
+    "SELECT fk_species_id FROM races WHERE id = $1 FOR SHARE",
     [raceId],
+  );
+  if (!race.rows[0]) return undefined;
+  const result = await client.query(
+    /* SQL */
+    "SELECT name FROM species WHERE id = $1 FOR SHARE",
+    [race.rows[0].fk_species_id],
   );
   return result.rows[0]?.name;
 };
@@ -117,11 +119,12 @@ const rescueValues = (rescueData) => columns.map((column) =>
     : rescueData[column],
 );
 
-const writeRescue = async (rescueData, subType, id) => {
+const writeRescue = async (rescueData, validateSubType, id) => {
   const client = await pool.connect();
 
   try {
     await client.query("BEGIN");
+    const subType = await validateSubType(rescueData, client);
 
     const values = rescueValues(rescueData);
     const result = id === undefined
@@ -166,11 +169,11 @@ const writeRescue = async (rescueData, subType, id) => {
   }
 };
 
-export const createRescue = (rescueData, subType) =>
-  writeRescue(rescueData, subType);
+export const createRescue = (rescueData, validateSubType) =>
+  writeRescue(rescueData, validateSubType);
 
-export const updateRescue = (id, rescueData, subType) =>
-  writeRescue(rescueData, subType, id);
+export const updateRescue = (id, rescueData, validateSubType) =>
+  writeRescue(rescueData, validateSubType, id);
 
 export const deleteRescue = async (id) => {
   try {

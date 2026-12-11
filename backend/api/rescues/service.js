@@ -67,7 +67,7 @@ export const getRescueById = async (id) => {
   return rescuesRepository.getRescueById(id);
 };
 
-const validateSubType = async (rescueData) => {
+const validateSubType = async (rescueData, client) => {
   if (rescueData.fk_race_id === null) {
     const providedSupTypeField = subTypeFields.find((field) =>
       Object.hasOwn(rescueData, field),
@@ -86,6 +86,7 @@ const validateSubType = async (rescueData) => {
 
   const speciesName = await rescuesRepository.getSpeciesByRaceId(
     rescueData.fk_race_id,
+    client,
   );
 
   if (!speciesName) {
@@ -143,13 +144,11 @@ const validateSubType = async (rescueData) => {
 };
 
 export const createRescue = async (rescueData) => {
-  const subType = await validateSubType(rescueData);
-  return rescuesRepository.createRescue(rescueData, subType);
+  return rescuesRepository.createRescue(rescueData, validateSubType);
 };
 
 export const updateRescue = async (id, rescueData) => {
-  const subType = await validateSubType(rescueData);
-  return rescuesRepository.updateRescue(id, rescueData, subType);
+  return rescuesRepository.updateRescue(id, rescueData, validateSubType);
 };
 
 export const deleteRescue = async (id) => {
