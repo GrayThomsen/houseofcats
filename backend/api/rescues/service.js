@@ -59,15 +59,15 @@ const subTypeFields = [
   "living_space",
 ];
 
-export const getAllRescues = async () => {
-  return rescuesRepository.getAllRescues();
+export const getAllRescues = async (search) => {
+  return rescuesRepository.getAllRescues(search);
 };
 
 export const getRescueById = async (id) => {
   return rescuesRepository.getRescueById(id);
 };
 
-export const createRescue = async (rescueData) => {
+const validateSubType = async (rescueData) => {
   if (rescueData.fk_race_id === null) {
     const providedSupTypeField = subTypeFields.find((field) =>
       Object.hasOwn(rescueData, field),
@@ -81,7 +81,7 @@ export const createRescue = async (rescueData) => {
       throw error;
     }
 
-    return rescuesRepository.createRescue(rescueData);
+    return undefined;
   }
 
   const speciesName = await rescuesRepository.getSpeciesByRaceId(
@@ -109,7 +109,7 @@ export const createRescue = async (rescueData) => {
       throw error;
     }
 
-    return rescuesRepository.createRescue(rescueData);
+    return undefined;
   }
 
   const [type, subType] = expansionEntry;
@@ -139,8 +139,19 @@ export const createRescue = async (rescueData) => {
     throw error;
   }
 
-  return rescuesRepository.createRescue(rescueData, {
-    type,
-    data: validatedExpansionData,
-  });
+  return {type, data: validatedExpansionData};
+};
+
+export const createRescue = async (rescueData) => {
+  const subType = await validateSubType(rescueData);
+  return rescuesRepository.createRescue(rescueData, subType);
+};
+
+export const updateRescue = async (id, rescueData) => {
+  const subType = await validateSubType(rescueData);
+  return rescuesRepository.updateRescue(id, rescueData, subType);
+};
+
+export const deleteRescue = async (id) => {
+  return rescuesRepository.deleteRescue(id);
 };

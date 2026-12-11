@@ -1,13 +1,41 @@
 import {pool} from "../../db.js";
 
-export const getAllRescues = async () => {
-  const result = await pool.query("SELECT * FROM rescues");
-  return result.rows;
+const rescueSelect = /* SQL */ `
+  SELECT r.*, COALESCE(
+    to_jsonb(c) - 'fk_rescue_id',
+    to_jsonb(d) - 'fk_rescue_id',
+    to_jsonb(rod) - 'fk_rescue_id',
+    to_jsonb(f) - 'fk_rescue_id',
+    to_jsonb(b) - 'fk_rescue_id',
+    '{}'::jsonb
+  ) AS subtype
+  FROM rescues r
+  LEFT JOIN rescue_cats c ON c.fk_rescue_id = r.id
+  LEFT JOIN rescue_dogs d ON d.fk_rescue_id = r.id
+  LEFT JOIN rescue_rodents rod ON rod.fk_rescue_id = r.id
+  LEFT JOIN rescue_fish f ON f.fk_rescue_id = r.id
+  LEFT JOIN rescue_birds b ON b.fk_rescue_id = r.id
+  LEFT JOIN races ON races.id = r.fk_race_id
+  LEFT JOIN species ON species.id = races.fk_species_id`;
+
+const flattenRescue = ({subtype, ...rescue}) => ({...rescue, ...subtype});
+
+export const getAllRescues = async (search) => {
+  const result = await pool.query(
+    `${rescueSelect}
+     WHERE $1::text IS NULL OR EXISTS (
+       SELECT 1 FROM unnest(ARRAY[r.name, r.sex, r.color, r.notes, races.name, species.name]) AS field
+       WHERE strpos(lower(field), lower($1)) > 0
+     )
+     ORDER BY r.id`,
+    [search === undefined || search === "" ? null : search],
+  );
+  return result.rows.map(flattenRescue);
 };
 
 export const getRescueById = async (id) => {
-  const result = await pool.query("SELECT * FROM rescues WHERE id = $1", [id]);
-  return result.rows[0];
+  const result = await pool.query(`${rescueSelect} WHERE r.id = $1`, [id]);
+  return result.rows[0] ? flattenRescue(result.rows[0]) : undefined;
 };
 
 export const getSpeciesByRaceId = async (raceId) => {
@@ -69,64 +97,58 @@ const createRescueSubType = async (client, type, rescueId, data) => {
 
   const insert = inserts[type];
   if (!insert) {
-    return {};
+    throw new Error(`Unknown rescue subtype: ${type}`);
   }
 
   const result = await client.query(insert);
   return result.rows[0];
 };
 
-export const createRescue = async (rescueData, subType) => {
+const columns = [
+  "name", "arrival_date", "sex", "sterile", "img", "price", "weight",
+  "color", "birthday_date", "tame", "child_friendly", "other_animals",
+  "fk_dependant_on_other_rescue_id", "fk_race_id", "fk_location_id",
+  "fk_status_id", "notes",
+];
+
+const rescueValues = (rescueData) => columns.map((column) =>
+  column === "fk_dependant_on_other_rescue_id"
+    ? rescueData.fk_dependent_on_other_rescue_id
+    : rescueData[column],
+);
+
+const writeRescue = async (rescueData, subType, id) => {
   const client = await pool.connect();
 
   try {
     await client.query("BEGIN");
 
-    const result = await client.query(
-      /* SQL */
-      `INSERT INTO rescues (
-        name,
-        arrival_date,
-        sex,
-        sterile,
-        img,
-        price,
-        weight,
-        color,
-        birthday_date,
-        tame,
-        child_friendly,
-        other_animals,
-        fk_dependant_on_other_rescue_id,
-        fk_race_id,
-        fk_location_id,
-        fk_status_id,
-        notes
+    const values = rescueValues(rescueData);
+    const result = id === undefined
+      ? await client.query(
+        `INSERT INTO rescues (${columns.join(", ")})
+         VALUES (${columns.map((_, index) => `$${index + 1}`).join(", ")})
+         RETURNING *`,
+        values,
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
-      RETURNING *`,
-      [
-        rescueData.name,
-        rescueData.arrival_date,
-        rescueData.sex,
-        rescueData.sterile,
-        rescueData.img,
-        rescueData.price,
-        rescueData.weight,
-        rescueData.color,
-        rescueData.birthday_date,
-        rescueData.tame,
-        rescueData.child_friendly,
-        rescueData.other_animals,
-        rescueData.fk_dependent_on_other_rescue_id,
-        rescueData.fk_race_id,
-        rescueData.fk_location_id,
-        rescueData.fk_status_id,
-        rescueData.notes,
-      ],
-    );
+      : await client.query(
+        `UPDATE rescues SET ${columns.map((column, index) => `${column} = $${index + 1}`).join(", ")}
+         WHERE id = $${columns.length + 1} RETURNING *`,
+        [...values, id],
+      );
 
     const rescue = result.rows[0];
+    if (!rescue) {
+      await client.query("COMMIT");
+      return undefined;
+    }
+
+    if (id !== undefined) {
+      for (const table of ["rescue_cats", "rescue_dogs", "rescue_rodents", "rescue_fish", "rescue_birds"]) {
+        await client.query(`DELETE FROM ${table} WHERE fk_rescue_id = $1`, [id]);
+      }
+    }
+
     const subTypeData = subType
       ? await createRescueSubType(client, subType.type, rescue.id, subType.data)
       : {};
@@ -135,8 +157,30 @@ export const createRescue = async (rescueData, subType) => {
     return {...rescue, ...subTypeData};
   } catch (error) {
     await client.query("ROLLBACK");
+    if (error.code === "23503" || error.code === "22003") {
+      error.statusCode = 400;
+    }
     throw error;
   } finally {
     client.release();
+  }
+};
+
+export const createRescue = (rescueData, subType) =>
+  writeRescue(rescueData, subType);
+
+export const updateRescue = (id, rescueData, subType) =>
+  writeRescue(rescueData, subType, id);
+
+export const deleteRescue = async (id) => {
+  try {
+    const result = await pool.query("DELETE FROM rescues WHERE id = $1 RETURNING id", [id]);
+    return result.rows[0];
+  } catch (error) {
+    if (error.code === "23503") {
+      error.statusCode = 409;
+      error.message = "Rescue is referenced by other records";
+    }
+    throw error;
   }
 };
