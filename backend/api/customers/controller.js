@@ -1,4 +1,4 @@
-import * as repository from "../../endpoints/customers/repository.js";
+import * as repository from "./repository.js";
 import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.dto.js";
 // get all customers
 export const getAllCustomers = async (req, res) => {
