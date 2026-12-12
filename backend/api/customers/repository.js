@@ -1,0 +1,62 @@
+import { pool } from "../../db.js";
+
+export const getAllCustomers = async () => {
+  const data = await pool.query(`SELECT
+  c.id,
+  c.first_name,
+  c.last_name,
+  c.phone_number,
+  c.email,
+  c.birthday_date,
+  c.created_at_date,
+  jsonb_build_object(
+    'street', a.street,
+    'house_number', a.house_number,
+    'floor', a.floor,
+    'door', a.door,
+    'post_code', a.post_code,
+    'city', a.city,
+    'country', a.country
+  ) AS address
+FROM customers AS c
+JOIN addresses AS a ON c.fk_address_id = a.id;`);
+
+  return data.rows;
+};
+
+export const createCustomer = async (customer) => {
+  const { address } = customer;
+
+  const data = await pool.query(
+    `WITH new_address AS (
+      INSERT INTO addresses (street, house_number, floor, door, post_code, city, country)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
+      RETURNING id
+    )
+    INSERT INTO customers (first_name, last_name, phone_number, fk_address_id, email, birthday_date)
+    SELECT $8, $9, $10, new_address.id, $11, $12
+    FROM new_address
+    RETURNING *`,
+    [address.street, address.house_number, address.floor ?? null, address.door ?? null, address.post_code, address.city, address.country, customer.first_name, customer.last_name, customer.phone_number, customer.email, customer.birthday_date],
+  );
+
+  return data.rows;
+};
+
+export const getCustomerById = async (id) => {
+  const data = await pool.query(`SELECT * FROM customers WHERE id = $1`, [id]);
+  return data.rows;
+};
+
+export const deleteCustomer = async (id) => {
+  const data = await pool.query(`DELETE FROM customers WHERE id = $1  RETURNING *`, [id]);
+  return data.rows;
+};
+
+// ! missing repository for updateCustomer
+
+// --- blacklist ----
+export const getAllBlacklistedCustomers = async () => {
+  const data = await pool.query(`SELECT * FROM blacklist`);
+  return data.rows;
+};
