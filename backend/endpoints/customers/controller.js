@@ -35,3 +35,16 @@ export const deleteCustomer = async (req, res) => {
   // "no customer with chosen id"
   return res.status(200).json(single, "customer succesfully deleted");
 };
+
+// export const updateCustomer = async (req, res) => {
+//   const id = req.params.id;
+//   const customer = req.body;
+//   const updatedCustomer = await repository.updateCustomer(id, customer);
+//   return res.status(200).json(updatedCustomer);
+// };
+
+// --- blacklist ----
+export const getAllBlacklistedCustomers = async (req, res) => {
+  const all = await repository.getAllBlacklistedCustomers();
+  return res.status(200).json(all);
+};

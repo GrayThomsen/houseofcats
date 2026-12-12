@@ -1,7 +1,25 @@
 import { pool } from "../../db.js";
 
 export const getAllCustomers = async () => {
-  const data = await pool.query(`SELECT * FROM customers`);
+  const data = await pool.query(`SELECT
+  c.id,
+  c.first_name,
+  c.last_name,
+  c.phone_number,
+  c.email,
+  c.birthday_date,
+  c.created_at_date,
+  jsonb_build_object(
+    'street', a.street,
+    'house_number', a.house_number,
+    'floor', a.floor,
+    'door', a.door,
+    'post_code', a.post_code,
+    'city', a.city,
+    'country', a.country
+  ) AS address
+FROM customers AS c
+JOIN addresses AS a ON c.fk_address_id = a.id;`);
 
   return data.rows;
 };
@@ -32,5 +50,13 @@ export const getCustomerById = async (id) => {
 
 export const deleteCustomer = async (id) => {
   const data = await pool.query(`DELETE FROM customers WHERE id = $1  RETURNING *`, [id]);
+  return data.rows;
+};
+
+// ! missing repository for updateCustomer
+
+// --- blacklist ----
+export const getAllBlacklistedCustomers = async () => {
+  const data = await pool.query(`SELECT * FROM blacklist`);
   return data.rows;
 };
