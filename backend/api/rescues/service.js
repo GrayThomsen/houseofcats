@@ -1,156 +1,51 @@
-import * as rescuesRepository from "./repository.js";
-import createRescueBirdSchema from "../../dto/rescue_schemas/createRescueBird.dto.js";
-import createRescueCatSchema from "../../dto/rescue_schemas/createRescueCat.dto.js";
-import createRescueDogSchema from "../../dto/rescue_schemas/createRescueDog.dto.js";
-import createRescueFishSchema from "../../dto/rescue_schemas/createRescueFish.dto.js";
-import createRescueRodentSchema from "../../dto/rescue_schemas/createRescueRodent.dto.js";
+import * as repository from "./repository.js";
+import catSchema from "../../dto/rescue_schemas/createRescueCat.dto.js";
+import dogSchema from "../../dto/rescue_schemas/createRescueDog.dto.js";
+import rodentSchema from "../../dto/rescue_schemas/createRescueRodent.dto.js";
+import fishSchema from "../../dto/rescue_schemas/createRescueFish.dto.js";
+import birdSchema from "../../dto/rescue_schemas/createRescueBird.dto.js";
 
-const subTypes = new Map([
-  [
-    "cat",
-    {
-      names: ["cat", "kat"],
-      schema: createRescueCatSchema.omit({fk_rescue_id: true}),
-    },
-  ],
-  [
-    "dog",
-    {
-      names: ["dog", "hund"],
-      schema: createRescueDogSchema.omit({fk_rescue_id: true}),
-    },
-  ],
-  [
-    "rodent",
-    {
-      names: ["rodent", "gnaver"],
-      schema: createRescueRodentSchema.omit({fk_rescue_id: true}),
-    },
-  ],
-  [
-    "fish",
-    {
-      names: ["fish", "fisk"],
-      schema: createRescueFishSchema.omit({fk_rescue_id: true}),
-    },
-  ],
-  [
-    "bird",
-    {
-      names: ["bird", "fugl"],
-      schema: createRescueBirdSchema.omit({fk_rescue_id: true}),
-    },
-  ],
-]);
-
-const getExpansionType = (speciesName) => {
-  const normalizedName = speciesName.toLocaleLowerCase();
-
-  return [...subTypes.entries()].find(([, expansion]) =>
-    expansion.names.includes(normalizedName),
-  );
-};
-
-const subTypeFields = [
-  "chipped",
-  "grooming",
-  "outdoor",
-  "activity_level",
-  "living_space",
+const subtypes = [
+  {type: "cat", names: ["cat", "kat"], schema: catSchema},
+  {type: "dog", names: ["dog", "hund"], schema: dogSchema},
+  {type: "rodent", names: ["rodent", "gnaver"], schema: rodentSchema},
+  {type: "fish", names: ["fish", "fisk"], schema: fishSchema},
+  {type: "bird", names: ["bird", "fugl"], schema: birdSchema},
 ];
+const subtypeFields = ["chipped", "grooming", "outdoor", "activity_level", "living_space"];
 
-export const getAllRescues = async (search) => {
-  return rescuesRepository.getAllRescues(search);
-};
-
-export const getRescueById = async (id) => {
-  return rescuesRepository.getRescueById(id);
-};
-
-const validateSubType = async (rescueData, client) => {
-  if (rescueData.fk_race_id === null) {
-    const providedSupTypeField = subTypeFields.find((field) =>
-      Object.hasOwn(rescueData, field),
-    );
-
-    if (providedSupTypeField) {
-      const error = new Error(
-        `Expanded rescue field "${providedSupTypeField}" requires a race`,
-      );
-      error.statusCode = 400;
-      throw error;
-    }
-
-    return undefined;
-  }
-
-  const speciesName = await rescuesRepository.getSpeciesByRaceId(
-    rescueData.fk_race_id,
-    client,
+const getSubtype = async (data) => {
+  const fields = Object.fromEntries(
+    subtypeFields.filter((field) => Object.hasOwn(data, field)).map((field) => [field, data[field]]),
   );
-
-  if (!speciesName) {
+  const species = data.fk_race_id === null ? null : await repository.getSpeciesByRaceId(data.fk_race_id);
+  if (data.fk_race_id !== null && !species) {
     const error = new Error("Race not found");
     error.statusCode = 400;
     throw error;
   }
 
-  const expansionEntry = getExpansionType(speciesName);
-
-  if (!expansionEntry) {
-    const providedSubTypeField = subTypeFields.find((field) =>
-      Object.hasOwn(rescueData, field),
-    );
-
-    if (providedSubTypeField) {
-      const error = new Error(
-        `Expanded rescue field "${providedSubTypeField}" is not valid for species "${speciesName}"`,
-      );
+  const subtype = subtypes.find(({names}) => names.includes(species?.toLowerCase()));
+  if (!subtype) {
+    if (Object.keys(fields).length) {
+      const error = new Error("Subtype fields require a matching species");
       error.statusCode = 400;
       throw error;
     }
-
     return undefined;
   }
 
-  const [type, subType] = expansionEntry;
-  const schemaFields = Object.keys(subType.schema.shape);
-  const invalidField = subTypeFields.find(
-    (field) =>
-      !schemaFields.includes(field) && Object.hasOwn(rescueData, field),
-  );
-
-  if (invalidField) {
-    const error = new Error(
-      `Expanded rescue field "${invalidField}" is not valid for species "${speciesName}"`,
-    );
+  const result = subtype.schema.omit({fk_rescue_id: true}).safeParse(fields);
+  if (!result.success) {
+    const error = new Error(result.error.message);
     error.statusCode = 400;
     throw error;
   }
-
-  const subTypeData = Object.fromEntries(
-    schemaFields.map((field) => [field, rescueData[field]]),
-  );
-
-  let validatedExpansionData;
-  try {
-    validatedExpansionData = await subType.schema.parseAsync(subTypeData);
-  } catch (error) {
-    error.statusCode = 400;
-    throw error;
-  }
-
-  return {type, data: validatedExpansionData};
+  return {type: subtype.type, data: result.data};
 };
 
-export const createRescue = async (rescueData) => {
-  return rescuesRepository.createRescue(rescueData, validateSubType);
-};
-
-export const updateRescue = async (id, rescueData) => {
-  return rescuesRepository.updateRescue(id, rescueData, validateSubType);
-};
-
-export const deleteRescue = async (id) => {
-  return rescuesRepository.deleteRescue(id);
-};
+export const getAllRescues = (search) => repository.getAllRescues(search);
+export const getRescueById = (id) => repository.getRescueById(id);
+export const createRescue = async (data) => repository.createRescue(data, await getSubtype(data));
+export const updateRescue = async (id, data) => repository.updateRescue(id, data, await getSubtype(data));
+export const deleteRescue = (id) => repository.deleteRescue(id);

@@ -1,0 +1,35 @@
+import {pool} from "../../db.js";
+
+export const getAllRaces = async (search) => {
+  const result = await pool.query(
+    "SELECT * FROM races WHERE $1::text IS NULL OR strpos(lower(name), lower($1)) > 0 ORDER BY id",
+    [search || null],
+  );
+  return result.rows;
+};
+
+export const getRaceById = async (id) => {
+  const result = await pool.query("SELECT * FROM races WHERE id = $1", [id]);
+  return result.rows[0];
+};
+
+export const createRace = async ({name, fk_species_id}) => {
+  const result = await pool.query(
+    "INSERT INTO races (name, fk_species_id) VALUES ($1, $2) RETURNING *",
+    [name, fk_species_id],
+  );
+  return result.rows[0];
+};
+
+export const updateRace = async (id, {name, fk_species_id}) => {
+  const result = await pool.query(
+    "UPDATE races SET name = $1, fk_species_id = $2 WHERE id = $3 RETURNING *",
+    [name, fk_species_id, id],
+  );
+  return result.rows[0];
+};
+
+export const deleteRace = async (id) => {
+  const result = await pool.query("DELETE FROM races WHERE id = $1 RETURNING id", [id]);
+  return result.rows[0];
+};

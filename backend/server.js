@@ -1,7 +1,11 @@
 import express from "express";
 import rescuesRouter from "./api/rescues/router.js";
-import referenceDataRouter from "./api/reference_data/router.js";
+import speciesRouter from "./api/species/router.js";
+import racesRouter from "./api/races/router.js";
+import vaccinesRouter from "./api/vaccines/router.js";
+import statusesRouter from "./api/statuses/router.js";
 import healthVisitsRouter from "./api/health_visits/router.js";
+import healthVisitsVaccinesRouter from "./api/health_visits_vaccines/router.js";
 import errorHandler from "./errors/errorhandler.js";
 
 const app = express();
@@ -13,8 +17,12 @@ app.get("/", (req, res) => {
 });
 
 app.use(rescuesRouter);
-app.use(referenceDataRouter);
+app.use(speciesRouter);
+app.use(racesRouter);
+app.use(vaccinesRouter);
+app.use(statusesRouter);
 app.use(healthVisitsRouter);
+app.use(healthVisitsVaccinesRouter);
 app.use(errorHandler);
 
 app.listen(3000, () => {

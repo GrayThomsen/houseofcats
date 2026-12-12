@@ -17,6 +17,8 @@ If a race belongs to a cat, dog, rodent, fish, or bird species, its correspondin
 species-specific fields are required. The relevant schemas are in
 `dto/rescue_schemas/`. Other species and a null race do not accept those fields.
 Reads and writes include the applicable species-specific fields in the response.
+The DTOs check required fields and basic types; PostgreSQL enforces column sizes
+and foreign keys. Rescue and subtype writes are saved together in a transaction.
 
 # Reference data and health visits
 
@@ -36,13 +38,15 @@ POST and PUT bodies:
 - Adoption status: `{"title":"Available"}`
 - Health visit: `{"fk_rescue_id":1,"created_date":"2026-12-01T10:30:00","title":"Checkup","note":null,"updated_date":null}`
 
-Health visit `fk_rescue_id` and `updated_date` may be null. Timestamps are local,
-without a time zone, matching the database's `timestamp without time zone` type;
-use ISO format with seconds and optional fractional seconds, without `Z` or an
-offset. All listed body fields are required, including nullable fields.
+Health visit `fk_rescue_id` and `updated_date` may be null. Timestamps are stored
+without a time zone; send local timestamps without `Z` or an offset, since
+PostgreSQL ignores time zone information for these columns. All listed body
+fields are required, including nullable fields. PostgreSQL enforces column
+lengths and foreign key constraints.
 
-Changing a species name or moving a race to another species returns 409 while
-rescues use that classification. A race's name can still be changed.
+Species names and race species can be changed even when rescues use them.
+This does not migrate rescue subtype records; such changes may make existing
+rescues inconsistent with their species.
 
 Vaccines administered during a visit are managed via:
 
@@ -56,6 +60,6 @@ These links record what was given; vaccine species is not enforced against the
 rescue. A vaccine or visit with links cannot be deleted until links are removed.
 
 To run the integration test, configure the backend database connection and run
-`node --test api/reference_data/reference_data.test.js` from the backend
+`node --test tests/reference_data.test.js` from the backend
 directory. It uses temporary tables on one connection and does not change
 application data.

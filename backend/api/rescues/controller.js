@@ -2,12 +2,12 @@ import * as rescuesServices from "./service.js";
 import createRescueSchema from "../../dto/rescue_schemas/createRescue.dto.js";
 
 const getId = (id) => {
-  if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) {
+  if (!/^[1-9]\d*$/.test(id)) {
     const error = new Error("Rescue ID must be a positive integer");
     error.statusCode = 400;
     throw error;
   }
-  return Number(id);
+  return id;
 };
 
 const requireRescue = (rescue) => {

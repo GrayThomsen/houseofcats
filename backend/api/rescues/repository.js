@@ -38,105 +38,65 @@ export const getRescueById = async (id) => {
   return result.rows[0] ? flattenRescue(result.rows[0]) : undefined;
 };
 
-export const getSpeciesByRaceId = async (raceId, client) => {
-  const race = await client.query(
-    "SELECT fk_species_id FROM races WHERE id = $1 FOR SHARE",
+export const getSpeciesByRaceId = async (raceId) => {
+  const result = await pool.query(
+    `SELECT species.name FROM races
+     JOIN species ON species.id = races.fk_species_id
+     WHERE races.id = $1`,
     [raceId],
-  );
-  if (!race.rows[0]) return undefined;
-  const result = await client.query(
-    /* SQL */
-    "SELECT name FROM species WHERE id = $1 FOR SHARE",
-    [race.rows[0].fk_species_id],
   );
   return result.rows[0]?.name;
 };
 
 const createRescueSubType = async (client, type, rescueId, data) => {
-  const inserts = {
-    cat: {
-      text: /* SQL */ `INSERT INTO rescue_cats
-        (fk_rescue_id, chipped, grooming, outdoor)
-        VALUES ($1, $2, $3, $4)
-        RETURNING chipped, grooming, outdoor`,
-      values: [rescueId, data.chipped, data.grooming, data.outdoor],
-    },
-    dog: {
-      text: /* SQL */ `INSERT INTO rescue_dogs
-        (fk_rescue_id, chipped, grooming, activity_level, living_space)
-        VALUES ($1, $2, $3, $4, $5)
-        RETURNING chipped, grooming, activity_level, living_space`,
-      values: [
-        rescueId,
-        data.chipped,
-        data.grooming,
-        data.activity_level,
-        data.living_space,
-      ],
-    },
-    rodent: {
-      text: /* SQL */ `INSERT INTO rescue_rodents
-        (fk_rescue_id, chipped, grooming, outdoor)
-        VALUES ($1, $2, $3, $4)
-        RETURNING chipped, grooming, outdoor`,
-      values: [rescueId, data.chipped, data.grooming, data.outdoor],
-    },
-    fish: {
-      text: /* SQL */ `INSERT INTO rescue_fish
-        (fk_rescue_id, outdoor)
-        VALUES ($1, $2)
-        RETURNING outdoor`,
-      values: [rescueId, data.outdoor],
-    },
-    bird: {
-      text: /* SQL */ `INSERT INTO rescue_birds
-        (fk_rescue_id, outdoor)
-        VALUES ($1, $2)
-        RETURNING outdoor`,
-      values: [rescueId, data.outdoor],
-    },
+  const subtypes = {
+    cat: {table: "rescue_cats", fields: ["chipped", "grooming", "outdoor"]},
+    dog: {table: "rescue_dogs", fields: ["chipped", "grooming", "activity_level", "living_space"]},
+    rodent: {table: "rescue_rodents", fields: ["chipped", "grooming", "outdoor"]},
+    fish: {table: "rescue_fish", fields: ["outdoor"]},
+    bird: {table: "rescue_birds", fields: ["outdoor"]},
   };
 
-  const insert = inserts[type];
-  if (!insert) {
+  const subtype = subtypes[type];
+  if (!subtype) {
     throw new Error(`Unknown rescue subtype: ${type}`);
   }
 
-  const result = await client.query(insert);
+  const result = await client.query(
+    `INSERT INTO ${subtype.table} (fk_rescue_id, ${subtype.fields.join(", ")})
+     VALUES ($1, ${subtype.fields.map((_, index) => `$${index + 2}`).join(", ")})
+     RETURNING ${subtype.fields.join(", ")}`,
+    [rescueId, ...subtype.fields.map((field) => data[field])],
+  );
   return result.rows[0];
 };
 
-const columns = [
-  "name", "arrival_date", "sex", "sterile", "img", "price", "weight",
-  "color", "birthday_date", "tame", "child_friendly", "other_animals",
-  "fk_dependant_on_other_rescue_id", "fk_race_id", "fk_location_id",
-  "fk_status_id", "notes",
-];
-
-const rescueValues = (rescueData) => columns.map((column) =>
-  column === "fk_dependant_on_other_rescue_id"
-    ? rescueData.fk_dependent_on_other_rescue_id
-    : rescueData[column],
-);
-
-const writeRescue = async (rescueData, validateSubType, id) => {
+const writeRescue = async (data, subType, id) => {
   const client = await pool.connect();
 
   try {
     await client.query("BEGIN");
-    const subType = await validateSubType(rescueData, client);
-
-    const values = rescueValues(rescueData);
+    const values = [
+      data.name, data.arrival_date, data.sex, data.sterile, data.img, data.price,
+      data.weight, data.color, data.birthday_date, data.tame, data.child_friendly,
+      data.other_animals, data.fk_dependent_on_other_rescue_id, data.fk_race_id,
+      data.fk_location_id, data.fk_status_id, data.notes,
+    ];
     const result = id === undefined
       ? await client.query(
-        `INSERT INTO rescues (${columns.join(", ")})
-         VALUES (${columns.map((_, index) => `$${index + 1}`).join(", ")})
+        `INSERT INTO rescues (name, arrival_date, sex, sterile, img, price, weight,
+          color, birthday_date, tame, child_friendly, other_animals,
+          fk_dependant_on_other_rescue_id, fk_race_id, fk_location_id, fk_status_id, notes)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          RETURNING *`,
         values,
       )
       : await client.query(
-        `UPDATE rescues SET ${columns.map((column, index) => `${column} = $${index + 1}`).join(", ")}
-         WHERE id = $${columns.length + 1} RETURNING *`,
+        `UPDATE rescues SET name = $1, arrival_date = $2, sex = $3, sterile = $4,
+          img = $5, price = $6, weight = $7, color = $8, birthday_date = $9,
+          tame = $10, child_friendly = $11, other_animals = $12,
+          fk_dependant_on_other_rescue_id = $13, fk_race_id = $14, fk_location_id = $15,
+          fk_status_id = $16, notes = $17 WHERE id = $18 RETURNING *`,
         [...values, id],
       );
 
@@ -160,7 +120,7 @@ const writeRescue = async (rescueData, validateSubType, id) => {
     return {...rescue, ...subTypeData};
   } catch (error) {
     await client.query("ROLLBACK");
-    if (error.code === "23503" || error.code === "22003") {
+    if (["23503", "22001", "22003", "22007", "22008"].includes(error.code)) {
       error.statusCode = 400;
     }
     throw error;
@@ -169,11 +129,9 @@ const writeRescue = async (rescueData, validateSubType, id) => {
   }
 };
 
-export const createRescue = (rescueData, validateSubType) =>
-  writeRescue(rescueData, validateSubType);
+export const createRescue = (data, subType) => writeRescue(data, subType);
 
-export const updateRescue = (id, rescueData, validateSubType) =>
-  writeRescue(rescueData, validateSubType, id);
+export const updateRescue = (id, data, subType) => writeRescue(data, subType, id);
 
 export const deleteRescue = async (id) => {
   try {
