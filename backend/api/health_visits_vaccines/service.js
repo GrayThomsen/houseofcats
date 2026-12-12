@@ -6,23 +6,8 @@ export const getVaccinesForVisit = async (id) => {
   return repository.getVaccinesForVisit(id);
 };
 
-export const addVaccineToVisit = async (visitId, vaccineId) => {
-  try {
-    return await repository.addVaccineToVisit(visitId, vaccineId);
-  } catch (error) {
-    if (error.code === "23503") {
-      error.statusCode = 400;
-      error.message = "Referenced record does not exist";
-    } else if (error.code === "23505") {
-      error.statusCode = 409;
-      error.message = "Record already exists";
-    } else if (error.code === "22003" || error.code === "22008") {
-      error.statusCode = 400;
-      error.message = "Value is outside the database range";
-    }
-    throw error;
-  }
-};
+export const addVaccineToVisit = (visitId, vaccineId) =>
+  repository.addVaccineToVisit(visitId, vaccineId);
 
 export const removeVaccineFromVisit = (visitId, vaccineId) =>
   repository.removeVaccineFromVisit(visitId, vaccineId);

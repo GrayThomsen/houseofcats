@@ -1,4 +1,8 @@
 import {pool} from "../../db.js";
+import {
+  DATABASE_ERROR_TYPES,
+  getDatabaseErrorType,
+} from "../../errors/postgresErrors.js";
 
 const rescueSelect = /* SQL */ `
   SELECT r.*, COALESCE(
@@ -22,6 +26,7 @@ const flattenRescue = ({subtype, ...rescue}) => ({...rescue, ...subtype});
 
 export const getAllRescues = async (search) => {
   const result = await pool.query(
+    /* SQL */
     `${rescueSelect}
      WHERE $1::text IS NULL OR EXISTS (
        SELECT 1 FROM unnest(ARRAY[r.name, r.sex, r.color, r.notes, races.name, species.name]) AS field
@@ -51,8 +56,14 @@ export const getSpeciesByRaceId = async (raceId) => {
 const createRescueSubType = async (client, type, rescueId, data) => {
   const subtypes = {
     cat: {table: "rescue_cats", fields: ["chipped", "grooming", "outdoor"]},
-    dog: {table: "rescue_dogs", fields: ["chipped", "grooming", "activity_level", "living_space"]},
-    rodent: {table: "rescue_rodents", fields: ["chipped", "grooming", "outdoor"]},
+    dog: {
+      table: "rescue_dogs",
+      fields: ["chipped", "grooming", "activity_level", "living_space"],
+    },
+    rodent: {
+      table: "rescue_rodents",
+      fields: ["chipped", "grooming", "outdoor"],
+    },
     fish: {table: "rescue_fish", fields: ["outdoor"]},
     bird: {table: "rescue_birds", fields: ["outdoor"]},
   };
@@ -62,7 +73,7 @@ const createRescueSubType = async (client, type, rescueId, data) => {
     throw new Error(`Unknown rescue subtype: ${type}`);
   }
 
-  const result = await client.query(
+  const result = await client.query( /* SQL */
     `INSERT INTO ${subtype.table} (fk_rescue_id, ${subtype.fields.join(", ")})
      VALUES ($1, ${subtype.fields.map((_, index) => `$${index + 2}`).join(", ")})
      RETURNING ${subtype.fields.join(", ")}`,
@@ -77,28 +88,42 @@ const writeRescue = async (data, subType, id) => {
   try {
     await client.query("BEGIN");
     const values = [
-      data.name, data.arrival_date, data.sex, data.sterile, data.img, data.price,
-      data.weight, data.color, data.birthday_date, data.tame, data.child_friendly,
-      data.other_animals, data.fk_dependent_on_other_rescue_id, data.fk_race_id,
-      data.fk_location_id, data.fk_status_id, data.notes,
+      data.name,
+      data.arrival_date,
+      data.sex,
+      data.sterile,
+      data.img,
+      data.price,
+      data.weight,
+      data.color,
+      data.birthday_date,
+      data.tame,
+      data.child_friendly,
+      data.other_animals,
+      data.fk_dependent_on_other_rescue_id,
+      data.fk_race_id,
+      data.fk_location_id,
+      data.fk_status_id,
+      data.notes,
     ];
-    const result = id === undefined
-      ? await client.query(
-        `INSERT INTO rescues (name, arrival_date, sex, sterile, img, price, weight,
+    const result =
+      id === undefined
+        ? await client.query( /* SQL */ 
+            `INSERT INTO rescues (name, arrival_date, sex, sterile, img, price, weight,
           color, birthday_date, tame, child_friendly, other_animals,
           fk_dependant_on_other_rescue_id, fk_race_id, fk_location_id, fk_status_id, notes)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
          RETURNING *`,
-        values,
-      )
-      : await client.query(
-        `UPDATE rescues SET name = $1, arrival_date = $2, sex = $3, sterile = $4,
+            values,
+          )
+        : await client.query( /* SQL */
+            `UPDATE rescues SET name = $1, arrival_date = $2, sex = $3, sterile = $4,
           img = $5, price = $6, weight = $7, color = $8, birthday_date = $9,
           tame = $10, child_friendly = $11, other_animals = $12,
           fk_dependant_on_other_rescue_id = $13, fk_race_id = $14, fk_location_id = $15,
           fk_status_id = $16, notes = $17 WHERE id = $18 RETURNING *`,
-        [...values, id],
-      );
+            [...values, id],
+          );
 
     const rescue = result.rows[0];
     if (!rescue) {
@@ -107,8 +132,16 @@ const writeRescue = async (data, subType, id) => {
     }
 
     if (id !== undefined) {
-      for (const table of ["rescue_cats", "rescue_dogs", "rescue_rodents", "rescue_fish", "rescue_birds"]) {
-        await client.query(`DELETE FROM ${table} WHERE fk_rescue_id = $1`, [id]);
+      for (const table of [
+        "rescue_cats",
+        "rescue_dogs",
+        "rescue_rodents",
+        "rescue_fish",
+        "rescue_birds",
+      ]) {
+        await client.query(`DELETE FROM ${table} WHERE fk_rescue_id = $1`, [
+          id,
+        ]);
       }
     }
 
@@ -120,7 +153,15 @@ const writeRescue = async (data, subType, id) => {
     return {...rescue, ...subTypeData};
   } catch (error) {
     await client.query("ROLLBACK");
-    if (["23503", "22001", "22003", "22007", "22008"].includes(error.code)) {
+    if (
+      [
+        DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION,
+        DATABASE_ERROR_TYPES.STRING_DATA_RIGHT_TRUNCATION,
+        DATABASE_ERROR_TYPES.NUMERIC_VALUE_OUT_OF_RANGE,
+        DATABASE_ERROR_TYPES.INVALID_DATETIME_FORMAT,
+        DATABASE_ERROR_TYPES.DATETIME_FIELD_OVERFLOW,
+      ].includes(getDatabaseErrorType(error))
+    ) {
       error.statusCode = 400;
     }
     throw error;
@@ -131,14 +172,21 @@ const writeRescue = async (data, subType, id) => {
 
 export const createRescue = (data, subType) => writeRescue(data, subType);
 
-export const updateRescue = (id, data, subType) => writeRescue(data, subType, id);
+export const updateRescue = (id, data, subType) =>
+  writeRescue(data, subType, id);
 
 export const deleteRescue = async (id) => {
   try {
-    const result = await pool.query("DELETE FROM rescues WHERE id = $1 RETURNING id", [id]);
+    const result = await pool.query(
+      /* SQL */ `DELETE FROM rescues WHERE id = $1 RETURNING id`,
+      [id],
+    );
     return result.rows[0];
   } catch (error) {
-    if (error.code === "23503") {
+    if (
+      getDatabaseErrorType(error) ===
+      DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION
+    ) {
       error.statusCode = 409;
       error.message = "Rescue is referenced by other records";
     }
