@@ -1,10 +1,10 @@
 import express from "express";
-import { router as customerRouter } from "./api/customers/router.js";
-
+import errorHandler from "./errors/errorhandler.js";
+// imports for routers
+import customerRouter from "./api/customers/router.js";
 import locationsRouter from "./api/locations/router.js";
 import staffRouter from "./api/staff/router.js";
 import rescuesRouter from "./api/rescues/router.js";
-import errorHandler from "./errors/errorhandler.js";
 
 const app = express();
 

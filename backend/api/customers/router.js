@@ -1,7 +1,8 @@
 import express from "express";
 import * as controller from "./controller.js";
 
-export const router = express.Router();
+const router = express.Router();
+
 router.get("/", controller.getAllCustomers);
 
 router.post("/", controller.createCustomer);
@@ -14,3 +15,5 @@ router.delete("/:id", controller.deleteCustomer);
 
 // --- blacklist ----
 router.get("/customers/blacklist", controller.getAllBlacklistedCustomers);
+
+export default router;
