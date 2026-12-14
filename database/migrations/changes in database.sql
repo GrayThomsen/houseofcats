@@ -2,6 +2,9 @@
 ALTER TABLE customers
 ALTER COLUMN created_at_date SET DEFAULT CURRENT_DATE;
 
+-- makes the created_at_date default as the current_date --
+ALTER TABLE blacklist
+ALTER COLUMN created_at_date SET DEFAULT CURRENT_DATE;
 
 -- makes sure that email will not be null
 ALTER TABLE customers

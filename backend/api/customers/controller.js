@@ -30,11 +30,11 @@ export const getCustomerById = async (req, res) => {
 
 export const deleteCustomer = async (req, res) => {
   const id = req.params.id;
-  const single = await repository.deleteCustomer(id);
+  const deletion = await repository.deleteCustomer(id);
 
   //TODO: send error if there isnt any customer with chosen id
   // "no customer with chosen id"
-  return res.status(200).json(single);
+  return res.status(200).json(deletion);
 };
 
 // export const updateCustomer = async (req, res) => {
@@ -70,4 +70,10 @@ export const createBlacklisted = async (req, res) => {
 
   // ! check if customer exist
   return res.status(201).json(createdResult);
+};
+
+export const removeBlacklist = async (req, res) => {
+  const id = req.params.id;
+  const deletion = await repository.removeBlacklist(id);
+  return res.status(200).json(deletion);
 };

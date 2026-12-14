@@ -75,3 +75,12 @@ export const createBlacklisted = async (blacklistedCustomer) => {
   const data = await pool.query(`INSERT INTO blacklist (fk_customer_id, created_at_date, reason) values ( $1 , default, $2) returning *`, [blacklistedCustomer.fk_customer_id, blacklistedCustomer.reason]);
   return data.rows;
 };
+
+export const removeBlacklist = async (id) => {
+  const data = await pool.query(
+    `DELETE FROM blacklist WHERE fk_customer_id = $1 RETURNING *
+`,
+    [id],
+  );
+  return data.rows;
+};
