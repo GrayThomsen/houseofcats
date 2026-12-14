@@ -57,6 +57,7 @@ export const deleteCustomer = async (id) => {
 
 // --- blacklist ----
 export const getAllBlacklistedCustomers = async () => {
-  const data = await pool.query(`SELECT * FROM blacklist`);
+  const data = await pool.query(`SELECT c.first_name, c.last_name, b.created_at_date AS issue_date, b.reason FROM blacklist as b
+JOIN customers AS c ON b.fk_customer_id = c.id`);
   return data.rows;
 };

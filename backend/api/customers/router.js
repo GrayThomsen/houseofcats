@@ -7,13 +7,14 @@ router.get("/", controller.getAllCustomers);
 
 router.post("/", controller.createCustomer);
 
+// --- blacklist ---- //
+router.get("/blacklist", controller.getAllBlacklistedCustomers);
+
+
 router.get("/:id", controller.getCustomerById);
 
 router.delete("/:id", controller.deleteCustomer);
 
 // router.put("/:id", controller.updateCustomer);
-
-// --- blacklist ----
-router.get("/customers/blacklist", controller.getAllBlacklistedCustomers);
 
 export default router;
