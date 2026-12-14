@@ -10,6 +10,10 @@ router.post("/", controller.createCustomer);
 // --- blacklist ---- //
 router.get("/blacklist", controller.getAllBlacklistedCustomers);
 
+router.get("/blacklist/:id", controller.getBlacklistedCustomerById);
+
+router.post("/blacklist/", controller.createBlacklisted);
+
 
 router.get("/:id", controller.getCustomerById);
 
