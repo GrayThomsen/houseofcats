@@ -37,12 +37,12 @@ export const deleteCustomer = async (req, res) => {
   return res.status(200).json(deletion);
 };
 
-// export const updateCustomer = async (req, res) => {
-//   const id = req.params.id;
-//   const customer = req.body;
-//   const updatedCustomer = await repository.updateCustomer(id, customer);
-//   return res.status(200).json(updatedCustomer);
-// };
+export const updateCustomer = async (req, res) => {
+  const id = req.params.id;
+  const customer = req.body;
+  const updatedCustomer = await repository.updateCustomer(id, customer);
+  return res.status(200).json(updatedCustomer);
+};
 
 // --- blacklist ----
 export const getAllBlacklistedCustomers = async (req, res) => {
