@@ -58,8 +58,3 @@ Vaccines administered during a visit are managed via:
 
 These links record what was given; vaccine species is not enforced against the
 rescue. A vaccine or visit with links cannot be deleted until links are removed.
-
-To run the integration test, configure the backend database connection and run
-`node --test tests/reference_data.test.js` from the backend
-directory. It uses temporary tables on one connection and does not change
-application data.

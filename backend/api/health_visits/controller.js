@@ -1,15 +1,6 @@
 import * as service from "./service.js";
 import schema from "../../dto/health_visit_schemas/createHealthVisit.dto.js";
 
-const getId = (id) => {
-  if (typeof id !== "string" || !/^[1-9]\d*$/.test(id)) {
-    const error = new Error("ID must be a positive integer");
-    error.statusCode = 400;
-    throw error;
-  }
-  return id;
-};
-
 const parseBody = (body) => {
   const result = schema.safeParse(body);
   if (!result.success) {
@@ -36,12 +27,11 @@ export const getAllHealthVisits = async (req, res) => {
     error.statusCode = 400;
     throw error;
   }
-  const rescueId = rescue_id === undefined ? undefined : getId(rescue_id);
-  res.json(await service.getAllHealthVisits(search, rescueId));
+  res.json(await service.getAllHealthVisits(search, rescue_id));
 };
 
 export const getHealthVisitById = async (req, res) => {
-  res.json(requireHealthVisit(await service.getHealthVisitById(getId(req.params.id))));
+  res.json(requireHealthVisit(await service.getHealthVisitById(req.params.id)));
 };
 
 export const createHealthVisit = async (req, res) => {
@@ -49,11 +39,10 @@ export const createHealthVisit = async (req, res) => {
 };
 
 export const updateHealthVisit = async (req, res) => {
-  const id = getId(req.params.id);
-  res.json(requireHealthVisit(await service.updateHealthVisit(id, parseBody(req.body))));
+  res.json(requireHealthVisit(await service.updateHealthVisit(req.params.id, parseBody(req.body))));
 };
 
 export const deleteHealthVisit = async (req, res) => {
-  requireHealthVisit(await service.deleteHealthVisit(getId(req.params.id)));
+  requireHealthVisit(await service.deleteHealthVisit(req.params.id));
   res.status(204).end();
 };

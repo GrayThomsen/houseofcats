@@ -1,15 +1,6 @@
 import * as rescuesServices from "./service.js";
 import createRescueSchema from "../../dto/rescue_schemas/createRescue.dto.js";
 
-const getId = (id) => {
-  if (!/^[1-9]\d*$/.test(id)) {
-    const error = new Error("Rescue ID must be a positive integer");
-    error.statusCode = 400;
-    throw error;
-  }
-  return id;
-};
-
 const requireRescue = (rescue) => {
   if (!rescue) {
     const error = new Error("Rescue not found");
@@ -41,7 +32,7 @@ export const getAllRescues = async (req, res) => {
 };
 
 export const getRescueById = async (req, res) => {
-  const rescue = requireRescue(await rescuesServices.getRescueById(getId(req.params.id)));
+  const rescue = requireRescue(await rescuesServices.getRescueById(req.params.id));
   res.status(200).json(rescue);
 };
 
@@ -52,13 +43,12 @@ export const createRescue = async (req, res) => {
 };
 
 export const updateRescue = async (req, res) => {
-  const id = getId(req.params.id);
   const rescueData = await parseRescue(req.body);
-  const rescue = requireRescue(await rescuesServices.updateRescue(id, rescueData));
+  const rescue = requireRescue(await rescuesServices.updateRescue(req.params.id, rescueData));
   res.status(200).json(rescue);
 };
 
 export const deleteRescue = async (req, res) => {
-  requireRescue(await rescuesServices.deleteRescue(getId(req.params.id)));
+  requireRescue(await rescuesServices.deleteRescue(req.params.id));
   res.status(204).end();
 };
