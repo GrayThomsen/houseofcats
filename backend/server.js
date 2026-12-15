@@ -5,6 +5,7 @@ import customerRouter from "./api/customers/router.js";
 import locationsRouter from "./api/locations/router.js";
 import staffRouter from "./api/staff/router.js";
 import rescuesRouter from "./api/rescues/router.js";
+import blacklistRouter from "./api/customers/blacklist/router.js";
 
 const app = express();
 
@@ -13,6 +14,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Hello World");
 });
+
+app.use("/customers/blacklist", blacklistRouter);
 
 app.use("/customers/", customerRouter);
 
