@@ -1,17 +1,7 @@
 import * as repository from "./repository.js";
 import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.dto.js";
 import { updateCustomerSchema } from "../../dto/customer_schemas/updateCustomer.dto.js";
-
-// helper function to make sure the id is a positive integer
-const validateId = (rawId) => {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id < 1) {
-    const error = new Error("ID must be a positive integer.");
-    error.statusCode = 400;
-    throw error;
-  }
-  return id;
-};
+import { validateId } from "../../utils/validateId.js";
 
 // get all customers
 export const getAllCustomers = async (req, res) => {
