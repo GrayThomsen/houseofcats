@@ -1,5 +1,6 @@
 import {pool} from "../../db.js";
 
+// Rules for handling PostgreSQL error codes related to rescue data validation
 const postgresErrorCodes = {
   foreignKeyViolation: "23503",
   stringDataRightTruncation: "22001",
@@ -8,6 +9,7 @@ const postgresErrorCodes = {
   datetimeFieldOverflow: "22008",
 };
 
+// Set of PostgreSQL error codes that indicate invalid rescue data
 const invalidRescueDataErrors = new Set([
   postgresErrorCodes.foreignKeyViolation,
   postgresErrorCodes.stringDataRightTruncation,
