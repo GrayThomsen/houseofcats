@@ -1,0 +1,16 @@
+info:
+  name: get vaccines for health visit
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{localhost}}/health-visits/1/vaccines"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

@@ -1,0 +1,25 @@
+info:
+  name: add health visit
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{localhost}}/health-visits"
+  body:
+    type: json
+    data: |-
+      {
+        "fk_rescue_id": 1,
+        "created_date": "2026-01-15",
+        "title": "Checkup",
+        "note": "Routine checkup"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

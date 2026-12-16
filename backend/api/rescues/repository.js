@@ -115,6 +115,7 @@ export const getRescueById = async (id) => {
 
 export const getSpeciesByRaceId = async (raceId) => {
   const result = await pool.query(
+    /* SQL */
     `SELECT species.name
      FROM races
      JOIN species ON species.id = races.fk_species_id
@@ -233,7 +234,8 @@ export const updateRescue = (id, data, subtype) =>
 export const deleteRescue = async (id) => {
   try {
     const result = await pool.query(
-      "DELETE FROM rescues WHERE id = $1 RETURNING id",
+      /* SQL */
+      `DELETE FROM rescues WHERE id = $1 RETURNING id`,
       [id],
     );
     return result.rows[0];
