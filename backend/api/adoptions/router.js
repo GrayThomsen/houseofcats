@@ -5,4 +5,5 @@ const router = express.Router();
 
 router.get("/", controller.getAllAdoptions);
 
+router.get("/:id", controller.getAdoptionById);
 export default router;
