@@ -23,13 +23,18 @@ export const createRace = async ({name, fk_species_id}) => {
 
 export const updateRace = async (id, {name, fk_species_id}) => {
   const result = await pool.query(
-    "UPDATE races SET name = $1, fk_species_id = $2 WHERE id = $3 RETURNING *",
+    /*SQL */
+    `UPDATE races SET name = $1, fk_species_id = $2 WHERE id = $3 RETURNING *`,
     [name, fk_species_id, id],
   );
   return result.rows[0];
 };
 
 export const deleteRace = async (id) => {
-  const result = await pool.query("DELETE FROM races WHERE id = $1 RETURNING id", [id]);
+  const result = await pool.query(
+    /*SQL */
+    `DELETE FROM races WHERE id = $1 RETURNING id`,
+    [id],
+  );
   return result.rows[0];
 };

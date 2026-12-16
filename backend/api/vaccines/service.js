@@ -6,7 +6,9 @@ const withDatabaseErrors = async (operation, deleting = false) => {
   } catch (error) {
     if (error.code === "23503") {
       error.statusCode = deleting ? 409 : 400;
-      error.message = deleting ? "Record is referenced by other records" : "Referenced record does not exist";
+      error.message = deleting
+        ? "Record is referenced by other records"
+        : "Referenced record does not exist";
     } else if (error.code === "23505") {
       error.statusCode = 409;
       error.message = "Record already exists";
@@ -20,6 +22,9 @@ const withDatabaseErrors = async (operation, deleting = false) => {
 
 export const getAllVaccines = (search) => repository.getAllVaccines(search);
 export const getVaccineById = (id) => repository.getVaccineById(id);
-export const createVaccine = (data) => withDatabaseErrors(() => repository.createVaccine(data));
-export const updateVaccine = (id, data) => withDatabaseErrors(() => repository.updateVaccine(id, data));
-export const deleteVaccine = (id) => withDatabaseErrors(() => repository.deleteVaccine(id), true);
+export const createVaccine = (data) =>
+  withDatabaseErrors(() => repository.createVaccine(data));
+export const updateVaccine = (id, data) =>
+  withDatabaseErrors(() => repository.updateVaccine(id, data));
+export const deleteVaccine = (id) =>
+  withDatabaseErrors(() => repository.deleteVaccine(id), true);
