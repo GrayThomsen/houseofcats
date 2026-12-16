@@ -6,6 +6,7 @@ import locationsRouter from "./api/locations/router.js";
 import staffRouter from "./api/staff/router.js";
 import rescuesRouter from "./api/rescues/router.js";
 import blacklistRouter from "./api/customers/blacklist/router.js";
+import adoptionsRouter from "./api/adoptions/router.js";
 
 const app = express();
 
@@ -24,6 +25,8 @@ app.use("/locations", locationsRouter);
 
 // staffRouter for all GET-routes related to staff
 app.use("/staff", staffRouter);
+
+app.use("/adoptions", adoptionsRouter);
 
 app.use(rescuesRouter);
 app.use(errorHandler);
