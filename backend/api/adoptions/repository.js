@@ -63,3 +63,36 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id where a.id = $1;`,
   );
   return data.rows;
 };
+
+export const getAdoptionHistory = async (id) => {
+  const data = await pool.query(
+    `SELECT
+    a.adoption_date,
+    a.adoption_end_date,
+    r.id                 AS animal_id,
+    r.name               AS rescue_name,
+    ra.name              AS rescue_race,
+    s.name               AS rescue_species,
+    c.id                 AS customer_id,
+    c.first_name AS customer_first_name,
+     c.last_name as customer_last_name,
+    ad.id                AS address_id,
+    ad.street,
+    ad.house_number,
+    ad.floor,
+    ad.door,
+    ad.post_code,
+    ad.city,
+    ad.country,
+    c.email              AS customer_email,
+    c.phone_number       AS customer_phone_number
+FROM public.adoptions AS a
+JOIN public.rescues   AS r  ON r.id  = a.fk_rescue_id
+JOIN public.races     AS ra ON ra.id = r.fk_race_id
+JOIN public.species   AS s  ON s.id  = ra.fk_species_id
+JOIN public.customers AS c  ON c.id  = a.fk_customer_id
+JOIN public.addresses AS ad ON ad.id = c.fk_address_id where r.id = $1;`,
+    [id],
+  );
+  return data.rows;
+};
