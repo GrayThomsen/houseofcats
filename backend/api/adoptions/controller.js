@@ -1,4 +1,5 @@
 import * as repository from "./repository.js";
+import * as service from "./service.js";
 import { validateId } from "../../utils/validateId.js";
 import createAdoptionSchema from "../../dto/adoption_schemas/createAdoption.dto.js";
 
@@ -39,6 +40,6 @@ export const createAdoption = async (req, res) => {
     throw error;
   }
 
-  const createdResult = await repository.createAdoption(result.data);
+  const createdResult = await service.createAdoption(result.data);
   return res.status(201).json(createdResult);
 };

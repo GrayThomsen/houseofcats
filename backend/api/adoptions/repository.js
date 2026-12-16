@@ -97,6 +97,20 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id where r.id = $1;`,
   return data.rows;
 };
 
+export const hasActiveAdoption = async (rescueId) => {
+  const data = await pool.query(
+    `SELECT EXISTS (
+       SELECT 1
+       FROM public.adoptions
+       WHERE fk_rescue_id = $1
+         AND adoption_end_date IS NULL
+     ) AS has_active_adoption`,
+    [rescueId],
+  );
+
+  return data.rows[0].has_active_adoption;
+};
+
 export const createAdoption = async (adoption) => {
   const data = await pool.query(
     `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, adoption_date, paid_price)
