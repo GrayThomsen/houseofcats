@@ -96,3 +96,14 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id where r.id = $1;`,
   );
   return data.rows;
 };
+
+export const createAdoption = async (adoption) => {
+  const data = await pool.query(
+    `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, adoption_date, paid_price)
+     VALUES ($1, $2, $3, $4)
+     RETURNING *`,
+    [adoption.fk_rescue_id, adoption.fk_customer_id, adoption.adoption_date, adoption.paid_price],
+  );
+
+  return data.rows[0];
+};

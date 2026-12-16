@@ -1,5 +1,6 @@
 import * as repository from "./repository.js";
 import { validateId } from "../../utils/validateId.js";
+import createAdoptionSchema from "../../dto/adoption_schemas/createAdoption.dto.js";
 
 // get all adoptions
 export const getAllAdoptions = async (req, res) => {
@@ -26,4 +27,18 @@ export const getAdoptionHistory = async (req, res) => {
   const adoptionHistory = await repository.getAdoptionHistory(id);
   // error handling
   return res.status(200).json(adoptionHistory);
+};
+
+// create new adoption
+export const createAdoption = async (req, res) => {
+  const result = createAdoptionSchema.safeParse(req.body);
+
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const createdResult = await repository.createAdoption(result.data);
+  return res.status(201).json(createdResult);
 };
