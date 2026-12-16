@@ -6,7 +6,14 @@ import vaccinesRouter from "./api/vaccines/router.js";
 import statusesRouter from "./api/statuses/router.js";
 import healthVisitsRouter from "./api/health_visits/router.js";
 import healthVisitsVaccinesRouter from "./api/health_visits_vaccines/router.js";
+
 import errorHandler from "./errors/errorhandler.js";
+// imports for routers
+import customerRouter from "./api/customers/router.js";
+import locationsRouter from "./api/locations/router.js";
+import staffRouter from "./api/staff/router.js";
+import rescuesRouter from "./api/rescues/router.js";
+import blacklistRouter from "./api/customers/blacklist/router.js";
 
 const app = express();
 
@@ -15,6 +22,16 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Hello World");
 });
+
+app.use("/customers/blacklist", blacklistRouter);
+
+app.use("/customers/", customerRouter);
+
+// locationsRouter for all GET-routes related to locations
+app.use("/locations", locationsRouter);
+
+// staffRouter for all GET-routes related to staff
+app.use("/staff", staffRouter);
 
 app.use(rescuesRouter);
 app.use(speciesRouter);
