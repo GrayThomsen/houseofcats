@@ -11,4 +11,6 @@ router.get("/:rescue_id/history", controller.getAdoptionHistory);
 
 router.get("/:id", controller.getAdoptionById);
 
+router.delete("/:id", controller.deleteAdoption);
+
 export default router;

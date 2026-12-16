@@ -43,3 +43,17 @@ export const createAdoption = async (req, res) => {
   const createdResult = await service.createAdoption(result.data);
   return res.status(201).json(createdResult);
 };
+
+export const deleteAdoption = async (req, res) => {
+  const id = validateId(req.params.id);
+  const deletedAdoption = await repository.deleteAdoption(id);
+  // errorhandling
+
+  if (deletedAdoption.length === 0) {
+    const error = new Error("Adoption not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return res.status(200).json(deletedAdoption);
+};

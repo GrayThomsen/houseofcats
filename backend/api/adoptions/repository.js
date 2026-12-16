@@ -121,3 +121,8 @@ export const createAdoption = async (adoption) => {
 
   return data.rows[0];
 };
+
+export const deleteAdoption = async (id) => {
+  const data = await pool.query(`DELETE FROM adoptions WHERE id = $1  RETURNING *`, [id]);
+  return data.rows;
+};
