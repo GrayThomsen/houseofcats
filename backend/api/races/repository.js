@@ -1,9 +1,12 @@
 import {pool} from "../../db.js";
 
-export const getAllRaces = async (search) => {
+export const getAllRaces = async (search, speciesId) => {
   const result = await pool.query(
-    "SELECT * FROM races WHERE $1::text IS NULL OR strpos(lower(name), lower($1)) > 0 ORDER BY id",
-    [search || null],
+    `SELECT * FROM races
+     WHERE ($1::text IS NULL OR strpos(lower(name), lower($1)) > 0)
+       AND ($2::integer IS NULL OR fk_species_id = $2)
+     ORDER BY id`,
+    [search || null, speciesId ?? null],
   );
   return result.rows;
 };

@@ -19,7 +19,8 @@ const invalidRescueDataErrors = new Set([
 ]);
 
 const rescueSelect = /* SQL */ `
-  SELECT r.*, COALESCE(
+  SELECT r.*, races.name AS race, species.id AS species_id, species.name AS species,
+  COALESCE(
     to_jsonb(c) - 'fk_rescue_id',
     to_jsonb(d) - 'fk_rescue_id',
     to_jsonb(rod) - 'fk_rescue_id',
@@ -28,25 +29,33 @@ const rescueSelect = /* SQL */ `
     '{}'::jsonb
   ) AS subtype
   FROM rescues r
-  LEFT JOIN rescue_cats c ON c.fk_rescue_id = r.id
-  LEFT JOIN rescue_dogs d ON d.fk_rescue_id = r.id
-  LEFT JOIN rescue_rodents rod ON rod.fk_rescue_id = r.id
+  LEFT JOIN rescue_cat c ON c.fk_rescue_id = r.id
+  LEFT JOIN rescue_dog d ON d.fk_rescue_id = r.id
+  LEFT JOIN rescue_rodent rod ON rod.fk_rescue_id = r.id
   LEFT JOIN rescue_fish f ON f.fk_rescue_id = r.id
-  LEFT JOIN rescue_birds b ON b.fk_rescue_id = r.id
-  LEFT JOIN races ON races.id = r.fk_race_id
-  LEFT JOIN species ON species.id = races.fk_species_id`;
+  LEFT JOIN rescue_bird b ON b.fk_rescue_id = r.id
+  JOIN races ON races.id = r.fk_race_id
+  JOIN species ON species.id = races.fk_species_id`;
 
 const flattenRescue = ({subtype, ...rescue}) => ({...rescue, ...subtype});
 
-export const getAllRescues = async (search) => {
+export const getAllRescues = async ({search, speciesId, raceId, locationId}) => {
   const result = await pool.query(
     `${rescueSelect}
-     WHERE $1::text IS NULL OR EXISTS (
+     WHERE ($1::text IS NULL OR EXISTS (
        SELECT 1 FROM unnest(ARRAY[r.name, r.sex, r.color, r.notes, races.name, species.name]) AS field
        WHERE strpos(lower(field), lower($1)) > 0
-     )
+     ))
+       AND ($2::integer IS NULL OR species.id = $2)
+       AND ($3::integer IS NULL OR races.id = $3)
+       AND ($4::integer IS NULL OR r.fk_location_id = $4)
      ORDER BY r.id`,
-    [search === undefined || search === "" ? null : search],
+    [
+      search === undefined || search === "" ? null : search,
+      speciesId ?? null,
+      raceId ?? null,
+      locationId ?? null,
+    ],
   );
   return result.rows.map(flattenRescue);
 };
@@ -68,17 +77,17 @@ export const getSpeciesByRaceId = async (raceId) => {
 
 const createRescueSubType = async (client, type, rescueId, data) => {
   const subtypes = {
-    cat: {table: "rescue_cats", fields: ["chipped", "grooming", "outdoor"]},
+    cat: {table: "rescue_cat", fields: ["chipped", "grooming", "outdoor"]},
     dog: {
-      table: "rescue_dogs",
+      table: "rescue_dog",
       fields: ["chipped", "grooming", "activity_level", "living_space"],
     },
     rodent: {
-      table: "rescue_rodents",
+      table: "rescue_rodent",
       fields: ["chipped", "grooming", "outdoor"],
     },
     fish: {table: "rescue_fish", fields: ["outdoor"]},
-    bird: {table: "rescue_birds", fields: ["outdoor"]},
+    bird: {table: "rescue_bird", fields: ["outdoor"]},
   };
 
   const subtype = subtypes[type];
@@ -113,10 +122,9 @@ const writeRescue = async (data, subType, id) => {
       data.tame,
       data.child_friendly,
       data.other_animals,
-      data.fk_dependent_on_other_rescue_id,
+      data.fk_dependant_on_other_rescue_id,
       data.fk_race_id,
       data.fk_location_id,
-      data.fk_status_id,
       data.notes,
     ];
     const result =
@@ -126,8 +134,8 @@ const writeRescue = async (data, subType, id) => {
             /* SQL */
             `INSERT INTO rescues (name, arrival_date, sex, sterile, img, price, weight,
           color, birthday_date, tame, child_friendly, other_animals,
-          fk_dependant_on_other_rescue_id, fk_race_id, fk_location_id, fk_status_id, notes)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+          fk_dependant_on_other_rescue_id, fk_race_id, fk_location_id, notes)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
          RETURNING *`,
             values,
           )
@@ -138,7 +146,7 @@ const writeRescue = async (data, subType, id) => {
           img = $5, price = $6, weight = $7, color = $8, birthday_date = $9,
           tame = $10, child_friendly = $11, other_animals = $12,
           fk_dependant_on_other_rescue_id = $13, fk_race_id = $14, fk_location_id = $15,
-          fk_status_id = $16, notes = $17 WHERE id = $18 RETURNING *`,
+          notes = $16 WHERE id = $17 RETURNING *`,
             [...values, id],
           );
 
@@ -154,11 +162,11 @@ const writeRescue = async (data, subType, id) => {
       // Only these known table names are used, so the interpolated table is safe.
       for (const table of [
         // Ensures that any subtype-specific data related to this rescue is removed before adding new data.
-        "rescue_cats",
-        "rescue_dogs",
-        "rescue_rodents",
+        "rescue_cat",
+        "rescue_dog",
+        "rescue_rodent",
         "rescue_fish",
-        "rescue_birds",
+        "rescue_bird",
       ]) {
         await client.query(`DELETE FROM ${table} WHERE fk_rescue_id = $1`, [
           id,
@@ -166,12 +174,12 @@ const writeRescue = async (data, subType, id) => {
       }
     }
 
-    const subTypeData = subType
-      ? await createRescueSubType(client, subType.type, rescue.id, subType.data)
-      : {};
+    if (subType) {
+      await createRescueSubType(client, subType.type, rescue.id, subType.data);
+    }
 
     await client.query("COMMIT");
-    return {...rescue, ...subTypeData};
+    return await getRescueById(rescue.id);
   } catch (error) {
     await client.query("ROLLBACK");
     if (invalidRescueDataErrors.has(error.code)) {

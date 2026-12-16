@@ -21,13 +21,18 @@ const requireRace = (race) => {
 };
 
 export const getAllRaces = async (req, res) => {
-  const {search} = req.query;
+  const {search, species_id} = req.query;
   if (search !== undefined && typeof search !== "string") {
     const error = new Error("Search must be a string");
     error.statusCode = 400;
     throw error;
   }
-  res.json(await service.getAllRaces(search));
+  if (species_id !== undefined && (!/^\d+$/.test(species_id) || Number(species_id) < 1)) {
+    const error = new Error("species_id must be a positive integer");
+    error.statusCode = 400;
+    throw error;
+  }
+  res.json(await service.getAllRaces(search, species_id === undefined ? undefined : Number(species_id)));
 };
 
 export const getRaceById = async (req, res) => {

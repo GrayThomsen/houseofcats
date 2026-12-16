@@ -20,7 +20,7 @@ const withDatabaseErrors = async (operation, deleting = false) => {
   }
 };
 
-export const getAllVaccines = (search) => repository.getAllVaccines(search);
+export const getAllVaccines = (search, speciesId) => repository.getAllVaccines(search, speciesId);
 export const getVaccineById = (id) => repository.getVaccineById(id);
 export const createVaccine = (data) =>
   withDatabaseErrors(() => repository.createVaccine(data));

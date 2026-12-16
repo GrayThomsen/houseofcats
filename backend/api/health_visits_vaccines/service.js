@@ -7,6 +7,13 @@ export const getVaccinesForVisit = async (id) => {
 };
 
 export const addVaccineToVisit = async (visitId, vaccineId) => {
+  const matches = await repository.vaccineMatchesVisit(visitId, vaccineId);
+  if (matches === false) {
+    const error = new Error("Vaccine species does not match the rescue species");
+    error.statusCode = 400;
+    throw error;
+  }
+
   try {
     return await repository.addVaccineToVisit(visitId, vaccineId);
   } catch (error) {

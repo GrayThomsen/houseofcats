@@ -24,6 +24,19 @@ export const addVaccineToVisit = async (visitId, vaccineId) => {
   return result.rows[0];
 };
 
+export const vaccineMatchesVisit = async (visitId, vaccineId) => {
+  const result = await pool.query(
+    `SELECT v.made_for_fk_species = races.fk_species_id AS matches
+     FROM health_visits h
+     JOIN rescues r ON r.id = h.fk_rescue_id
+     JOIN races ON races.id = r.fk_race_id
+     JOIN vaccines v ON v.id = $2
+     WHERE h.id = $1`,
+    [visitId, vaccineId],
+  );
+  return result.rows[0]?.matches;
+};
+
 export const removeVaccineFromVisit = async (visitId, vaccineId) => {
   const result = await pool.query(
     `DELETE FROM health_visits_vaccines WHERE fk_health_visit_id = $1 AND fk_vaccine_id = $2

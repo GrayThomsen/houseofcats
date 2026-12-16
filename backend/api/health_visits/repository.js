@@ -1,7 +1,6 @@
 import {pool} from "../../db.js";
 
-const fields = `id, fk_rescue_id, replace(created_date::text, ' ', 'T') AS created_date,
-  title, note, replace(updated_date::text, ' ', 'T') AS updated_date`;
+const fields = `id, fk_rescue_id, created_date, title, note, updated_date`;
 
 export const getAllHealthVisits = async (search, rescueId) => {
   const result = await pool.query(
@@ -21,18 +20,18 @@ export const getHealthVisitById = async (id) => {
 
 export const createHealthVisit = async (data) => {
   const result = await pool.query(
-    `INSERT INTO health_visits (fk_rescue_id, created_date, title, note, updated_date)
-     VALUES ($1, $2, $3, $4, $5) RETURNING ${fields}`,
-    [data.fk_rescue_id, data.created_date, data.title, data.note, data.updated_date],
+    `INSERT INTO health_visits (fk_rescue_id, created_date, title, note)
+     VALUES ($1, $2, $3, $4) RETURNING ${fields}`,
+    [data.fk_rescue_id, data.created_date, data.title, data.note],
   );
   return result.rows[0];
 };
 
 export const updateHealthVisit = async (id, data) => {
   const result = await pool.query(
-    `UPDATE health_visits SET fk_rescue_id = $1, created_date = $2, title = $3, note = $4, updated_date = $5
-     WHERE id = $6 RETURNING ${fields}`,
-    [data.fk_rescue_id, data.created_date, data.title, data.note, data.updated_date, id],
+    `UPDATE health_visits SET fk_rescue_id = $1, created_date = $2, title = $3, note = $4
+     WHERE id = $5 RETURNING ${fields}`,
+    [data.fk_rescue_id, data.created_date, data.title, data.note, id],
   );
   return result.rows[0];
 };

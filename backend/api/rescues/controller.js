@@ -20,14 +20,31 @@ const parseRescue = async (body) => {
 };
 
 export const getAllRescues = async (req, res) => {
-  const {search} = req.query;
+  const {search, species_id, race_id, location_id} = req.query;
   if (search !== undefined && typeof search !== "string") {
     const error = new Error("Search must be a string");
     error.statusCode = 400;
     throw error;
   }
 
-  const allRescues = await rescuesServices.getAllRescues(search);
+  const numericFilters = {};
+  for (const [name, value] of Object.entries({
+    speciesId: species_id,
+    raceId: race_id,
+    locationId: location_id,
+  })) {
+    if (value !== undefined && (!/^\d+$/.test(value) || Number(value) < 1)) {
+      const error = new Error(`${name} must be a positive integer`);
+      error.statusCode = 400;
+      throw error;
+    }
+    numericFilters[name] = value === undefined ? undefined : Number(value);
+  }
+
+  const allRescues = await rescuesServices.getAllRescues({
+    search,
+    ...numericFilters,
+  });
   res.status(200).json(allRescues);
 };
 

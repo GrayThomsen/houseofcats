@@ -35,6 +35,10 @@ const getSubtype = async (data) => {
     return undefined;
   }
 
+  if (Object.keys(fields).length === 0) {
+    return undefined;
+  }
+
   const result = subtype.schema.omit({fk_rescue_id: true}).safeParse(fields);
   if (!result.success) {
     const error = new Error(result.error.message);
@@ -44,7 +48,7 @@ const getSubtype = async (data) => {
   return {type: subtype.type, data: result.data};
 };
 
-export const getAllRescues = (search) => repository.getAllRescues(search);
+export const getAllRescues = (filters) => repository.getAllRescues(filters);
 export const getRescueById = (id) => repository.getRescueById(id);
 export const createRescue = async (data) => repository.createRescue(data, await getSubtype(data));
 export const updateRescue = async (id, data) => repository.updateRescue(id, data, await getSubtype(data));
