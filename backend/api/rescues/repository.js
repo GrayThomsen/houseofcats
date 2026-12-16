@@ -142,6 +142,7 @@ const writeRescueSubtype = async (client, rescueId, subtype) => {
 
   const table = `rescue_${subtype.type}`;
   await client.query(
+    /*SQL */
     `INSERT INTO ${table} (fk_rescue_id, ${fields.join(", ")})
      VALUES ($1, ${fields.map((_, index) => `$${index + 2}`).join(", ")})`,
     [rescueId, ...fields.map((field) => subtype.data[field] ?? null)],
@@ -180,6 +181,7 @@ const writeRescue = async (data, subtype, id) => {
     const result =
       id === undefined
         ? await client.query(
+            /* SQL */
             `INSERT INTO rescues (
               name, arrival_date, sex, sterile, img, price, weight, color,
               birthday_date, tame, child_friendly, other_animals,
@@ -191,6 +193,7 @@ const writeRescue = async (data, subtype, id) => {
             values,
           )
         : await client.query(
+            /* SQL */
             `UPDATE rescues SET
               name = $1, arrival_date = $2, sex = $3, sterile = $4,
               img = $5, price = $6, weight = $7, color = $8,
