@@ -45,6 +45,8 @@ const rescueSelect = /* SQL */ `
     locations.name AS location,
     dependant.name AS dependant_on,
     COALESCE(
+      -- This goes through each subtype table and merges the JSONB representation, removing the foreign key to the rescue.
+      -- If a subtype table has no entry for this rescue, it will contribute an empty JSONB object.
       to_jsonb(c) - 'fk_rescue_id',
       to_jsonb(d) - 'fk_rescue_id',
       to_jsonb(rod) - 'fk_rescue_id',
