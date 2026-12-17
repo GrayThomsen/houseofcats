@@ -1,5 +1,5 @@
 // Database
-import { pool } from "../../db.js";
+import {pool} from "../../db.js";
 
 // GET all staff
 export async function getAllStaff() {
@@ -9,7 +9,9 @@ export async function getAllStaff() {
 
 // GET specific staff
 export async function getStaffById(id) {
-  const result = await pool.query(/*sql*/ `SELECT * FROM staff WHERE id = $1`, [id]);
+  const result = await pool.query(/*sql*/ `SELECT * FROM staff WHERE id = $1`, [
+    id,
+  ]);
 
   if (result.rowCount === 0) {
     return null;
@@ -41,7 +43,14 @@ export async function createStaff(staff) {
       VALUES ($1, $2, $3, $4, $5, $6)
       RETURNING *
     `,
-    [staff.first_name, staff.last_name, staff.phone_number, staff.email, staff.img, staff.fk_location],
+    [
+      staff.first_name,
+      staff.last_name,
+      staff.phone_number,
+      staff.email,
+      staff.img,
+      staff.fk_location,
+    ],
   );
 
   return result.rows[0];
@@ -61,7 +70,15 @@ export async function updateStaff(id, staff) {
       WHERE id = $7
       RETURNING *
     `,
-    [staff.first_name, staff.last_name, staff.phone_number, staff.email, staff.img, staff.fk_location, id],
+    [
+      staff.first_name,
+      staff.last_name,
+      staff.phone_number,
+      staff.email,
+      staff.img,
+      staff.fk_location,
+      id,
+    ],
   );
 
   if (result.rowCount === 0) {
@@ -73,7 +90,10 @@ export async function updateStaff(id, staff) {
 
 // DELETE staff
 export async function deleteStaff(id) {
-  const result = await pool.query(/*sql*/ `DELETE FROM staff WHERE id = $1 RETURNING *`, [id]);
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM staff WHERE id = $1 RETURNING *`,
+    [id],
+  );
 
   if (result.rowCount === 0) {
     return null;

@@ -1,28 +1,12 @@
 import {pool} from "../../db.js";
 
-const postgresErrorCodes = {
-  foreignKeyViolation: "23503",
-  stringDataRightTruncation: "22001",
-  numericValueOutOfRange: "22003",
-  invalidDatetimeFormat: "22007",
-  datetimeFieldOverflow: "22008",
-};
-
 const invalidRescueDataErrors = new Set([
-  postgresErrorCodes.foreignKeyViolation,
-  postgresErrorCodes.stringDataRightTruncation,
-  postgresErrorCodes.numericValueOutOfRange,
-  postgresErrorCodes.invalidDatetimeFormat,
-  postgresErrorCodes.datetimeFieldOverflow,
+  "23503", // A rescue's race, location, or dependant reference is invalid.
+  "22001", // A string exceeds the length allowed by its database column.
+  "22003", // A numeric value exceeds the range allowed by its database column.
+  "22007", // A date/time value has an invalid format.
+  "22008", // A date/time value is outside PostgreSQL's supported range.
 ]);
-
-const subtypeTables = [
-  "rescue_cat",
-  "rescue_dog",
-  "rescue_rodent",
-  "rescue_fish",
-  "rescue_bird",
-];
 
 const subtypeFields = {
   cat: ["chipped", "grooming", "outdoor"],
@@ -31,6 +15,27 @@ const subtypeFields = {
   fish: ["outdoor"],
   bird: ["outdoor"],
 };
+const subtypeTables = Object.keys(subtypeFields).map(
+  (type) => `rescue_${type}`,
+);
+const rescueFields = [
+  "name",
+  "arrival_date",
+  "sex",
+  "sterile",
+  "img",
+  "price",
+  "weight",
+  "color",
+  "birthday_date",
+  "tame",
+  "child_friendly",
+  "other_animals",
+  "fk_dependant_on_other_rescue_id",
+  "fk_race_id",
+  "fk_location_id",
+  "notes",
+];
 
 const rescueSelect = /* SQL */ `
   SELECT r.*,
@@ -39,16 +44,14 @@ const rescueSelect = /* SQL */ `
     species.name AS species,
     locations.name AS location,
     dependant.name AS dependant_on,
-  CASE
-  -- To JSONB: Convert the subtype row to a JSONB object and remove the foreign key field
-  -- This allows us to store subtype-specific data as a JSONB object within the main rescue row
-    WHEN c.fk_rescue_id IS NOT NULL THEN to_jsonb(c) - 'fk_rescue_id'
-    WHEN d.fk_rescue_id IS NOT NULL THEN to_jsonb(d) - 'fk_rescue_id'
-    WHEN rod.fk_rescue_id IS NOT NULL THEN to_jsonb(rod) - 'fk_rescue_id'
-    WHEN f.fk_rescue_id IS NOT NULL THEN to_jsonb(f) - 'fk_rescue_id'
-    WHEN b.fk_rescue_id IS NOT NULL THEN to_jsonb(b) - 'fk_rescue_id'
-    ELSE '{}'::jsonb
-  END AS subtype
+    COALESCE(
+      to_jsonb(c) - 'fk_rescue_id',
+      to_jsonb(d) - 'fk_rescue_id',
+      to_jsonb(rod) - 'fk_rescue_id',
+      to_jsonb(f) - 'fk_rescue_id',
+      to_jsonb(b) - 'fk_rescue_id',
+      '{}'::jsonb
+    ) AS subtype
   FROM rescues r
   LEFT JOIN rescue_cat c ON c.fk_rescue_id = r.id
   LEFT JOIN rescue_dog d ON d.fk_rescue_id = r.id
@@ -150,6 +153,21 @@ const writeRescueSubtype = async (client, rescueId, subtype) => {
   );
 };
 
+const writeRescueRow = (client, data, id) => {
+  const values = rescueFields.map((field) => data[field]);
+  const query =
+    id === undefined
+      ? /* SQL */ `INSERT INTO rescues (${rescueFields.join(", ")})
+         VALUES (${rescueFields.map((_, index) => `$${index + 1}`).join(", ")})
+         RETURNING *`
+      : /* SQL */ `UPDATE rescues SET
+           ${rescueFields.map((field, index) => `${field} = $${index + 1}`).join(", ")}
+         WHERE id = $${rescueFields.length + 1}
+         RETURNING *`;
+
+  return client.query(query, id === undefined ? values : [...values, id]);
+};
+
 const writeRescue = async (data, subtype, id) => {
   const client = await pool.connect();
 
@@ -160,51 +178,7 @@ const writeRescue = async (data, subtype, id) => {
       await deleteRescueSubtypes(client, id);
     }
 
-    const values = [
-      data.name,
-      data.arrival_date,
-      data.sex,
-      data.sterile,
-      data.img,
-      data.price,
-      data.weight,
-      data.color,
-      data.birthday_date,
-      data.tame,
-      data.child_friendly,
-      data.other_animals,
-      data.fk_dependant_on_other_rescue_id,
-      data.fk_race_id,
-      data.fk_location_id,
-      data.notes,
-    ];
-
-    const result =
-      id === undefined
-        ? await client.query(
-            /* SQL */
-            `INSERT INTO rescues (
-              name, arrival_date, sex, sterile, img, price, weight, color,
-              birthday_date, tame, child_friendly, other_animals,
-              fk_dependant_on_other_rescue_id, fk_race_id, fk_location_id, notes
-            ) VALUES (
-              $1, $2, $3, $4, $5, $6, $7, $8,
-              $9, $10, $11, $12, $13, $14, $15, $16
-            ) RETURNING *`,
-            values,
-          )
-        : await client.query(
-            /* SQL */
-            `UPDATE rescues SET
-              name = $1, arrival_date = $2, sex = $3, sterile = $4,
-              img = $5, price = $6, weight = $7, color = $8,
-              birthday_date = $9, tame = $10, child_friendly = $11,
-              other_animals = $12, fk_dependant_on_other_rescue_id = $13,
-              fk_race_id = $14, fk_location_id = $15, notes = $16
-             WHERE id = $17
-             RETURNING *`,
-            [...values, id],
-          );
+    const result = await writeRescueRow(client, data, id);
 
     const rescue = result.rows[0];
     if (!rescue) {
@@ -240,7 +214,7 @@ export const deleteRescue = async (id) => {
     );
     return result.rows[0];
   } catch (error) {
-    if (error.code === postgresErrorCodes.foreignKeyViolation) {
+    if (error.code === "23503") {
       error.statusCode = 409;
       error.message = "Rescue is referenced by other records";
     }
