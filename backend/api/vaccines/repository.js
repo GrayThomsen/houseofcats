@@ -4,9 +4,10 @@ import {pool} from "../../db.js";
 export const getAllVaccines = async (search, speciesId) => {
   const result = await pool.query(
     /* SQL */
-    //Omit the filter when search is null; otherwise match the title case-insensitively.
-    `SELECT * FROM vaccines
-     WHERE ($1::text IS NULL OR strpos(lower(title), lower($1)) > 0)
+    `
+    -- Omit the filter when search is null; otherwise match the title case-insensitively.
+    SELECT * FROM vaccines
+     WHERE ($1::text IS NULL OR title ILIKE '%' || $1 || '%')
        AND ($2::integer IS NULL OR made_for_fk_species = $2)
      ORDER BY id`,
     [search || null, speciesId ?? null],

@@ -5,7 +5,18 @@ info:
 
 http:
   method: GET
-  url: "{{localhost}}/rescues"
+  url: "{{localhost}}/rescues?search=Loke"
+  params:
+    - name: search
+      value: Loke
+      type: query
+    - name: search
+      value: freja
+      type: query
+      disabled: true
+  body:
+    type: json
+    data: ""
   auth: inherit
 
 settings:

@@ -2,8 +2,9 @@ import {pool} from "../../db.js";
 
 export const getAllRaces = async (search, speciesId) => {
   const result = await pool.query(
+    /*SQL */
     `SELECT * FROM races
-     WHERE ($1::text IS NULL OR strpos(lower(name), lower($1)) > 0)
+     WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
        AND ($2::integer IS NULL OR fk_species_id = $2)
      ORDER BY id`,
     [search || null, speciesId ?? null],
@@ -12,12 +13,17 @@ export const getAllRaces = async (search, speciesId) => {
 };
 
 export const getRaceById = async (id) => {
-  const result = await pool.query("SELECT * FROM races WHERE id = $1", [id]);
+  const result = await pool.query(
+    /*SQL */
+    `SELECT * FROM races WHERE id = $1`,
+    [id],
+  );
   return result.rows[0];
 };
 
 export const createRace = async ({name, fk_species_id}) => {
   const result = await pool.query(
+    /*SQL */
     "INSERT INTO races (name, fk_species_id) VALUES ($1, $2) RETURNING *",
     [name, fk_species_id],
   );
