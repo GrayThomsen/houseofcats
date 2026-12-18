@@ -1,4 +1,5 @@
 import * as repository from "./repository.js";
+import createStaffSchema from "../../dto/staff_schemas/createStaff.dto.js";
 
 // GET all staff
 export const getStaff = async (req, res) => {
@@ -26,8 +27,9 @@ export const getStaffRoles = async (req, res) => {
 
 // POST new staff
 export const createStaff = async (req, res) => {
-  const staff = await repository.createStaff(req.body);
-  return res.status(201).json(staff);
+  const staff = createStaffSchema.parse(req.body);
+  const createdStaff = await repository.createStaff(staff);
+  return res.status(201).json(createdStaff);
 };
 
 // PUT update staff

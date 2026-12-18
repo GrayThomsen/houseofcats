@@ -1,4 +1,7 @@
 import express from "express";
+
+import cors from "cors";
+
 import { router as customerRouter } from "./api/customers/router.js";
 
 import locationsRouter from "./api/locations/router.js";
@@ -7,6 +10,7 @@ import rescuesRouter from "./api/rescues/router.js";
 import errorHandler from "./errors/errorhandler.js";
 
 const app = express();
+app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use(express.json());
 
