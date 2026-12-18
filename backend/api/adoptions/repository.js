@@ -2,8 +2,8 @@ import { pool } from "../../db.js";
 
 export const getAllAdoptions = async () => {
   const data = await pool.query(`SELECT
-    a.adoption_date,
-    a.adoption_end_date,
+    a.start_date,
+    a.end_date,
     r.id                 AS animal_id,
     r.name               AS rescue_name,
     ra.name              AS rescue_race,
@@ -34,8 +34,8 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id;`);
 export const getAdoptionById = async (id) => {
   const data = await pool.query(
     `SELECT
-    a.adoption_date,
-    a.adoption_end_date,
+    a.start_date,
+    a.end_date,
     r.id                 AS animal_id,
     r.name               AS rescue_name,
     ra.name              AS rescue_race,
@@ -67,8 +67,8 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id where a.id = $1;`,
 export const getAdoptionHistory = async (id) => {
   const data = await pool.query(
     `SELECT
-    a.adoption_date,
-    a.adoption_end_date,
+    a.start_date,
+    a.end_date,
     r.id                 AS animal_id,
     r.name               AS rescue_name,
     ra.name              AS rescue_race,
@@ -103,7 +103,7 @@ export const hasActiveAdoption = async (rescueId) => {
        SELECT 1
        FROM public.adoptions
        WHERE fk_rescue_id = $1
-         AND adoption_end_date IS NULL
+         AND end_date IS NULL
      ) AS has_active_adoption`,
     [rescueId],
   );
@@ -113,10 +113,10 @@ export const hasActiveAdoption = async (rescueId) => {
 
 export const createAdoption = async (adoption) => {
   const data = await pool.query(
-    `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, adoption_date, paid_price)
+    `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, start_date, paid_price)
      VALUES ($1, $2, $3, $4)
      RETURNING *`,
-    [adoption.fk_rescue_id, adoption.fk_customer_id, adoption.adoption_date, adoption.paid_price],
+    [adoption.fk_rescue_id, adoption.fk_customer_id, adoption.start_date, adoption.paid_price],
   );
 
   return data.rows[0];

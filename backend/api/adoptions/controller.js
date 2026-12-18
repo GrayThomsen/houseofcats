@@ -24,7 +24,7 @@ export const getAdoptionById = async (req, res) => {
 };
 
 export const getAdoptionHistory = async (req, res) => {
-  const id = validateId(req.params.id);
+  const id = validateId(req.params.rescue_id);
   const adoptionHistory = await repository.getAdoptionHistory(id);
   // error handling
   return res.status(200).json(adoptionHistory);

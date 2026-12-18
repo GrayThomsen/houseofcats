@@ -13,6 +13,8 @@ import * as repository from "./repository.js";
 
 // if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
 
+// customer must not be under 18
+
 // checks if the animal has already have an active adoption
 export const createAdoption = async (adoption) => {
   const hasActiveAdoption = await repository.hasActiveAdoption(adoption.fk_rescue_id);
