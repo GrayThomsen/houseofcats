@@ -94,7 +94,7 @@ export const getAllRescues = async ({
          locations.name,
          dependant.name
        ]) AS field
-       WHERE strpos(lower(field), lower($1)) > 0
+       WHERE field ILIKE '%' || $1 || '%'
      ))
      AND ($2::integer IS NULL OR species.id = $2)
      AND ($3::integer IS NULL OR races.id = $3)
@@ -195,6 +195,7 @@ const writeRescue = async (data, subtype, id) => {
     await client.query("ROLLBACK");
     if (invalidRescueDataErrors.has(error.code)) {
       error.statusCode = 400;
+      error.message = "Invalid rescue data";
     }
     throw error;
   } finally {
