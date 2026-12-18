@@ -1,6 +1,10 @@
 import {pool} from "../../db.js";
 
-const fields = `id, fk_rescue_id, created_date, title, note, updated_date`;
+// Notice the "to_char" for date formatting in the fields list
+const fields = `id, fk_rescue_id,
+  to_char(created_date, 'YYYY-MM-DD') AS created_date,
+  title, note,
+  to_char(updated_date, 'YYYY-MM-DD') AS updated_date`;
 
 export const getAllHealthVisits = async (search, rescueId) => {
   const result = await pool.query(
