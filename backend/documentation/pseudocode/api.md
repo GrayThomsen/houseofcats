@@ -1,11 +1,11 @@
 # Rescue endpoints
 
-- `POST /rescues` creates a rescue and returns it with status 201.
-- `GET /rescues` returns an array, including an empty array when there are no matches.
-  `GET /rescues?search=text` filters by a case-insensitive, literal substring of
-  the name, sex, color, notes, race name, or species name.
-- `GET /rescues?species_id=1&race_id=2&location_id=3` supports positive-integer
-  filters for species, race, and location. Filters can be combined.
+- `POST /rescues` Opretter nyt "rescue" og returnerer det med status 201.
+- `GET /rescues` returnerer et array, inklusive et tomt array, når der ikke er nogen matches på en mulig søgning.
+  `GET /rescues?search=text` filtrerer efter en case-insensitive, literal substring af
+  navnet, kønnet, farven, noterne, racens navn eller artens navn.
+- `GET /rescues?species_id=1&race_id=2&location_id=3` understøtter positive heltal
+  filtre for art, race og lokation. Filtre kan kombineres.
 - `GET /rescues/:id` returns a rescue, or 404 if it does not exist.
 - `PUT /rescues/:id` replaces a rescue using the same complete body as POST and
   returns the updated rescue. Species-specific fields are replaced as well.
