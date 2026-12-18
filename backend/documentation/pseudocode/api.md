@@ -1,16 +1,16 @@
 # Rescue endpoints
 
 - `POST /rescues` Opretter nyt "rescue" og returnerer det med status 201.
-- `GET /rescues` returnerer et array, inklusive et tomt array, når der ikke er nogen matches på en mulig søgning.
+- `GET /rescues` returnerer et array med alle rescues.
   `GET /rescues?search=text` filtrerer efter en case-insensitive, literal substring af
-  navnet, kønnet, farven, noterne, racens navn eller artens navn.
+  navnet, kønnet, farven, noterne, racens navn eller artens navn. Man får så kun de rescues, der matcher søgeteksten eller et tomt array, hvis ingen matches findes.
 - `GET /rescues?species_id=1&race_id=2&location_id=3` understøtter positive heltal
   filtre for art, race og lokation. Filtre kan kombineres.
-- `GET /rescues/:id` returns a rescue, or 404 if it does not exist.
-- `PUT /rescues/:id` replaces a rescue using the same complete body as POST and
-  returns the updated rescue. Species-specific fields are replaced as well.
-- `DELETE /rescues/:id` returns 204 on deletion, 404 if absent, or 409 if
-  referenced by an adoption, health visit, or another rescue.
+- `GET /rescues/:id` returnerer et "rescue" eller 404, hvis det ikke findes.
+- `PUT /rescues/:id` erstatter et "rescue" ved brug af samme komplette body som POST og
+  returnerer det opdaterede "rescue". Arts-specifikke felter erstattes også.
+- `DELETE /rescues/:id` returnerer 204 ved sletning, 404 hvis fraværende, eller 409 hvis
+  refereret af en adoption, helbredsbesøg eller et andet "rescue".
 
 POST and PUT require all common fields in `dto/rescue_schemas/createRescue.dto.js`,
 including nullable fields. The request and response use the database column name
