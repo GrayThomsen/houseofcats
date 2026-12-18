@@ -16,7 +16,7 @@ export const getStaffById = async (req, res) => {
     return res.status(200).json(staff);
   }
 
-  return res.status(404).json({ error: "Staff not found." });
+  return res.status(404).json({error: "Staff not found."});
 };
 
 // GET staff roles
@@ -40,7 +40,7 @@ export const updateStaff = async (req, res) => {
     return res.status(200).json(staff);
   }
 
-  return res.status(404).json({ error: "Staff not found." });
+  return res.status(404).json({error: "Staff not found."});
 };
 
 // DELETE staff
@@ -51,5 +51,5 @@ export const deleteStaff = async (req, res) => {
     return res.status(200).json(staff);
   }
 
-  return res.status(404).json({ error: "Staff not found." });
+  return res.status(404).json({error: "Staff not found."});
 };

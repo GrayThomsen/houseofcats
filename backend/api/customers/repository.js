@@ -53,10 +53,18 @@ export const deleteCustomer = async (id) => {
   return data.rows;
 };
 
-// ! missing repository for updateCustomer
-
-// --- blacklist ----
-export const getAllBlacklistedCustomers = async () => {
-  const data = await pool.query(`SELECT * FROM blacklist`);
+// ! this dont take the address stuff into consideration
+export const updateCustomer = async (id, customer) => {
+  const data = await pool.query(
+    `UPDATE customers
+     SET first_name = $2,
+         last_name = $3,
+         phone_number = $4,
+         email = $5,
+         birthday_date = $6
+     WHERE id = $1
+     RETURNING *`,
+    [id, customer.first_name, customer.last_name, customer.phone_number, customer.email, customer.birthday_date],
+  );
   return data.rows;
 };

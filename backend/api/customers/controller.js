@@ -1,5 +1,6 @@
 import * as repository from "./repository.js";
 import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.dto.js";
+
 // get all customers
 export const getAllCustomers = async (req, res) => {
   const all = await repository.getAllCustomers();
@@ -29,22 +30,16 @@ export const getCustomerById = async (req, res) => {
 
 export const deleteCustomer = async (req, res) => {
   const id = req.params.id;
-  const single = await repository.deleteCustomer(id);
+  const deletion = await repository.deleteCustomer(id);
 
   //TODO: send error if there isnt any customer with chosen id
   // "no customer with chosen id"
-  return res.status(200).json(single, "customer succesfully deleted");
+  return res.status(200).json(deletion);
 };
 
-// export const updateCustomer = async (req, res) => {
-//   const id = req.params.id;
-//   const customer = req.body;
-//   const updatedCustomer = await repository.updateCustomer(id, customer);
-//   return res.status(200).json(updatedCustomer);
-// };
-
-// --- blacklist ----
-export const getAllBlacklistedCustomers = async (req, res) => {
-  const all = await repository.getAllBlacklistedCustomers();
-  return res.status(200).json(all);
+export const updateCustomer = async (req, res) => {
+  const id = req.params.id;
+  const customer = req.body;
+  const updatedCustomer = await repository.updateCustomer(id, customer);
+  return res.status(200).json(updatedCustomer);
 };
