@@ -1,4 +1,7 @@
 import express from "express";
+
+import cors from "cors";
+
 // import errorhandler to handle errors in the application
 import errorHandler from "./errors/errorhandler.js";
 // imports for routers
@@ -15,6 +18,7 @@ import staffRouter from "./api/staff/router.js";
 import blacklistRouter from "./api/customers/blacklist/router.js";
 
 const app = express();
+app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use(express.json());
 
