@@ -1,1 +1,0 @@
-<!-- This document contains project documentation -->

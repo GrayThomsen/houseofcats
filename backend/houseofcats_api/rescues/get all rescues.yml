@@ -5,7 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{localhost}}/rescues"
+  url: "{{localhost}}/rescues?search=Freja"
+  params:
+    - name: search
+      value: Freja
+      type: query
+  body:
+    type: json
+    data: ""
   auth: inherit
 
 settings:

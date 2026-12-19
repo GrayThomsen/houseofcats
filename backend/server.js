@@ -1,14 +1,25 @@
 import express from "express";
+
+import cors from "cors";
+
+// import errorhandler to handle errors in the application
 import errorHandler from "./errors/errorhandler.js";
 // imports for routers
+import rescuesRouter from "./api/rescues/router.js";
+import speciesRouter from "./api/species/router.js";
+import racesRouter from "./api/races/router.js";
+import vaccinesRouter from "./api/vaccines/router.js";
+import statusesRouter from "./api/statuses/router.js";
+import healthVisitsRouter from "./api/health_visits/router.js";
+import healthVisitsVaccinesRouter from "./api/health_visits_vaccines/router.js";
 import customerRouter from "./api/customers/router.js";
 import locationsRouter from "./api/locations/router.js";
 import staffRouter from "./api/staff/router.js";
-import rescuesRouter from "./api/rescues/router.js";
 import blacklistRouter from "./api/customers/blacklist/router.js";
 import adoptionsRouter from "./api/adoptions/router.js";
 
 const app = express();
+app.use(cors({ origin: "http://localhost:5173" }));
 
 app.use(express.json());
 
@@ -29,6 +40,12 @@ app.use("/staff", staffRouter);
 app.use("/adoptions", adoptionsRouter);
 
 app.use(rescuesRouter);
+app.use(speciesRouter);
+app.use(racesRouter);
+app.use(vaccinesRouter);
+app.use(statusesRouter);
+app.use(healthVisitsRouter);
+app.use(healthVisitsVaccinesRouter);
 app.use(errorHandler);
 
 app.listen(3000, () => {
