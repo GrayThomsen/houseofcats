@@ -9,6 +9,7 @@ export const getAllCustomers = async () => {
   c.email,
   c.birthday_date,
   c.created_at_date,
+  b.fk_customer_id IS NOT NULL AS is_blacklisted,
   jsonb_build_object(
     'street', a.street,
     'house_number', a.house_number,
@@ -19,7 +20,8 @@ export const getAllCustomers = async () => {
     'country', a.country
   ) AS address
 FROM customers AS c
-JOIN addresses AS a ON c.fk_address_id = a.id;`);
+JOIN addresses AS a ON c.fk_address_id = a.id
+LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id;`);
 
   return data.rows;
 };
@@ -44,7 +46,13 @@ export const createCustomer = async (customer) => {
 };
 
 export const getCustomerById = async (id) => {
-  const data = await pool.query(`SELECT * FROM customers WHERE id = $1`, [id]);
+  const data = await pool.query(
+    `SELECT c.*, b.fk_customer_id IS NOT NULL AS is_blacklisted
+    FROM customers AS c
+    LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
+    WHERE c.id = $1`,
+    [id],
+  );
   return data.rows;
 };
 
