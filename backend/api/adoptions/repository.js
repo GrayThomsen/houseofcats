@@ -122,6 +122,28 @@ export const createAdoption = async (adoption) => {
   return data.rows[0];
 };
 
+export const updateAdoption = async (adoption) => {
+  const assignments = [];
+  const params = [adoption.id];
+
+  if (adoption.end_date !== undefined) {
+    params.push(adoption.end_date);
+    assignments.push(`end_date=$${params.length}`);
+  }
+
+  if (adoption.fk_status_id !== undefined) {
+    params.push(adoption.fk_status_id);
+    assignments.push(`fk_status_id=$${params.length}`);
+  }
+
+  const data = await pool.query(
+    `UPDATE adoptions SET ${assignments.join(", ")} WHERE id=$1 RETURNING *`,
+    params,
+  );
+
+  return data.rows[0];
+};
+
 export const deleteAdoption = async (id) => {
   const data = await pool.query(`DELETE FROM adoptions WHERE id = $1  RETURNING *`, [id]);
   return data.rows;

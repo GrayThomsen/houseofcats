@@ -2,6 +2,7 @@ import * as repository from "./repository.js";
 import * as service from "./service.js";
 import { validateId } from "../../utils/validateId.js";
 import createAdoptionSchema from "../../dto/adoption_schemas/createAdoption.dto.js";
+import updateAdoptionSchema from "../../dto/adoption_schemas/updateAdoption.dto.js";
 
 // get all adoptions
 export const getAllAdoptions = async (req, res) => {
@@ -56,4 +57,18 @@ export const deleteAdoption = async (req, res) => {
   }
 
   return res.status(200).json(deletedAdoption);
+};
+
+export const updateAdoption = async (req, res) => {
+  const id = validateId(req.params.id);
+  const result = updateAdoptionSchema.safeParse(req.body);
+
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const updatedAdoption = await service.updateAdoption({ ...result.data, id });
+  return res.status(200).json(updatedAdoption);
 };

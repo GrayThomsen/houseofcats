@@ -27,3 +27,7 @@ export const createAdoption = async (adoption) => {
 
   return repository.createAdoption(adoption);
 };
+
+export const updateAdoption = async (adoption) => {
+  return repository.updateAdoption(adoption);
+};

@@ -13,4 +13,5 @@ router.get("/:id", controller.getAdoptionById);
 
 router.delete("/:id", controller.deleteAdoption);
 
+router.put("/:id", controller.updateAdoption);
 export default router;
