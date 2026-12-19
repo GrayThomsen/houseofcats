@@ -1,4 +1,5 @@
 import * as z from "zod";
+import createAddressSchema from "../address_schemas/createAddress.dto.js";
 
 export const updateCustomerSchema = z.strictObject({
   first_name: z.string().trim().min(1).max(255),
@@ -6,6 +7,7 @@ export const updateCustomerSchema = z.strictObject({
   phone_number: z.string().trim().min(1).max(16),
   email: z.string().trim().email().max(255),
   birthday_date: z.coerce.date(),
+  address: createAddressSchema,
 });
 
 export default updateCustomerSchema;

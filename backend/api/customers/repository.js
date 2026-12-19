@@ -53,18 +53,60 @@ export const deleteCustomer = async (id) => {
   return data.rows;
 };
 
-// ! this dont take the address stuff into consideration
 export const updateCustomer = async (id, customer) => {
+  const { address } = customer;
   const data = await pool.query(
-    `UPDATE customers
-     SET first_name = $2,
-         last_name = $3,
-         phone_number = $4,
-         email = $5,
-         birthday_date = $6
-     WHERE id = $1
-     RETURNING *`,
-    [id, customer.first_name, customer.last_name, customer.phone_number, customer.email, customer.birthday_date],
+    `WITH updated_customer AS (
+       UPDATE customers AS c
+       SET first_name = $2,
+           last_name = $3,
+           phone_number = $4,
+           email = $5,
+           birthday_date = $6
+       WHERE c.id = $1
+         AND EXISTS (SELECT 1 FROM addresses AS a WHERE a.id = c.fk_address_id)
+       RETURNING c.*
+     ),
+     updated_address AS (
+       UPDATE addresses AS a
+       SET street = $7,
+           house_number = $8,
+           floor = $9,
+           door = $10,
+           post_code = $11,
+           city = $12,
+           country = $13
+       FROM updated_customer AS c
+       WHERE a.id = c.fk_address_id
+       RETURNING a.street, a.house_number, a.floor, a.door, a.post_code, a.city, a.country
+     )
+     SELECT c.*, jsonb_build_object(
+       'street', a.street,
+       'house_number', a.house_number,
+       'floor', a.floor,
+       'door', a.door,
+       'post_code', a.post_code,
+       'city', a.city,
+       'country', a.country
+     ) AS address
+     FROM updated_customer AS c
+     JOIN updated_address AS a ON TRUE`,
+    [
+      id,
+      customer.first_name,
+      customer.last_name,
+      customer.phone_number,
+      customer.email,
+      customer.birthday_date,
+      address.street,
+      address.house_number,
+      address.floor ?? null,
+      address.door ?? null,
+      address.post_code,
+      address.city,
+      address.country,
+    ],
   );
+
   return data.rows;
 };
