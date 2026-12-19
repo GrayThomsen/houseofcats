@@ -122,6 +122,7 @@ export const createAdoption = async (adoption) => {
   return data.rows[0];
 };
 
+// update adoption works dynamicly based on which fields it recieves
 export const updateAdoption = async (adoption) => {
   const assignments = [];
   const params = [adoption.id];
@@ -136,10 +137,7 @@ export const updateAdoption = async (adoption) => {
     assignments.push(`fk_status_id=$${params.length}`);
   }
 
-  const data = await pool.query(
-    `UPDATE adoptions SET ${assignments.join(", ")} WHERE id=$1 RETURNING *`,
-    params,
-  );
+  const data = await pool.query(`UPDATE adoptions SET ${assignments.join(", ")} WHERE id=$1 RETURNING *`, params);
 
   return data.rows[0];
 };
