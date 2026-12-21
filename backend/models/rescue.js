@@ -16,7 +16,6 @@ class Rescue {
     fk_dependant_on_other_rescue_id,
     fk_race_id,
     fk_location_id,
-    fk_status_id,
     notes,
   }) {
     this.id = id;
@@ -35,7 +34,6 @@ class Rescue {
     this.fk_dependant_on_other_rescue_id = fk_dependant_on_other_rescue_id;
     this.fk_race_id = fk_race_id;
     this.fk_location_id = fk_location_id;
-    this.fk_status_id = fk_status_id;
     this.notes = notes;
   }
 }

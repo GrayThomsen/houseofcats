@@ -7,6 +7,25 @@ http:
   method: POST
   url: "{{localhost}}/customers"
   auth: inherit
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "Ava",
+        "last_name": "Smith",
+        "phone_number": "12345678",
+        "email": "ava@example.com",
+        "birthday_date": "1998-06-15",
+        "address": {
+          "street": "Hovedgaden",
+          "house_number": "12",
+          "floor": null,
+          "door": null,
+          "post_code": "9000",
+          "city": "Aalborg",
+          "country": "DK"
+        }
+      }
 
 settings:
   encodeUrl: true

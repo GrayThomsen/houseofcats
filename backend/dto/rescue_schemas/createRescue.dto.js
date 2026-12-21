@@ -13,16 +13,15 @@ export const createRescueSchema = z.strictObject({
   tame: z.boolean().nullable(),
   child_friendly: z.boolean().nullable(),
   other_animals: z.boolean().nullable(),
-  fk_dependent_on_other_rescue_id: z.number().int().positive().nullable(),
-  fk_race_id: z.number().int().positive().nullable(),
+  fk_dependant_on_other_rescue_id: z.number().int().positive().nullable(),
+  fk_race_id: z.number().int().positive(),
   fk_location_id: z.number().int().positive(),
-  fk_status_id: z.number().int().positive(),
   notes: z.string().nullable(),
-  chipped: z.boolean().optional(),
-  grooming: z.boolean().optional(),
-  outdoor: z.boolean().optional(),
-  activity_level: z.string().trim().min(1).optional(),
-  living_space: z.string().trim().min(1).optional(),
+  chipped: z.boolean().nullable().optional(),
+  grooming: z.boolean().nullable().optional(),
+  outdoor: z.boolean().nullable().optional(),
+  activity_level: z.string().trim().min(1).max(50).nullable().optional(),
+  living_space: z.string().trim().min(1).max(30).nullable().optional(),
 });
 
 export default createRescueSchema;

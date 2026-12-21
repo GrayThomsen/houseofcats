@@ -5,7 +5,17 @@ info:
 
 http:
   method: PUT
-  url: "{{localhost}}/customers"
+  url: "{{localhost}}/customers/1"
+  body:
+    type: json
+    data: |2-
+       {
+              "first_name": "Ava",
+              "last_name": "Smith",
+              "phone_number": "12345678",
+              "email": "ava@example.com",
+              "birthday_date": "1998-06-15"
+            }
   auth: inherit
 
 settings:

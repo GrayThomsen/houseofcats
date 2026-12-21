@@ -1,15 +1,6 @@
 import * as service from "./service.js";
 import schema from "../../dto/species_schemas/createSpecies.dto.js";
 
-const getId = (id) => {
-  if (typeof id !== "string" || !/^[1-9]\d*$/.test(id)) {
-    const error = new Error("ID must be a positive integer");
-    error.statusCode = 400;
-    throw error;
-  }
-  return id;
-};
-
 const parseBody = (body) => {
   const result = schema.safeParse(body);
   if (!result.success) {
@@ -40,7 +31,7 @@ export const getAllSpecies = async (req, res) => {
 };
 
 export const getSpeciesById = async (req, res) => {
-  res.json(requireSpecies(await service.getSpeciesById(getId(req.params.id))));
+  res.json(requireSpecies(await service.getSpeciesById(req.params.id)));
 };
 
 export const createSpecies = async (req, res) => {
@@ -48,11 +39,10 @@ export const createSpecies = async (req, res) => {
 };
 
 export const updateSpecies = async (req, res) => {
-  const id = getId(req.params.id);
-  res.json(requireSpecies(await service.updateSpecies(id, parseBody(req.body))));
+  res.json(requireSpecies(await service.updateSpecies(req.params.id, parseBody(req.body))));
 };
 
 export const deleteSpecies = async (req, res) => {
-  requireSpecies(await service.deleteSpecies(getId(req.params.id)));
+  requireSpecies(await service.deleteSpecies(req.params.id));
   res.status(204).end();
 };

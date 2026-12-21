@@ -1,0 +1,16 @@
+info:
+  name: get all statuses
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{localhost}}/statuses"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

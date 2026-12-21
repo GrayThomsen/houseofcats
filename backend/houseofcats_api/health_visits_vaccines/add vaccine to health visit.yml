@@ -1,0 +1,22 @@
+info:
+  name: add vaccine to health visit
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{localhost}}/health-visits/1/vaccines"
+  body:
+    type: json
+    data: |-
+      {
+        "fk_vaccine_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

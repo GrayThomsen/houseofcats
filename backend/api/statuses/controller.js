@@ -1,15 +1,6 @@
 import * as service from "./service.js";
 import schema from "../../dto/status_schemas/createStatus.dto.js";
 
-const getId = (id) => {
-  if (typeof id !== "string" || !/^[1-9]\d*$/.test(id)) {
-    const error = new Error("ID must be a positive integer");
-    error.statusCode = 400;
-    throw error;
-  }
-  return id;
-};
-
 const parseBody = (body) => {
   const result = schema.safeParse(body);
   if (!result.success) {
@@ -40,7 +31,7 @@ export const getAllStatuses = async (req, res) => {
 };
 
 export const getStatusById = async (req, res) => {
-  res.json(requireStatus(await service.getStatusById(getId(req.params.id))));
+  res.json(requireStatus(await service.getStatusById(req.params.id)));
 };
 
 export const createStatus = async (req, res) => {
@@ -48,11 +39,10 @@ export const createStatus = async (req, res) => {
 };
 
 export const updateStatus = async (req, res) => {
-  const id = getId(req.params.id);
-  res.json(requireStatus(await service.updateStatus(id, parseBody(req.body))));
+  res.json(requireStatus(await service.updateStatus(req.params.id, parseBody(req.body))));
 };
 
 export const deleteStatus = async (req, res) => {
-  requireStatus(await service.deleteStatus(getId(req.params.id)));
+  requireStatus(await service.deleteStatus(req.params.id));
   res.status(204).end();
 };

@@ -1,0 +1,19 @@
+info:
+  name: delete staff
+  type: http
+
+http:
+  method: DELETE
+  url: "{{localhost}}/staff/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

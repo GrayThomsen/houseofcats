@@ -1,5 +1,7 @@
-import React from "react";
-
 export default function Footer() {
-  return <div>Footer</div>;
+  return (
+    <footer className="mt-12 border-t border-slate-300 px-4 py-6 text-center">
+      <p>House of Cats</p>
+    </footer>
+  );
 }

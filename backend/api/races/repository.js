@@ -28,21 +28,30 @@ const withDatabaseErrors = async (operation, deleting = false) => {
   }
 };
 
-export const getAllRaces = async (search) => {
+export const getAllRaces = async (search, speciesId) => {
   const result = await pool.query(
-    "SELECT * FROM races WHERE $1::text IS NULL OR strpos(lower(name), lower($1)) > 0 ORDER BY id",
-    [search || null],
+    /*SQL */
+    `SELECT * FROM races
+     WHERE ($1::text IS NULL OR name ILIKE '%' || $1 || '%')
+       AND ($2::integer IS NULL OR fk_species_id = $2)
+     ORDER BY id`,
+    [search || null, speciesId ?? null],
   );
   return result.rows;
 };
 
 export const getRaceById = async (id) => {
-  const result = await pool.query("SELECT * FROM races WHERE id = $1", [id]);
+  const result = await pool.query(
+    /*SQL */
+    `SELECT * FROM races WHERE id = $1`,
+    [id],
+  );
   return result.rows[0];
 };
 
 export const createRace = ({name, fk_species_id}) => withDatabaseErrors(async () => {
   const result = await pool.query(
+    /*SQL */
     "INSERT INTO races (name, fk_species_id) VALUES ($1, $2) RETURNING *",
     [name, fk_species_id],
   );
@@ -51,13 +60,18 @@ export const createRace = ({name, fk_species_id}) => withDatabaseErrors(async ()
 
 export const updateRace = (id, {name, fk_species_id}) => withDatabaseErrors(async () => {
   const result = await pool.query(
-    "UPDATE races SET name = $1, fk_species_id = $2 WHERE id = $3 RETURNING *",
+    /*SQL */
+    `UPDATE races SET name = $1, fk_species_id = $2 WHERE id = $3 RETURNING *`,
     [name, fk_species_id, id],
   );
   return result.rows[0];
 });
 
 export const deleteRace = (id) => withDatabaseErrors(async () => {
-  const result = await pool.query("DELETE FROM races WHERE id = $1 RETURNING id", [id]);
+  const result = await pool.query(
+    /*SQL */
+    `DELETE FROM races WHERE id = $1 RETURNING id`,
+    [id],
+  );
   return result.rows[0];
 }, true);
