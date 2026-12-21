@@ -8,6 +8,7 @@ export const getAdoptionHistory = async (adoption) => repository.getAdoptionHist
 
 export const createAdoption = async (adoption) => {
   const hasActiveAdoption = await repository.hasActiveAdoption(adoption.fk_rescue_id);
+  const customerAge = await repository.getCustomerAge(adoption.fk_customer_id);
 
   // to make sure that no people adopt more than 1 (and depended) animals, there must be a check to see then the last time the customer adopted an animal was.
 
@@ -21,10 +22,14 @@ export const createAdoption = async (adoption) => {
 
   // if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
 
-  // customer must not be under 18
+  // the customer must be at least 18 years old to adopt an animal
+  if (customerAge < 18) {
+    const error = new Error("Customer must be at least 18 years old.");
+    error.statusCode = 400;
+    throw error;
+  }
 
   // checks if the animal has already have an active adoption
-
   if (hasActiveAdoption) {
     const error = new Error("This rescue already adopted.");
     error.statusCode = 409;

@@ -113,6 +113,17 @@ export const hasActiveAdoption = async (rescueId) => {
   return data.rows[0].has_active_adoption;
 };
 
+export const getCustomerAge = async (customerId) => {
+  const data = await pool.query(
+    `SELECT EXTRACT(YEAR FROM age(CURRENT_DATE, birthday_date))::int AS age
+     FROM public.customers
+     WHERE id = $1`,
+    [customerId],
+  );
+
+  return data.rows[0]?.age;
+};
+
 export const createAdoption = async (adoption) => {
   const data = await pool.query(
     `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, start_date, paid_price, fk_status_id)
