@@ -20,7 +20,6 @@ const withDatabaseErrors = async (operation, deleting = false) => {
 
 export const getAllRaces = (search, speciesId) => repository.getAllRaces(search, speciesId);
 export const getRaceById = (id) => repository.getRaceById(id);
-export const createRace = (data) => withDatabaseErrors(() => repository.createRace(data));
-
-export const updateRace = (id, data) => withDatabaseErrors(() => repository.updateRace(id, data));
-export const deleteRace = (id) => withDatabaseErrors(() => repository.deleteRace(id), true);
+export const createRace = (data) => repository.createRace(data);
+export const updateRace = (id, data) => repository.updateRace(id, data);
+export const deleteRace = (id) => repository.deleteRace(id);
