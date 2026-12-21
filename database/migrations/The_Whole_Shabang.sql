@@ -237,7 +237,7 @@ CREATE TABLE public.customers (
     first_name character varying(255) NOT NULL,
     last_name character varying(255) NOT NULL,
     phone_number character varying(16) NOT NULL UNIQUE,
-    fk_address_id integer NOT NULL,
+    fk_address_id integer NOT NULL UNIQUE,
     email character varying(255) NOT NULL UNIQUE,
     birthday_date date NOT NULL,
     created_at_date date DEFAULT CURRENT_DATE NOT NULL
@@ -531,6 +531,8 @@ CREATE TABLE public.staff (
     first_name character varying(50) NOT NULL,
     last_name character varying(50) NOT NULL,
     phone_number character varying(16),
+    fk_role_id integer NOT NULL,
+    fk_location_id integer NOT NULL,
     email character varying(255) NOT NULL,
     img text
 );
@@ -735,6 +737,14 @@ INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (94, 'Havestjernevej
 INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (95, 'Foderstien', '105', '2', 'mf', '3400', 'Hillerød', 'DK');
 INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (96, 'Lærkeengen', '106', NULL, NULL, '3000', 'Helsingør', 'DK');
 INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (97, 'Kattemyntevej', '107', '1', 'tv', '3000', 'Helsingør', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (98, 'Skovpottevej', '16', '2', 'mf', '4000', 'Roskilde', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (99, 'Dyrevennevej', '19', '2', 'mf', '4000', 'Roskilde', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (100, 'Sivstien', '22', '2', 'tv', '2100', 'København', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (101, 'Foderstien', '25', 'st', 'mf', '3400', 'Hillerød', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (102, 'Solsikkestien', '28', '2', 'th', '2100', 'København', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (103, 'Potevænget', '31', '2', 'th', '3000', 'Helsingør', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (104, 'Kløvergangen', '34', NULL, NULL, '4600', 'Køge', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (105, 'Solstrålevænget', '37', '3', 'tv', '4600', 'Køge', 'DK');
 
 
 --
@@ -742,10 +752,10 @@ INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (97, 'Kattemyntevej'
 --
 
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (1, 88, '2025-11-08', NULL, '2025-11-20', 1, 7);
-INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (2, 46, '2026-03-25', NULL, '2026-03-28', 2, 7);
+INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (98, 46, '2026-03-25', NULL, '2026-03-28', 2, 7);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (2, 46, '2026-03-28', 650.00, NULL, 3, 8);
-INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (3, 30, '2024-04-22', NULL, '2024-04-27', 4, 7);
-INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (3, 30, '2024-04-27', 650.00, '2024-05-12', 5, 8);
+INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (99, 30, '2024-04-22', NULL, '2024-04-27', 4, 7);
+INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (100, 30, '2024-04-27', 650.00, '2024-05-12', 5, 8);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (3, 30, '2024-05-12', 0.00, NULL, 6, 9);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (4, 32, '2025-12-21', NULL, '2025-12-30', 7, 7);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (4, 32, '2025-12-30', 1250.00, '2026-02-03', 8, 8);
@@ -2013,14 +2023,14 @@ INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (89, 'Katja', 'Claus
 INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (90, 'Ebbe', 'Schou', '+4500003090', 95, 'seed.customer.090@example.test', '1977-11-02', '2022-03-15');
 INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (91, 'Christoffer', 'Søndergaard', '+4500003091', 96, 'seed.customer.091@example.test', '1989-07-03', '2022-06-26');
 INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (92, 'Ingrid', 'Andreasen', '+4500003092', 97, 'seed.customer.092@example.test', '1984-01-15', '2023-06-04');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (93, 'Helen', 'Ravn', '+4500003093', 6, 'seed.customer.093@example.test', '2000-09-28', '2022-03-20');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (94, 'Dennis', 'Jørgensen', '+4500003094', 9, 'seed.customer.094@example.test', '1953-11-21', '2023-06-01');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (95, 'Bruno', 'Ravn', '+4500003095', 12, 'seed.customer.095@example.test', '1962-01-20', '2022-11-19');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (96, 'Frode', 'Klausen', '+4500003096', 15, 'seed.customer.096@example.test', '1963-09-01', '2022-01-20');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (97, 'Jesper', 'Mortensen', '+4500003097', 18, 'seed.customer.097@example.test', '2003-10-23', '2023-03-25');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (98, 'Villads', 'Brandt', '+4500003098', 21, 'seed.customer.098@example.test', '1972-02-23', '2022-07-09');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (99, 'Ursula', 'Lauritsen', '+4500003099', 24, 'seed.customer.099@example.test', '1967-12-02', '2023-02-28');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (100, 'Maiken', 'Frandsen', '+4500003100', 27, 'seed.customer.100@example.test', '1992-04-14', '2023-06-25');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (93, 'Helen', 'Ravn', '+4500003093', 98, 'seed.customer.093@example.test', '2000-09-28', '2022-03-20');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (94, 'Dennis', 'Jørgensen', '+4500003094', 99, 'seed.customer.094@example.test', '1953-11-21', '2023-06-01');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (95, 'Bruno', 'Ravn', '+4500003095', 100, 'seed.customer.095@example.test', '1962-01-20', '2022-11-19');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (96, 'Frode', 'Klausen', '+4500003096', 101, 'seed.customer.096@example.test', '1963-09-01', '2022-01-20');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (97, 'Jesper', 'Mortensen', '+4500003097', 102, 'seed.customer.097@example.test', '2003-10-23', '2023-03-25');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (98, 'Villads', 'Brandt', '+4500003098', 103, 'seed.customer.098@example.test', '1972-02-23', '2022-07-09');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (99, 'Ursula', 'Lauritsen', '+4500003099', 104, 'seed.customer.099@example.test', '1967-12-02', '2023-02-28');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (100, 'Maiken', 'Frandsen', '+4500003100', 105, 'seed.customer.100@example.test', '1992-04-14', '2023-06-25');
 
 
 --
@@ -5620,7 +5630,7 @@ INSERT INTO public.vaccines OVERRIDING SYSTEM VALUE VALUES (10, 'Newcastle disea
 -- Name: addresses_id_seq; Type: SEQUENCE SET; Schema: public; Owner: houseofcats
 --
 
-SELECT pg_catalog.setval('public.addresses_id_seq', 97, true);
+SELECT pg_catalog.setval('public.addresses_id_seq', 105, true);
 
 
 --
