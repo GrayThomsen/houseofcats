@@ -3,7 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "full-install": "npm install --prefix frontend && npm install --prefix backend",
-    "fi": "npm run full-install && echo 'Frontend & Backend for houseofcats installed'"
+    "full-install": "npm install && npm install --prefix frontend && npm install --prefix backend",
+    "fi": "npm run full-install && echo 'Core, Frontend & Backend for houseofcats installed'",
+    "system": "concurrently -n frontend,backend -c blue,magenta \"npm run dev --prefix frontend\" \"npm run start --prefix backend\"",
+    "sys": "npm run system && echo 'System for houseofcats started'"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

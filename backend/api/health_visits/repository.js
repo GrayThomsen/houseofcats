@@ -11,7 +11,9 @@ const withDatabaseErrors = async (operation, deleting = false) => {
     const errorType = getDatabaseErrorType(error);
     if (errorType === DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION) {
       error.statusCode = deleting ? 409 : 400;
-      error.message = deleting ? "Record is referenced by other records" : "Referenced record does not exist";
+      error.message = deleting
+        ? "Record is referenced by other records"
+        : "Referenced record does not exist";
     } else if (errorType === DATABASE_ERROR_TYPES.UNIQUE_VIOLATION) {
       error.statusCode = 409;
       error.message = "Record already exists";
@@ -31,7 +33,7 @@ const withDatabaseErrors = async (operation, deleting = false) => {
 };
 
 // Notice the "to_char" for date formatting in the fields list
-const fields = `id, fk_rescue_id,
+const fields = /* SQL */ `id, fk_rescue_id,
   to_char(created_date, 'YYYY-MM-DD') AS created_date,
   title, note,
   to_char(updated_date, 'YYYY-MM-DD') AS updated_date`;
@@ -57,31 +59,34 @@ export const getHealthVisitById = async (id) => {
   return result.rows[0];
 };
 
-export const createHealthVisit = (data) => withDatabaseErrors(async () => {
-  const result = await pool.query(
-    /*SQL */
-    `INSERT INTO health_visits (fk_rescue_id, created_date, title, note)
+export const createHealthVisit = (data) =>
+  withDatabaseErrors(async () => {
+    const result = await pool.query(
+      /*SQL */
+      `INSERT INTO health_visits (fk_rescue_id, created_date, title, note)
      VALUES ($1, $2, $3, $4) RETURNING ${fields}`,
-    [data.fk_rescue_id, data.created_date, data.title, data.note],
-  );
-  return result.rows[0];
-});
+      [data.fk_rescue_id, data.created_date, data.title, data.note],
+    );
+    return result.rows[0];
+  });
 
-export const updateHealthVisit = (id, data) => withDatabaseErrors(async () => {
-  const result = await pool.query(
-    /*SQL */
-    `UPDATE health_visits SET fk_rescue_id = $1, created_date = $2, title = $3, note = $4
+export const updateHealthVisit = (id, data) =>
+  withDatabaseErrors(async () => {
+    const result = await pool.query(
+      /*SQL */
+      `UPDATE health_visits SET fk_rescue_id = $1, created_date = $2, title = $3, note = $4
      WHERE id = $5 RETURNING ${fields}`,
-    [data.fk_rescue_id, data.created_date, data.title, data.note, id],
-  );
-  return result.rows[0];
-});
+      [data.fk_rescue_id, data.created_date, data.title, data.note, id],
+    );
+    return result.rows[0];
+  });
 
-export const deleteHealthVisit = (id) => withDatabaseErrors(async () => {
-  const result = await pool.query(
-    /*SQL */
-    "DELETE FROM health_visits WHERE id = $1 RETURNING id",
-    [id],
-  );
-  return result.rows[0];
-}, true);
+export const deleteHealthVisit = (id) =>
+  withDatabaseErrors(async () => {
+    const result = await pool.query(
+      /*SQL */
+      "DELETE FROM health_visits WHERE id = $1 RETURNING id",
+      [id],
+    );
+    return result.rows[0];
+  }, true);

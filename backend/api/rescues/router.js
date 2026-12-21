@@ -11,16 +11,16 @@ const router = express.Router();
 
 //* Structured in order of CRUD
 // Create
-router.post("/rescues", createRescue);
-
+router.post("/", createRescue);
+  
 // Read
-router.get("/rescues", getAllRescues);
-router.get("/rescues/:id", getRescueById);
+router.get("/", getAllRescues);
+router.get("/:id", getRescueById);
 
 // Update
-router.put("/rescues/:id", updateRescue);
+router.put("/:id", updateRescue);
 
 // Delete
-router.delete("/rescues/:id", deleteRescue);
+router.delete("/:id", deleteRescue);
 
 export default router;

@@ -236,9 +236,9 @@ CREATE TABLE public.customers (
     id integer NOT NULL,
     first_name character varying(255) NOT NULL,
     last_name character varying(255) NOT NULL,
-    phone_number character varying(16) NOT NULL,
+    phone_number character varying(16) NOT NULL UNIQUE,
     fk_address_id integer NOT NULL,
-    email character varying(255) NOT NULL,
+    email character varying(255) NOT NULL UNIQUE,
     birthday_date date NOT NULL,
     created_at_date date DEFAULT CURRENT_DATE NOT NULL
 );

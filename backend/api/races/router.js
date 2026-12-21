@@ -3,10 +3,10 @@ import * as controller from "./controller.js";
 
 const router = express.Router();
 
-router.post("/races", controller.createRace);
-router.get("/races", controller.getAllRaces);
-router.get("/races/:id", controller.getRaceById);
-router.put("/races/:id", controller.updateRace);
-router.delete("/races/:id", controller.deleteRace);
+router.post("/", controller.createRace);
+router.get("/", controller.getAllRaces);
+router.get("/:id", controller.getRaceById);
+router.put("/:id", controller.updateRace);
+router.delete("/:id", controller.deleteRace);
 
 export default router;
