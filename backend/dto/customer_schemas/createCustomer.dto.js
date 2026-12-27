@@ -6,7 +6,7 @@ export const createCustomerSchema = z.strictObject({
   last_name: z.string().trim().min(1).max(255),
   phone_number: z.string().trim().min(1).max(16),
   email: z.string().trim().email().max(255),
-  birthday_date: z.coerce.date(),
+  birthday_date: z.iso.date(),
   address: createAddressSchema,
 });
 

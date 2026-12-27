@@ -1,6 +1,16 @@
 import * as repository from "./repository.js";
 import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.dto.js";
 
+const parseCustomer = (body) => {
+  const result = createCustomerSchema.safeParse(body);
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+  return result.data;
+};
+
 // get all customers
 export const getAllCustomers = async (req, res) => {
   const all = await repository.getAllCustomers();
@@ -8,7 +18,7 @@ export const getAllCustomers = async (req, res) => {
 };
 
 export const createCustomer = async (req, res) => {
-  const customer = createCustomerSchema.parse(req.body);
+  const customer = parseCustomer(req.body);
 
   const createdResult = await repository.createCustomer(customer);
   return res.status(201).json(createdResult);

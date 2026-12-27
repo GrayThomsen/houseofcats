@@ -1,15 +1,15 @@
 import * as z from "zod";
 
 export const createRescueSchema = z.strictObject({
-  name: z.string().trim().min(1),
-  arrival_date: z.union([z.string().min(1), z.date()]).pipe(z.coerce.date()),
-  sex: z.string().trim().min(1),
+  name: z.string().trim().min(1).max(255),
+  arrival_date: z.iso.date(),
+  sex: z.string().trim().min(1).max(20),
   sterile: z.boolean().nullable(),
   img: z.string().nullable(),
-  price: z.number().nullable(),
-  weight: z.number().nullable(),
+  price: z.number().nonnegative().max(99999999.99).nullable(),
+  weight: z.number().nonnegative().max(99999999.99).nullable(),
   color: z.string().trim().min(1),
-  birthday_date: z.union([z.string().min(1), z.date()]).pipe(z.coerce.date()).nullable(),
+  birthday_date: z.iso.date().nullable(),
   tame: z.boolean().nullable(),
   child_friendly: z.boolean().nullable(),
   other_animals: z.boolean().nullable(),

@@ -10,16 +10,16 @@
 
 **Projektnavn:** House of Cats
 
-**Projekttype:** Full-stack webapplikation
+**Projekttype:** Webapplikation med frontend, backend og database
 
 **Projektbeskrivelse:**
 
-House of Cats er et system til medarbejdere på dyreinternatet, House of Cats. Formålet med systemet er at gøre det nemmere for medarbejderne at holde styr på dyrene, dyrlægetjek og deres forløb hen mod vellykket adoption, samt holde styr på oplysninger om kunder. Inden en adoption kan medarbejderne blandt andet undersøge, om en mulig adoptant opfylder alderskravene, og om personen tidligere er blevet blacklistet.
+House of Cats er et system til medarbejdere på dyreinternatet, House of Cats. Formålet med systemet er at gøre det nemmere for medarbejderne at holde styr på dyrene, dyrlægetjek og deres forløb hen mod vellykket adoption, samt holde styr på oplysninger om kunder. Inden en adoption kan medarbejderne blandt andet undersøge, om en mulig adoptant opfylder alderskravene, og om personen tidligere er blevet sortlistet.
 
 ### Teknologistak
 
-- **Frontend:** React
-- **Backend:** Node.js / Express
+- **Frontend:** React, React Router, Vite og Tailwind CSS
+- **Backend:** Node.js og Express
 - **Database:** PostgreSQL
 
 ## 3. Screenshots

@@ -4,9 +4,9 @@
   "private": true,
   "scripts": {
     "full-install": "npm install && npm install --prefix frontend && npm install --prefix backend",
-    "fi": "npm run full-install && echo 'Core, Frontend & Backend for houseofcats installed'",
+    "fi": "npm run full-install && node -e \"console.log('Core, Frontend & Backend for houseofcats installed')\"",
     "system": "concurrently -n frontend,backend -c blue,magenta \"npm run dev --prefix frontend\" \"npm run start --prefix backend\"",
-    "sys": "npm run system && echo 'System for houseofcats started'"
+    "sys": "npm run system && node -e \"console.log('System for houseofcats started')\""
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

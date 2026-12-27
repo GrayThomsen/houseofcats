@@ -39,8 +39,8 @@ export async function getRolesByStaffId(staffId) {
 export async function createStaff(staff) {
   const result = await pool.query(
     /*sql*/ `
-      INSERT INTO staff (first_name, last_name, phone_number, email, img, fk_location)
-      VALUES ($1, $2, $3, $4, $5, $6)
+      INSERT INTO staff (first_name, last_name, phone_number, email, img, fk_role_id, fk_location_id)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
     `,
     [
@@ -49,7 +49,8 @@ export async function createStaff(staff) {
       staff.phone_number,
       staff.email,
       staff.img,
-      staff.fk_location,
+      staff.fk_role_id,
+      staff.fk_location_id,
     ],
   );
 
@@ -66,8 +67,9 @@ export async function updateStaff(id, staff) {
           phone_number = $3,
           email = $4,
           img = $5,
-          fk_location = $6
-      WHERE id = $7
+          fk_role_id = $6,
+          fk_location_id = $7
+      WHERE id = $8
       RETURNING *
     `,
     [
@@ -76,7 +78,8 @@ export async function updateStaff(id, staff) {
       staff.phone_number,
       staff.email,
       staff.img,
-      staff.fk_location,
+      staff.fk_role_id,
+      staff.fk_location_id,
       id,
     ],
   );

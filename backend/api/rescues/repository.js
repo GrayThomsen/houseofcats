@@ -82,11 +82,11 @@ export const getAllRescues = async ({
   speciesId,
   raceId,
   locationId,
+  page = 1,
+  pageSize = 10,
 }) => {
-  const result = await pool.query(
-    /* SQL */
-    `${rescueSelect}
-     WHERE ($1::text IS NULL OR EXISTS (
+  const where = /* SQL */ `
+    WHERE ($1::text IS NULL OR EXISTS (
        SELECT 1
        FROM unnest(ARRAY[
          r.name,
@@ -102,17 +102,47 @@ export const getAllRescues = async ({
      ))
      AND ($2::integer IS NULL OR species.id = $2)
      AND ($3::integer IS NULL OR races.id = $3)
-     AND ($4::integer IS NULL OR r.fk_location_id = $4)
-     ORDER BY r.id`,
-    [
-      search === undefined || search === "" ? null : search,
-      speciesId ?? null,
-      raceId ?? null,
-      locationId ?? null,
-    ],
-  );
+     AND ($4::integer IS NULL OR r.fk_location_id = $4)`;
+  const filterValues = [
+    search === undefined || search === "" ? null : search,
+    speciesId ?? null,
+    raceId ?? null,
+    locationId ?? null,
+  ];
+  const offset = (page - 1) * pageSize;
 
-  return result.rows.map(flattenRescue);
+  const [countResult, result] = await Promise.all([
+    pool.query(
+      /* SQL */
+      `SELECT COUNT(*)::integer AS total
+       FROM rescues r
+       JOIN races ON races.id = r.fk_race_id
+       JOIN species ON species.id = races.fk_species_id
+       LEFT JOIN locations ON locations.id = r.fk_location_id
+       LEFT JOIN rescues dependant ON dependant.id = r.fk_dependant_on_other_rescue_id
+       ${where}`,
+      filterValues,
+    ),
+    pool.query(
+      /* SQL */
+      `${rescueSelect}
+       ${where}
+       ORDER BY r.id
+       LIMIT $5 OFFSET $6`,
+      [...filterValues, pageSize, offset],
+    ),
+  ]);
+
+  const total = countResult.rows[0].total;
+  return {
+    rescues: result.rows.map(flattenRescue),
+    pagination: {
+      page,
+      pageSize,
+      total,
+      totalPages: Math.ceil(total / pageSize),
+    },
+  };
 };
 
 export const getRescueById = async (id) => {

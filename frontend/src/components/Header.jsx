@@ -15,8 +15,8 @@ export default function Header() {
           <Link to="/" className={linkClass}>
             Dashboard
           </Link>
-          <Link to="/adoptioner" className={linkClass}>
-            Adoptioner
+          <Link to="/dyreinternat" className={linkClass}>
+            Dyr
           </Link>
           <Link to="/kunder" className={linkClass}>
             Kunder

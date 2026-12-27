@@ -1,16 +1,30 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend er en React-applikation bygget med Vite, React Router og Tailwind CSS.
 
-Currently, two official plugins are available:
+## Lokal udvikling
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend forventes at køre på `http://localhost:3000`.
 
-## React Compiler
+```bash
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Vite starter normalt frontenden på `http://localhost:5173`.
 
-## Expanding the ESLint configuration
+## Kommandoer
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `npm run dev` starter udviklingsserveren.
+- `npm run build` bygger produktionsversionen.
+- `npm run lint` kontrollerer JavaScript og JSX.
+
+## Routing
+
+React Router bruger `Layout.jsx` som hovedrute. Layoutets `<Outlet />`
+indsætter den aktive side mellem header og footer. Ruten `*` viser 404-siden.
+
+## Dyresiden
+
+`/dyreinternat` henter dyr fra backendens `/rescues`-endpoint. Søgeteksten
+sendes som `search`, mens `page` og `page_size` styrer pagineringen.

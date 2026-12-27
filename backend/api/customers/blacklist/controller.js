@@ -1,6 +1,16 @@
 import * as repository from "./repository.js";
 import { createBlacklistedCustomerSchema } from "../../../dto/customer_schemas/createBlacklistedCustomer.dto.js";
 
+const parseBlacklistedCustomer = (body) => {
+  const result = createBlacklistedCustomerSchema.safeParse(body);
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+  return result.data;
+};
+
 export const getAllBlacklistedCustomers = async (req, res) => {
   const all = await repository.getAllBlacklistedCustomers();
   return res.status(200).json(all);
@@ -19,7 +29,7 @@ export const getBlacklistedCustomerById = async (req, res) => {
 };
 
 export const createBlacklisted = async (req, res) => {
-  const blacklistedCustomer = createBlacklistedCustomerSchema.parse(req.body);
+  const blacklistedCustomer = parseBlacklistedCustomer(req.body);
   const createdResult = await repository.createBlacklisted(blacklistedCustomer);
 
   // ! check if customer already blacklisted

@@ -1,33 +1,58 @@
-# Dette er dokumentationen for House of Cats projektet | Fullstack 1 semester
+# House of Cats
 
-I dette repository vil du finde al dokumentation, kildekode og ressourcer relateret til House of Cats projektet.
+Administrationssystem til et dyreinternat. Medarbejdere kan administrere dyr,
+kunder, lokationer, adoptioner og sundhedsbesøg.
 
-## Oversigt
-
-### Gruppemedlemmer
+## Gruppemedlemmer
 
 - Emil Gray Thomsen [@GrayThomsen](https://github.com/GrayThomsen)
 - Sarah Timann Olsen [@sarahtimann](https://github.com/sarahtimann)
 - Penny Vera Weber Kristiansen [@PennyVera](https://github.com/pennyvera)
 
-## Struktur
+## Teknologier
 
-- [`backend/`](./backend) - Indeholder backend-koden, herunder API-ruter og controllers.
+- Frontend: React, React Router, Vite og Tailwind CSS
+- Backend: Node.js og Express
+- Database: PostgreSQL
+- Validering: Zod
+
+## Kom i gang
+
+Installer alle afhængigheder fra projektets rodmappe:
+
+```bash
+npm run full-install
+```
+
+Opret en `.env` i [`backend/`](./backend) som beskrevet i
+[databaseopsætningen](./database/documentation/credentials.md), og importér
+derefter databasedumpet [`The_Whole_Shabang.sql`](./database/migrations/The_Whole_Shabang.sql).
+
+Start frontend og backend samlet:
+
+```bash
+npm run system
+```
+
+Frontend køres normalt på `http://localhost:5173`, og backend på
+`http://localhost:3000`.
+
+## Dokumentation
+
+- [`backend/`](./backend) – API, DTO'er, services og repositories.
   - [Design](./backend/documentation/design/design.md)
-  - [API pseudokode](./backend/documentation/pseudocode/api.md)
-  - [Custom rules](./backend/documentation/pseudocode/custom_rules.md)
+  - [API-beskrivelse](./backend/documentation/pseudocode/api.md)
+  - [Særlige forretningsregler](./backend/documentation/pseudocode/custom_rules.md)
   - [Zod-reference](./backend/dto/zod-reference.md)
-- [`documentation/`](./documentation) - Indeholder dokumentation og referencer.
+- [`documentation/`](./documentation) – projektbeskrivelse og samarbejde.
   - [Projektdefinition](./documentation/project_definition.md)
   - [Projektdokumentation](./documentation/project_documentation.md)
   - [Gruppekontrakt](./documentation/group_contract.md)
   - [Referencer](./documentation/references.md)
-- [`frontend/`](./frontend) - Indeholder frontend-koden.
+- [`frontend/`](./frontend) – React-applikation.
   - [Frontend README](./frontend/README.md)
   - [Pseudokode](./frontend/documentation/pseudo.md)
-- [`database/`](./database) - Indeholder database-migrationer og SQL-scripts.
+- [`database/`](./database) – PostgreSQL-migrationer og testdata.
   - [Databasestruktur](./database/documentation/structure.md)
   - [Design](./database/documentation/design/design.md)
-  - [Credentials](./database/documentation/credentials.md)
-- [Quick npm install](./quick_npm_install.md) - Vejledning til installation.
-- `README.md` - Denne fil med projektets overblik og vejledning.
+  - [Lokal databaseopsætning](./database/documentation/credentials.md)
