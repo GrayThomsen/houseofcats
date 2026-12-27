@@ -4310,11 +4310,11 @@ INSERT INTO public.health_visits_vaccines VALUES (1583, 9);
 -- Data for Name: locations; Type: TABLE DATA; Schema: public; Owner: houseofcats
 --
 
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (1, 'House of Cats – Helsingør', 1, '0000000000001', '00000001', '+4500001001', 'seed.location.01@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (2, 'House of Cats – København', 2, '0000000000002', '00000002', '+4500001002', 'seed.location.02@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (3, 'House of Cats – Hillerød', 3, '0000000000003', '00000003', '+4500001003', 'seed.location.03@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (4, 'House of Cats – Roskilde', 4, '0000000000004', '00000004', '+4500001004', 'seed.location.04@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (5, 'House of Cats – Køge', 5, '0000000000005', '00000005', '+4500001005', 'seed.location.05@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (1, 'House of Cats Helsingør', 1, '0000000000001', '00000001', '+4500001001', 'seed.location.01@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (2, 'House of Cats København', 2, '0000000000002', '00000002', '+4500001002', 'seed.location.02@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (3, 'House of Cats Hillerød', 3, '0000000000003', '00000003', '+4500001003', 'seed.location.03@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (4, 'House of Cats Roskilde', 4, '0000000000004', '00000004', '+4500001004', 'seed.location.04@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (5, 'House of Cats Køge', 5, '0000000000005', '00000005', '+4500001005', 'seed.location.05@example.test');
 
 
 --
