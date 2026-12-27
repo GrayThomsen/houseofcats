@@ -3,6 +3,20 @@ import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.
 import { updateCustomerSchema } from "../../dto/customer_schemas/updateCustomer.dto.js";
 import { validateId } from "../../utils/validateId.js";
 
+const parseBooleanFilter = (name, value) => {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (value !== "true" && value !== "false") {
+    const error = new Error(`${name} must be true or false`);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return value === "true";
+};
+
 // get all customers
 export const getAllCustomers = async (req, res) => {
   const { search, under_18, is_blacklisted } = req.query;
@@ -11,21 +25,6 @@ export const getAllCustomers = async (req, res) => {
     error.statusCode = 400;
     throw error;
   }
-
-  const parseBooleanFilter = (name, value) => {
-    if (value === undefined) {
-      return undefined;
-    }
-
-    if (value !== "true" && value !== "false") {
-      const error = new Error(`${name} must be true or false`);
-      error.statusCode = 400;
-      throw error;
-    }
-
-    return value === "true";
-  };
-
   const all = await service.getAllCustomers({
     search,
     under18: parseBooleanFilter("under_18", under_18),

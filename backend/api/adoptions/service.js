@@ -1,6 +1,6 @@
 import * as repository from "./repository.js";
 
-export const getAllAdoptions = async (adoption) => repository.getAllAdoptions(adoption);
+export const getAllAdoptions = async (filters) => repository.getAllAdoptions(filters);
 
 export const getAdoptionById = async (adoption) => repository.getAdoptionById(adoption);
 

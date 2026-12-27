@@ -1,6 +1,6 @@
 import { pool } from "../../db.js";
 
-export const getAllAdoptions = async () => {
+export const getAllAdoptions = async ({ search, active, statusId, customerId }) => {
   const data = await pool.query(`SELECT
     a.id                 AS adoption_id,
     a.start_date,
@@ -27,7 +27,19 @@ JOIN public.rescues   AS r  ON r.id  = a.fk_rescue_id
 JOIN public.races     AS ra ON ra.id = r.fk_race_id
 JOIN public.species   AS s  ON s.id  = ra.fk_species_id
 JOIN public.customers AS c  ON c.id  = a.fk_customer_id
-JOIN public.addresses AS ad ON ad.id = c.fk_address_id;`);
+JOIN public.addresses AS ad ON ad.id = c.fk_address_id
+WHERE ($1::text IS NULL
+  OR concat_ws(' ', c.first_name, c.last_name) ILIKE '%' || $1 || '%'
+  OR c.email ILIKE '%' || $1 || '%'
+  OR r.name ILIKE '%' || $1 || '%'
+  OR ra.name ILIKE '%' || $1 || '%'
+  OR s.name ILIKE '%' || $1 || '%'
+  OR s.id::text ILIKE '%' || $1 || '%')
+AND ($2::boolean IS NULL OR (a.end_date IS NULL) = $2)
+AND ($3::integer IS NULL OR a.fk_status_id = $3)
+AND ($4::integer IS NULL OR a.fk_customer_id = $4)`,
+    [search || null, active ?? null, statusId ?? null, customerId ?? null],
+  );
 
   return data.rows;
 };
