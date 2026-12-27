@@ -86,7 +86,7 @@ export default function RescueCentrePage() {
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h1>Dyr</h1>
-          <p className="text-[var(--slate)]">
+          <p className="text-slate-600">
             Oversigt over dyrene på dyreinternatet.
           </p>
         </div>
@@ -122,32 +122,32 @@ export default function RescueCentrePage() {
             {rescues.map((rescue) => (
               <li
                 key={rescue.id}
-                className="rounded-2xl border border-slate-300 bg-[var(--offwhite)] p-5"
+                className="rounded-2xl border border-slate-300 bg-white p-5"
               >
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <h2>{rescue.name}</h2>
-                  <span className="rounded bg-[var(--yellow)] px-3 py-1 text-xs">
+                  <span className="rounded bg-yellow-200 px-3 py-1 text-xs">
                     {rescue.species}
                   </span>
                 </div>
 
                 <dl className="space-y-2 text-sm">
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--slate)]">Race</dt>
+                    <dt className="text-slate-600">Race</dt>
                     <dd className="text-right">{rescue.race}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--slate)]">Køn</dt>
+                    <dt className="text-slate-600">Køn</dt>
                     <dd>{rescue.sex}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--slate)]">Lokation</dt>
+                    <dt className="text-slate-600">Lokation</dt>
                     <dd className="text-right">
                       {rescue.location || "Ikke angivet"}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4">
-                    <dt className="text-[var(--slate)]">Ankomstdato</dt>
+                    <dt className="text-slate-600">Ankomstdato</dt>
                     <dd>
                       <time dateTime={rescue.arrival_date?.slice(0, 10)}>
                         {formatArrivalDate(rescue.arrival_date)}

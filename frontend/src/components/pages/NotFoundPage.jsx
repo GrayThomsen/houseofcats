@@ -5,11 +5,11 @@ export default function NotFoundPage() {
 
   return (
     <section className="mx-auto flex max-w-xl flex-col items-center py-16 text-center">
-      <span className="mb-4 rounded-full bg-[var(--yellow)] px-4 py-1 text-sm">
+      <span className="mb-4 rounded-full bg-yellow-200 px-4 py-1 text-sm">
         404
       </span>
       <h1>Siden findes ikke</h1>
-      <p className="mt-2 text-[var(--slate)]">
+      <p className="mt-2 text-slate-600">
         Der blev ikke fundet en side på "{pathname}".
       </p>
       <Link

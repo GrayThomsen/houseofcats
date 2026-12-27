@@ -16,10 +16,10 @@ export default class ErrorBoundary extends Component {
       return (
         <section
           role="alert"
-          className="mx-auto max-w-xl rounded-2xl border border-[var(--rosa)] bg-[var(--offwhite)] p-6 text-center"
+          className="mx-auto max-w-xl rounded-2xl border border-red-300 bg-white p-6 text-center"
         >
           <h1>Siden kunne ikke vises</h1>
-          <p className="mt-2 text-[var(--slate)]">
+          <p className="mt-2 text-slate-600">
             Der opstod en uventet fejl. Genindlæs siden, eller forsøg igen
             senere.
           </p>
