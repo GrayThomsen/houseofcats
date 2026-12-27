@@ -1,6 +1,6 @@
 import { pool } from "../../db.js";
 
-export const getAllCustomers = async () => {
+export const getAllCustomers = async (search) => {
   const data = await pool.query(`SELECT
   c.id,
   c.first_name,
@@ -21,7 +21,13 @@ export const getAllCustomers = async () => {
   ) AS address
 FROM customers AS c
 JOIN addresses AS a ON c.fk_address_id = a.id
-LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id;`);
+LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
+WHERE $1::text IS NULL
+  OR concat_ws(' ', c.first_name, c.last_name) ILIKE '%' || $1 || '%'
+  OR c.email ILIKE '%' || $1 || '%'
+  OR c.phone_number ILIKE '%' || $1 || '%'`,
+    [search || null],
+  );
 
   return data.rows;
 };

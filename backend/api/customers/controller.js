@@ -5,7 +5,14 @@ import { validateId } from "../../utils/validateId.js";
 
 // get all customers
 export const getAllCustomers = async (req, res) => {
-  const all = await service.getAllCustomers();
+  const { search } = req.query;
+  if (search !== undefined && typeof search !== "string") {
+    const error = new Error("Search must be a string");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const all = await service.getAllCustomers(search);
   return res.status(200).json(all);
 };
 
@@ -71,3 +78,5 @@ export const updateCustomer = async (req, res) => {
 
   return res.status(200).json(updatedCustomer);
 };
+
+// todo: add filter functionality for customers, to filter blacklisted customers ect.
