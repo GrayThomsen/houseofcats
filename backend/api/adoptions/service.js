@@ -9,14 +9,29 @@ export const getAdoptionHistory = async (adoption) => repository.getAdoptionHist
 export const createAdoption = async (adoption) => {
   const hasActiveAdoption = await repository.hasActiveAdoption(adoption.fk_rescue_id);
   const customerAge = await repository.getCustomerAge(adoption.fk_customer_id);
+  const hasRecentAdoption = await repository.hasRecentAdoption(adoption.fk_customer_id);
+  const isCustomerBlacklisted = await repository.isCustomerBlacklisted(adoption.fk_customer_id);
 
-  // to make sure that no people adopt more than 1 (and depended) animals, there must be a check to see then the last time the customer adopted an animal was.
-
+  //! not possible with current database
   //an animal can not be adopted by a customer that doesnt live up to the requirements: other animals, kids, living space ect.
 
-  // the customer must not be on the blacklist
 
-  // the chosen animal must have a "ready for adoption" status
+  // the customer must not be blacklisted to adopt an animal
+  if (isCustomerBlacklisted) {
+    const error = new Error("Customer is blacklisted and cannot adopt an animal.");
+    error.statusCode = 403;
+    throw error;
+  }
+
+  // a customer must wait six months between adoptions
+  if (hasRecentAdoption) {
+    const error = new Error("Customer has adopted an animal in the last 6 months.");
+    error.statusCode = 409;
+    throw error;
+  }
+
+  // ! not possible with current database
+  //  the chosen animal must have a "ready for adoption" status
 
   // if customer has previusly adopted an animal that is marked "cant live with other animals". they will not be allowed to adopt more animals
 

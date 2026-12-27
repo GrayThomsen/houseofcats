@@ -136,6 +136,34 @@ export const getCustomerAge = async (customerId) => {
   return data.rows[0]?.age;
 };
 
+export const hasRecentAdoption = async (customerId) => {
+  const data = await pool.query(
+    `SELECT EXISTS (
+       SELECT 1
+       FROM public.adoptions
+       WHERE fk_customer_id = $1
+         AND start_date <= CURRENT_DATE
+         AND start_date >= CURRENT_DATE - INTERVAL '6 months'
+     ) AS has_recent_adoption`,
+    [customerId],
+  );
+
+  return data.rows[0].has_recent_adoption;
+};
+
+export const isCustomerBlacklisted = async (customerId) => {
+  const data = await pool.query(
+    `SELECT EXISTS (
+       SELECT 1
+       FROM public.blacklist
+       WHERE fk_customer_id = $1
+     ) AS is_blacklisted`,
+    [customerId],
+  );
+
+  return data.rows[0].is_blacklisted;
+};
+
 export const createAdoption = async (adoption) => {
   const data = await pool.query(
     `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, start_date, paid_price, fk_status_id)
