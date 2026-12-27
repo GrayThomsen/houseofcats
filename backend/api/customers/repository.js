@@ -55,8 +55,19 @@ export const createCustomer = async (customer) => {
 
 export const getCustomerById = async (id) => {
   const data = await pool.query(
-    `SELECT c.*, b.fk_customer_id IS NOT NULL AS is_blacklisted
+    `SELECT c.*,
+      b.fk_customer_id IS NOT NULL AS is_blacklisted,
+      jsonb_build_object(
+        'street', a.street,
+        'house_number', a.house_number,
+        'floor', a.floor,
+        'door', a.door,
+        'post_code', a.post_code,
+        'city', a.city,
+        'country', a.country
+      ) AS address
     FROM customers AS c
+    JOIN addresses AS a ON a.id = c.fk_address_id
     LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
     WHERE c.id = $1`,
     [id],
