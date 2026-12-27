@@ -1,11 +1,11 @@
-import * as repository from "./repository.js";
+import * as service from "./service.js";
 import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.dto.js";
 import { updateCustomerSchema } from "../../dto/customer_schemas/updateCustomer.dto.js";
 import { validateId } from "../../utils/validateId.js";
 
 // get all customers
 export const getAllCustomers = async (req, res) => {
-  const all = await repository.getAllCustomers();
+  const all = await service.getAllCustomers();
   return res.status(200).json(all);
 };
 
@@ -19,14 +19,14 @@ export const createCustomer = async (req, res) => {
     throw error;
   }
 
-  const createdResult = await repository.createCustomer(result.data);
+  const createdResult = await service.createCustomer(result.data);
   return res.status(201).json(createdResult);
 };
 
 // get customer by id
 export const getCustomerById = async (req, res) => {
   const id = validateId(req.params.id);
-  const customer = await repository.getCustomerById(id);
+  const customer = await service.getCustomerById(id);
   // errorhandling
   if (customer.length === 0) {
     const error = new Error("Customer not found.");
@@ -39,7 +39,7 @@ export const getCustomerById = async (req, res) => {
 
 export const deleteCustomer = async (req, res) => {
   const id = validateId(req.params.id);
-  const deletedCustomer = await repository.deleteCustomer(id);
+  const deletedCustomer = await service.deleteCustomer(id);
   // errorhandling
 
   if (deletedCustomer.length === 0) {
@@ -61,7 +61,7 @@ export const updateCustomer = async (req, res) => {
     throw error;
   }
 
-  const updatedCustomer = await repository.updateCustomer(id, result.data);
+  const updatedCustomer = await service.updateCustomer(id, result.data);
 
   if (updatedCustomer.length === 0) {
     const error = new Error("Customer not found.");
