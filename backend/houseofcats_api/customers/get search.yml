@@ -5,11 +5,18 @@ info:
 
 http:
   method: GET
-  url: "{{localhost}}/customers?search=ava"
+  url: "{{localhost}}/customers?search=ava&under_18=true"
   params:
     - name: search
       value: ava
       type: query
+    - name: under_18
+      value: "true"
+      type: query
+    - name: is_blacklisted
+      value: "true"
+      type: query
+      disabled: true
   auth: inherit
 
 settings:

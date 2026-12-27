@@ -5,14 +5,32 @@ import { validateId } from "../../utils/validateId.js";
 
 // get all customers
 export const getAllCustomers = async (req, res) => {
-  const { search } = req.query;
+  const { search, under_18, is_blacklisted } = req.query;
   if (search !== undefined && typeof search !== "string") {
     const error = new Error("Search must be a string");
     error.statusCode = 400;
     throw error;
   }
 
-  const all = await service.getAllCustomers(search);
+  const parseBooleanFilter = (name, value) => {
+    if (value === undefined) {
+      return undefined;
+    }
+
+    if (value !== "true" && value !== "false") {
+      const error = new Error(`${name} must be true or false`);
+      error.statusCode = 400;
+      throw error;
+    }
+
+    return value === "true";
+  };
+
+  const all = await service.getAllCustomers({
+    search,
+    under18: parseBooleanFilter("under_18", under_18),
+    isBlacklisted: parseBooleanFilter("is_blacklisted", is_blacklisted),
+  });
   return res.status(200).json(all);
 };
 
@@ -78,5 +96,3 @@ export const updateCustomer = async (req, res) => {
 
   return res.status(200).json(updatedCustomer);
 };
-
-// todo: add filter functionality for customers, to filter blacklisted customers ect.

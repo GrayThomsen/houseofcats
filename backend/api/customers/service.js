@@ -1,6 +1,6 @@
 import * as repository from "./repository.js";
 
-export const getAllCustomers = async (search) => repository.getAllCustomers(search);
+export const getAllCustomers = async (filters) => repository.getAllCustomers(filters);
 
 export const createCustomer = async (customer) => repository.createCustomer(customer);
 
