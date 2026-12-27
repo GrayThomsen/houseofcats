@@ -33,6 +33,7 @@ export const createAdoption = async (adoption) => {
   // ! not possible with current database
   //  the chosen animal must have a "ready for adoption" status
 
+  // todo
   // if customer has previusly adopted an animal that is marked "cant live with other animals". they will not be allowed to adopt more animals
 
   // if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
