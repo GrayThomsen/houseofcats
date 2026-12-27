@@ -15,6 +15,7 @@ export default function RescueCentrePage() {
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  //? I reccomend a value in the 3-times table for better grid layout.
   const pageSize = 9;
   const requestedPage = Number(searchParams.get("page"));
   const page =
@@ -92,7 +93,7 @@ export default function RescueCentrePage() {
         onSearch={handleSearch}
       />
 
-      {loading && <p>Henter dyr...</p>}
+      {loading && rescues.length === 0 && <p>Henter dyr...</p>}
       {error && <p className="text-red-700">Fejl: {error}</p>}
 
       {!loading && !error && rescues.length === 0 && (
@@ -103,8 +104,8 @@ export default function RescueCentrePage() {
         </p>
       )}
 
-      {!loading && !error && rescues.length > 0 && (
-        <>
+      {!error && rescues.length > 0 && (
+        <div aria-busy={loading}>
           <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {rescues.map((rescue) => (
               <li
@@ -154,7 +155,7 @@ export default function RescueCentrePage() {
               <button
                 type="button"
                 onClick={() => changePage(page - 1)}
-                disabled={page === 1}
+                disabled={loading || page === 1}
                 className="rounded-lg border border-black bg-white px-4 py-2 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Forrige
@@ -165,14 +166,14 @@ export default function RescueCentrePage() {
               <button
                 type="button"
                 onClick={() => changePage(page + 1)}
-                disabled={page >= pagination.totalPages}
+                disabled={loading || page >= pagination.totalPages}
                 className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Næste
               </button>
             </nav>
           )}
-        </>
+        </div>
       )}
     </section>
   );
