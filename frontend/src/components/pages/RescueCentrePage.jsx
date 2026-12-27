@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import {useSearchParams} from "react-router";
 import RescueSearch from "../RescueSearch.jsx";
+import CreateRescueModal from "../CreateRescueModal.jsx";
 
 const formatArrivalDate = (date) => {
   if (!date) return "Ikke angivet";
@@ -15,6 +16,8 @@ export default function RescueCentrePage() {
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   //? I reccomend a value in the 3-times table for better grid layout.
   const pageSize = 9;
   const requestedPage = Number(searchParams.get("page"));
@@ -63,7 +66,7 @@ export default function RescueCentrePage() {
 
     loadRescues();
     return () => controller.abort();
-  }, [page, search]);
+  }, [page, search, refreshKey]);
 
   const handleSearch = (query) => {
     const nextParams = new URLSearchParams();
@@ -80,11 +83,20 @@ export default function RescueCentrePage() {
 
   return (
     <section>
-      <div className="mb-6">
-        <h1>Dyr</h1>
-        <p className="text-[var(--slate)]">
-          Oversigt over dyrene på dyreinternatet.
-        </p>
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1>Dyr</h1>
+          <p className="text-[var(--slate)]">
+            Oversigt over dyrene på dyreinternatet.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setCreateModalOpen(true)}
+          className="rounded-lg border border-black bg-black px-4 py-2 text-white"
+        >
+          Opret dyr
+        </button>
       </div>
 
       <RescueSearch
@@ -175,6 +187,17 @@ export default function RescueCentrePage() {
           )}
         </div>
       )}
+
+      <CreateRescueModal
+        open={createModalOpen}
+        onClose={() => setCreateModalOpen(false)}
+        onCreated={() => {
+          setRefreshKey((current) => current + 1);
+          const nextParams = new URLSearchParams(searchParams);
+          nextParams.set("page", "1");
+          setSearchParams(nextParams);
+        }}
+      />
     </section>
   );
 }
