@@ -1,11 +1,19 @@
-import {useState} from "react";
+import {useId, useState} from "react";
 
-export default function RescueSearch({initialSearch, onSearch}) {
+export default function SearchBar({
+  initialSearch = "",
+  onSearch,
+  searchFields = [],
+  label = "Søg",
+  placeholder = "Søg...",
+  submitLabel = "Søg",
+}) {
   const [query, setQuery] = useState(initialSearch);
+  const inputId = useId();
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    onSearch(query.trim());
+    onSearch(query.trim(), searchFields);
   };
 
   return (
@@ -14,22 +22,22 @@ export default function RescueSearch({initialSearch, onSearch}) {
       onSubmit={handleSubmit}
       className="mb-6 flex flex-col gap-2 sm:flex-row"
     >
-      <label htmlFor="rescue-search" className="sr-only">
-        Søg efter navn, lokation eller dyreart
+      <label htmlFor={inputId} className="sr-only">
+        {label}
       </label>
       <input
-        id="rescue-search"
+        id={inputId}
         type="search"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Søg efter navn, lokation eller dyreart"
+        placeholder={placeholder}
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-md"
       />
       <button
         type="submit"
         className="rounded-lg border border-black bg-black px-4 py-2 text-white"
       >
-        Søg
+        {submitLabel}
       </button>
     </form>
   );

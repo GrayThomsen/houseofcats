@@ -1,7 +1,10 @@
 import {useEffect, useState} from "react";
 import {useSearchParams} from "react-router";
-import RescueSearch from "../RescueSearch.jsx";
+import SearchBar from "../SearchBar.jsx";
 import CreateRescueModal from "../CreateRescueModal.jsx";
+
+// Define which columns can be searched for rescues
+const rescueSearchFields = ["name", "species", "race"];
 
 const formatArrivalDate = (date) => {
   if (!date) return "Ikke angivet";
@@ -16,6 +19,7 @@ export default function RescueCentrePage() {
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   //? I reccomend a value in the 3-times table for better grid layout.
@@ -36,6 +40,7 @@ export default function RescueCentrePage() {
         const query = new URLSearchParams({
           page: String(page),
           page_size: String(pageSize),
+          search_fields: rescueSearchFields.join(","),
         });
         if (search) query.set("search", search);
 
@@ -68,6 +73,29 @@ export default function RescueCentrePage() {
     return () => controller.abort();
   }, [page, search, refreshKey]);
 
+  const deleteRescue = async (selectedRescueId) => {
+    setDeleteError("");
+    try {
+      const response = await fetch(
+        `http://localhost:3000/rescues/${selectedRescueId}`,
+        {
+          method: "DELETE",
+        },
+      );
+      if (!response.ok) {
+        if (response.status === 409) {
+          throw new Error(
+            "Dyret kan ikke slettes, fordi det er tilknyttet andre oplysninger, f.eks. adoptioner eller helbredsbesøg.",
+          );
+        }
+        throw new Error(`Dyret kunne ikke slettes (HTTP ${response.status}).`);
+      }
+      setRefreshKey((prev) => prev + 1);
+    } catch (error) {
+      setDeleteError(error.message);
+    }
+  };
+
   const handleSearch = (query) => {
     const nextParams = new URLSearchParams();
     if (query) nextParams.set("search", query);
@@ -99,14 +127,18 @@ export default function RescueCentrePage() {
         </button>
       </div>
 
-      <RescueSearch
+      <SearchBar
         key={search}
         initialSearch={search}
         onSearch={handleSearch}
+        searchFields={rescueSearchFields}
+        label="Søg efter navn, dyreart eller race"
+        placeholder="Søg efter navn, dyreart eller race"
       />
 
       {loading && rescues.length === 0 && <p>Henter dyr...</p>}
       {error && <p className="text-red-700">Fejl: {error}</p>}
+      {deleteError && <p role="alert" className="text-red-700">{deleteError}</p>}
 
       {!loading && !error && rescues.length === 0 && (
         <p>
@@ -129,6 +161,13 @@ export default function RescueCentrePage() {
                   <span className="rounded bg-yellow-200 px-3 py-1 text-xs">
                     {rescue.species}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => deleteRescue(rescue.id)}
+                    className="rounded-lg border border-black bg-black px-4 py-2 text-white"
+                  >
+                    Slet dyr
+                  </button>
                 </div>
 
                 <dl className="space-y-2 text-sm">

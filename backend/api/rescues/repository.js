@@ -40,6 +40,16 @@ const rescueFields = [
   "fk_location_id",
   "notes",
 ];
+const rescueSearchExpressions = {
+  name: "r.name",
+  sex: "r.sex",
+  color: "r.color",
+  notes: "r.notes",
+  race: "races.name",
+  species: "species.name",
+  location: "locations.name",
+  dependant: "dependant.name",
+};
 
 const rescueSelect = /* SQL */ `
   SELECT r.*,
@@ -79,24 +89,21 @@ const flattenRescue = ({
 
 export const getAllRescues = async ({
   search,
+  searchFields,
   speciesId,
   raceId,
   locationId,
   page = 1,
   pageSize = 10,
 }) => {
+  const selectedSearchExpressions = (
+    searchFields ?? Object.keys(rescueSearchExpressions)
+  ).map((field) => rescueSearchExpressions[field]);
   const where = /* SQL */ `
     WHERE ($1::text IS NULL OR EXISTS (
        SELECT 1
        FROM unnest(ARRAY[
-         r.name,
-         r.sex,
-         r.color,
-         r.notes,
-         races.name,
-         species.name,
-         locations.name,
-         dependant.name
+         ${selectedSearchExpressions.join(",\n         ")}
        ]) AS field
        WHERE field ILIKE '%' || $1 || '%'
      ))
