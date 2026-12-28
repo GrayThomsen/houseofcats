@@ -1,16 +1,16 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import Layout from "./Layout.jsx";
-import DashboardPage from "./components/pages/DashboardPage.jsx";
-import RescueCentrePage from "./components/pages/RescueCentrePage.jsx";
+import DashboardPage from "./pages/DashboardPage.jsx";
+import RescueCentrePage from "./pages/RescueCentrePage.jsx";
 
-import LocationPage from "./components/pages/LocationsPage.jsx";
-import CustomerPage from "./components/pages/CustomersPage.jsx";
-import AdoptionPage from "./components/pages/AdoptionsPage.jsx";
+import LocationPage from "./pages/LocationsPage.jsx";
+import CustomerPage from "./pages/CustomersPage.jsx";
+import AdoptionPage from "./pages/AdoptionsPage.jsx";
 
-import LocationsPage from "./components/pages/LocationsPage.jsx";
-import CustomersPage from "./components/pages/CustomersPage.jsx";
-import StaffsPage from "./components/pages/StaffsPage.jsx";
-import NotFoundPage from "./components/pages/NotFoundPage.jsx";
+import LocationsPage from "./pages/LocationsPage.jsx";
+import CustomersPage from "./pages/CustomersPage.jsx";
+import StaffsPage from "./pages/StaffsPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function App() {
   return (

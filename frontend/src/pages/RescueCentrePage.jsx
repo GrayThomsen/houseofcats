@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useNavigate, useSearchParams} from "react-router";
-import SearchBar from "../SearchBar.jsx";
-import CreateRescueModal from "../RescueModal.jsx";
+import SearchBar from "../components/SearchBar.jsx";
+import CreateRescueModal from "../components/RescueModal.jsx";
 
 // For searches
 const searchConfig = {

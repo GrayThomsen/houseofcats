@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import StaffsList from "../StaffsList.jsx";
-import CreateStaffModal from "../CreateStaffModal.jsx";
-import UpdateStaffModal from "../UpdateStaffModal.jsx";
+import StaffsList from "../components/StaffsList.jsx";
+import CreateStaffModal from "../components/CreateStaffModal.jsx";
+import UpdateStaffModal from "../components/UpdateStaffModal.jsx";
 
 const API_URL = "http://localhost:3000/staff";
 

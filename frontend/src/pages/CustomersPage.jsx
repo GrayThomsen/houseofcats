@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import CustomersList from "../CustomersList.jsx";
-import CreateCustomerModal from "../CreateCustomerModal.jsx";
-import UpdateCustomerModal from "../UpdateCustomerModal.jsx";
+import CustomersList from "../components/CustomersList.jsx";
+import CreateCustomerModal from "../components/CreateCustomerModal.jsx";
+import UpdateCustomerModal from "../components/UpdateCustomerModal.jsx";
 
 // Til test af ConfirmationPopup.jsx
 // import { useState } from "react";
-// import ConfirmationPopup from "../ConfirmationPopup.jsx";
+// import ConfirmationPopup from "../components/ConfirmationPopup.jsx";
 
-// import Button from "../Button.jsx";
+// import Button from "../components/Button.jsx";
 
 const API_URL = "http://localhost:3000/customers"; // Backendens endpoint for at hente kunder
 
