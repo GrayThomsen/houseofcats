@@ -4,7 +4,7 @@ import * as staffController from "./controller.js";
 const router = express.Router();
 
 // GET all staff
-router.get("/", staffController.getStaff);
+router.get("/", staffController.getAllStaff);
 
 // GET specific staff
 router.get("/:id", staffController.getStaffById);

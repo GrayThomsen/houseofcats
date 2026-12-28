@@ -20,7 +20,7 @@ export async function getLocationById(id) {
 
 // GET location staff
 export async function getStaffByLocationId(locationId) {
-  const result = await pool.query("SELECT * FROM staff WHERE fk_location = $1", [locationId]);
+  const result = await pool.query("SELECT * FROM staff WHERE fk_location_id = $1", [locationId]);
 
   return result.rows;
 }

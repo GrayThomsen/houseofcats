@@ -236,9 +236,9 @@ CREATE TABLE public.customers (
     id integer NOT NULL,
     first_name character varying(255) NOT NULL,
     last_name character varying(255) NOT NULL,
-    phone_number character varying(16) NOT NULL,
-    fk_address_id integer NOT NULL,
-    email character varying(255) NOT NULL,
+    phone_number character varying(16) NOT NULL UNIQUE,
+    fk_address_id integer NOT NULL UNIQUE,
+    email character varying(255) NOT NULL UNIQUE,
     birthday_date date NOT NULL,
     created_at_date date DEFAULT CURRENT_DATE NOT NULL
 );
@@ -531,6 +531,8 @@ CREATE TABLE public.staff (
     first_name character varying(50) NOT NULL,
     last_name character varying(50) NOT NULL,
     phone_number character varying(16),
+    fk_role_id integer NOT NULL,
+    fk_location_id integer NOT NULL,
     email character varying(255) NOT NULL,
     img text
 );
@@ -735,6 +737,14 @@ INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (94, 'Havestjernevej
 INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (95, 'Foderstien', '105', '2', 'mf', '3400', 'Hillerød', 'DK');
 INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (96, 'Lærkeengen', '106', NULL, NULL, '3000', 'Helsingør', 'DK');
 INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (97, 'Kattemyntevej', '107', '1', 'tv', '3000', 'Helsingør', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (98, 'Skovpottevej', '16', '2', 'mf', '4000', 'Roskilde', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (99, 'Dyrevennevej', '19', '2', 'mf', '4000', 'Roskilde', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (100, 'Sivstien', '22', '2', 'tv', '2100', 'København', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (101, 'Foderstien', '25', 'st', 'mf', '3400', 'Hillerød', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (102, 'Solsikkestien', '28', '2', 'th', '2100', 'København', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (103, 'Potevænget', '31', '2', 'th', '3000', 'Helsingør', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (104, 'Kløvergangen', '34', NULL, NULL, '4600', 'Køge', 'DK');
+INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (105, 'Solstrålevænget', '37', '3', 'tv', '4600', 'Køge', 'DK');
 
 
 --
@@ -742,10 +752,10 @@ INSERT INTO public.addresses OVERRIDING SYSTEM VALUE VALUES (97, 'Kattemyntevej'
 --
 
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (1, 88, '2025-11-08', NULL, '2025-11-20', 1, 7);
-INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (2, 46, '2026-03-25', NULL, '2026-03-28', 2, 7);
+INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (98, 46, '2026-03-25', NULL, '2026-03-28', 2, 7);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (2, 46, '2026-03-28', 650.00, NULL, 3, 8);
-INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (3, 30, '2024-04-22', NULL, '2024-04-27', 4, 7);
-INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (3, 30, '2024-04-27', 650.00, '2024-05-12', 5, 8);
+INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (99, 30, '2024-04-22', NULL, '2024-04-27', 4, 7);
+INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (100, 30, '2024-04-27', 650.00, '2024-05-12', 5, 8);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (3, 30, '2024-05-12', 0.00, NULL, 6, 9);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (4, 32, '2025-12-21', NULL, '2025-12-30', 7, 7);
 INSERT INTO public.adoptions OVERRIDING SYSTEM VALUE VALUES (4, 32, '2025-12-30', 1250.00, '2026-02-03', 8, 8);
@@ -2013,14 +2023,14 @@ INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (89, 'Katja', 'Claus
 INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (90, 'Ebbe', 'Schou', '+4500003090', 95, 'seed.customer.090@example.test', '1977-11-02', '2022-03-15');
 INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (91, 'Christoffer', 'Søndergaard', '+4500003091', 96, 'seed.customer.091@example.test', '1989-07-03', '2022-06-26');
 INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (92, 'Ingrid', 'Andreasen', '+4500003092', 97, 'seed.customer.092@example.test', '1984-01-15', '2023-06-04');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (93, 'Helen', 'Ravn', '+4500003093', 6, 'seed.customer.093@example.test', '2000-09-28', '2022-03-20');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (94, 'Dennis', 'Jørgensen', '+4500003094', 9, 'seed.customer.094@example.test', '1953-11-21', '2023-06-01');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (95, 'Bruno', 'Ravn', '+4500003095', 12, 'seed.customer.095@example.test', '1962-01-20', '2022-11-19');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (96, 'Frode', 'Klausen', '+4500003096', 15, 'seed.customer.096@example.test', '1963-09-01', '2022-01-20');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (97, 'Jesper', 'Mortensen', '+4500003097', 18, 'seed.customer.097@example.test', '2003-10-23', '2023-03-25');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (98, 'Villads', 'Brandt', '+4500003098', 21, 'seed.customer.098@example.test', '1972-02-23', '2022-07-09');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (99, 'Ursula', 'Lauritsen', '+4500003099', 24, 'seed.customer.099@example.test', '1967-12-02', '2023-02-28');
-INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (100, 'Maiken', 'Frandsen', '+4500003100', 27, 'seed.customer.100@example.test', '1992-04-14', '2023-06-25');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (93, 'Helen', 'Ravn', '+4500003093', 98, 'seed.customer.093@example.test', '2000-09-28', '2022-03-20');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (94, 'Dennis', 'Jørgensen', '+4500003094', 99, 'seed.customer.094@example.test', '1953-11-21', '2023-06-01');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (95, 'Bruno', 'Ravn', '+4500003095', 100, 'seed.customer.095@example.test', '1962-01-20', '2022-11-19');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (96, 'Frode', 'Klausen', '+4500003096', 101, 'seed.customer.096@example.test', '1963-09-01', '2022-01-20');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (97, 'Jesper', 'Mortensen', '+4500003097', 102, 'seed.customer.097@example.test', '2003-10-23', '2023-03-25');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (98, 'Villads', 'Brandt', '+4500003098', 103, 'seed.customer.098@example.test', '1972-02-23', '2022-07-09');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (99, 'Ursula', 'Lauritsen', '+4500003099', 104, 'seed.customer.099@example.test', '1967-12-02', '2023-02-28');
+INSERT INTO public.customers OVERRIDING SYSTEM VALUE VALUES (100, 'Maiken', 'Frandsen', '+4500003100', 105, 'seed.customer.100@example.test', '1992-04-14', '2023-06-25');
 
 
 --
@@ -4300,11 +4310,11 @@ INSERT INTO public.health_visits_vaccines VALUES (1583, 9);
 -- Data for Name: locations; Type: TABLE DATA; Schema: public; Owner: houseofcats
 --
 
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (1, 'House of Cats – Helsingør', 1, '0000000000001', '00000001', '+4500001001', 'seed.location.01@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (2, 'House of Cats – København', 2, '0000000000002', '00000002', '+4500001002', 'seed.location.02@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (3, 'House of Cats – Hillerød', 3, '0000000000003', '00000003', '+4500001003', 'seed.location.03@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (4, 'House of Cats – Roskilde', 4, '0000000000004', '00000004', '+4500001004', 'seed.location.04@example.test');
-INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (5, 'House of Cats – Køge', 5, '0000000000005', '00000005', '+4500001005', 'seed.location.05@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (1, 'House of Cats Helsingør', 1, '0000000000001', '00000001', '+4500001001', 'seed.location.01@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (2, 'House of Cats København', 2, '0000000000002', '00000002', '+4500001002', 'seed.location.02@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (3, 'House of Cats Hillerød', 3, '0000000000003', '00000003', '+4500001003', 'seed.location.03@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (4, 'House of Cats Roskilde', 4, '0000000000004', '00000004', '+4500001004', 'seed.location.04@example.test');
+INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (5, 'House of Cats Køge', 5, '0000000000005', '00000005', '+4500001005', 'seed.location.05@example.test');
 
 
 --
@@ -5445,46 +5455,46 @@ INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (15, 'spider');
 -- Data for Name: staff; Type: TABLE DATA; Schema: public; Owner: houseofcats
 --
 
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (1, 'Tage', 'Koch', '+4500002001', 'seed.staff.001@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (2, 'Ingrid', 'Dam', '+4500002002', 'seed.staff.002@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (3, 'George', 'Kristoffersen', '+4500002003', 'seed.staff.003@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (4, 'Ingrid', 'Frederiksen', '+4500002004', 'seed.staff.004@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (5, 'Erling', 'Steffensen', '+4500002005', 'seed.staff.005@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (6, 'Ursula', 'Thygesen', '+4500002006', 'seed.staff.006@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (7, 'Dorthe', 'Toft', '+4500002007', 'seed.staff.007@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (8, 'Ane', 'Thorsen', '+4500002008', 'seed.staff.008@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (9, 'Mathilde', 'Schou', '+4500002009', 'seed.staff.009@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (10, 'Stefan', 'Jakobsen', '+4500002010', 'seed.staff.010@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (11, 'Malene', 'Møller', '+4500002011', 'seed.staff.011@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (12, 'Jannie', 'Frederiksen', '+4500002012', 'seed.staff.012@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (13, 'Britta', 'Dam', '+4500002013', 'seed.staff.013@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (14, 'Cecilie', 'Olesen', '+4500002014', 'seed.staff.014@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (15, 'Winni', 'Dahl', '+4500002015', 'seed.staff.015@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (16, 'Stefan', 'Simonsen', '+4500002016', 'seed.staff.016@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (17, 'Amalie', 'Nilsson', '+4500002017', 'seed.staff.017@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (18, 'Oscar', 'Kjeldsen', '+4500002018', 'seed.staff.018@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (19, 'Sørine', 'Andreasen', '+4500002019', 'seed.staff.019@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (20, 'Hjalte', 'Winther', '+4500002020', 'seed.staff.020@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (21, 'Aage', 'Eriksen', '+4500002021', 'seed.staff.021@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (22, 'Kirsten', 'Kristiansen', '+4500002022', 'seed.staff.022@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (23, 'Ivan', 'Christiansen', '+4500002023', 'seed.staff.023@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (24, 'Karen', 'Ravn', '+4500002024', 'seed.staff.024@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (25, 'Øvli', 'Mikkelsen', '+4500002025', 'seed.staff.025@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (26, 'Helen', 'Pedersen', '+4500002026', 'seed.staff.026@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (27, 'Helle', 'Simonsen', '+4500002027', 'seed.staff.027@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (28, 'Kirstine', 'Bech', '+4500002028', 'seed.staff.028@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (29, 'Ron', 'Berg', '+4500002029', 'seed.staff.029@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (30, 'Odette', 'Østergaard', '+4500002030', 'seed.staff.030@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (31, 'Benthe', 'Olesen', '+4500002031', 'seed.staff.031@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (32, 'Susanne', 'Kristiansen', '+4500002032', 'seed.staff.032@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (33, 'Bertil', 'Thomsen', '+4500002033', 'seed.staff.033@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (34, 'Regitze', 'Koch', '+4500002034', 'seed.staff.034@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (35, 'Elisabeth', 'Rasmussen', '+4500002035', 'seed.staff.035@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (36, 'Dorte', 'Steffensen', '+4500002036', 'seed.staff.036@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (37, 'Frans', 'Ravn', '+4500002037', 'seed.staff.037@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (38, 'Marie', 'Jessen', '+4500002038', 'seed.staff.038@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (39, 'Freddy', 'Mortensen', '+4500002039', 'seed.staff.039@example.test', NULL);
-INSERT INTO public.staff OVERRIDING SYSTEM VALUE VALUES (40, 'Mark', 'Kristoffersen', '+4500002040', 'seed.staff.040@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (1, 'Tage', 'Koch', '+4500002001', 1, 1, 'seed.staff.001@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (2, 'Ingrid', 'Dam', '+4500002002', 1, 2, 'seed.staff.002@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (3, 'George', 'Kristoffersen', '+4500002003', 1, 3, 'seed.staff.003@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (4, 'Ingrid', 'Frederiksen', '+4500002004', 1, 4, 'seed.staff.004@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (5, 'Erling', 'Steffensen', '+4500002005', 1, 5, 'seed.staff.005@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (6, 'Ursula', 'Thygesen', '+4500002006', 3, 1, 'seed.staff.006@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (7, 'Dorthe', 'Toft', '+4500002007', 7, 2, 'seed.staff.007@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (8, 'Ane', 'Thorsen', '+4500002008', 2, 3, 'seed.staff.008@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (9, 'Mathilde', 'Schou', '+4500002009', 2, 4, 'seed.staff.009@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (10, 'Stefan', 'Jakobsen', '+4500002010', 2, 5, 'seed.staff.010@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (11, 'Malene', 'Møller', '+4500002011', 5, 1, 'seed.staff.011@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (12, 'Jannie', 'Frederiksen', '+4500002012', 4, 2, 'seed.staff.012@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (13, 'Britta', 'Dam', '+4500002013', 2, 3, 'seed.staff.013@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (14, 'Cecilie', 'Olesen', '+4500002014', 6, 4, 'seed.staff.014@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (15, 'Winni', 'Dahl', '+4500002015', 8, 5, 'seed.staff.015@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (16, 'Stefan', 'Simonsen', '+4500002016', 5, 1, 'seed.staff.016@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (17, 'Amalie', 'Nilsson', '+4500002017', 4, 2, 'seed.staff.017@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (18, 'Oscar', 'Kjeldsen', '+4500002018', 4, 3, 'seed.staff.018@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (19, 'Sørine', 'Andreasen', '+4500002019', 2, 4, 'seed.staff.019@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (20, 'Hjalte', 'Winther', '+4500002020', 5, 5, 'seed.staff.020@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (21, 'Aage', 'Eriksen', '+4500002021', 6, 1, 'seed.staff.021@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (22, 'Kirsten', 'Kristiansen', '+4500002022', 3, 2, 'seed.staff.022@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (23, 'Ivan', 'Christiansen', '+4500002023', 5, 3, 'seed.staff.023@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (24, 'Karen', 'Ravn', '+4500002024', 7, 4, 'seed.staff.024@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (25, 'Øvli', 'Mikkelsen', '+4500002025', 7, 5, 'seed.staff.025@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (26, 'Helen', 'Pedersen', '+4500002026', 3, 1, 'seed.staff.026@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (27, 'Helle', 'Simonsen', '+4500002027', 3, 2, 'seed.staff.027@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (28, 'Kirstine', 'Bech', '+4500002028', 5, 3, 'seed.staff.028@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (29, 'Ron', 'Berg', '+4500002029', 6, 4, 'seed.staff.029@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (30, 'Odette', 'Østergaard', '+4500002030', 5, 5, 'seed.staff.030@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (31, 'Benthe', 'Olesen', '+4500002031', 2, 1, 'seed.staff.031@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (32, 'Susanne', 'Kristiansen', '+4500002032', 2, 2, 'seed.staff.032@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (33, 'Bertil', 'Thomsen', '+4500002033', 3, 3, 'seed.staff.033@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (34, 'Regitze', 'Koch', '+4500002034', 5, 4, 'seed.staff.034@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (35, 'Elisabeth', 'Rasmussen', '+4500002035', 6, 5, 'seed.staff.035@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (36, 'Dorte', 'Steffensen', '+4500002036', 2, 1, 'seed.staff.036@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (37, 'Frans', 'Ravn', '+4500002037', 7, 2, 'seed.staff.037@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (38, 'Marie', 'Jessen', '+4500002038', 7, 3, 'seed.staff.038@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (39, 'Freddy', 'Mortensen', '+4500002039', 6, 4, 'seed.staff.039@example.test', NULL);
+INSERT INTO public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) OVERRIDING SYSTEM VALUE VALUES (40, 'Mark', 'Kristoffersen', '+4500002040', 6, 5, 'seed.staff.040@example.test', NULL);
 
 
 --
@@ -5620,7 +5630,7 @@ INSERT INTO public.vaccines OVERRIDING SYSTEM VALUE VALUES (10, 'Newcastle disea
 -- Name: addresses_id_seq; Type: SEQUENCE SET; Schema: public; Owner: houseofcats
 --
 
-SELECT pg_catalog.setval('public.addresses_id_seq', 97, true);
+SELECT pg_catalog.setval('public.addresses_id_seq', 105, true);
 
 
 --
@@ -6099,6 +6109,14 @@ ALTER TABLE ONLY public.rescues
 
 ALTER TABLE ONLY public.rescues
     ADD CONSTRAINT rescues_fk_race_id_fkey FOREIGN KEY (fk_race_id) REFERENCES public.races(id);
+
+
+--
+-- Name: staff staff_fk_location_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: houseofcats
+--
+
+ALTER TABLE ONLY public.staff
+    ADD CONSTRAINT staff_fk_location_id_fkey FOREIGN KEY (fk_location_id) REFERENCES public.locations(id);
 
 
 --

@@ -1,12 +1,17 @@
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import ErrorBoundary from "./components/ErrorBoundary.jsx";
+import { Outlet } from "react-router";
 
-export default function MainLayout({ children }) {
+export default function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col">
-      {/* Sørger for header, main og footer placeret korrekt */}
       <Header />
-      <main className="mx-auto w-full flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main> {/* Main content */}
+      <main className="mx-auto w-full flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <ErrorBoundary>
+          <Outlet />
+        </ErrorBoundary>
+      </main>
       <Footer />
     </div>
   );

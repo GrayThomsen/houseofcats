@@ -1,17 +1,18 @@
-# Links and references to design resources & programs we used.
+# Links og referencer
 
-A comprehensive list of tools and resources we used for design, development, and project management.
+Værktøjer og ressourcer, som bruges i projektet.
 
-- [Figma](https://www.figma.com/) for graphical- and interface design
-    - [Brainstorm](https://www.figma.com) for brainstorming and idea generation
-    - [Database](https://www.figma.com) for database design and modeling
-    - [Wireframe](https://www.figma.com) for wireframing and layout design
-    - [Prototype](https://www.figma.com) for prototyping and interactive design
-
-- [Trello](https://trello.com/) for project management and task tracking
-- [Adobe Suite](https://www.adobe.com/) for design and additional creative work
-- [Visual Studio Code](https://code.visualstudio.com/) for code editing and development
-- [REACT]
-- [GitHub](https://github.com/) for version control and collaboration
-- [DataGrip](https://www.jetbrains.com/datagrip/) for database management (our dbms)
-- [Bruno](https://bruno.com/) for testing fetch requests
+- [Figma](https://www.figma.com/) – grafisk design, wireframes og prototype.
+- [Trello](https://trello.com/) – projekt- og opgavestyring.
+- [Adobe Creative Cloud](https://www.adobe.com/) – grafisk arbejde.
+- [Visual Studio Code](https://code.visualstudio.com/) – kodeudvikling.
+- [React](https://react.dev/) – brugerflade.
+- [Express](https://expressjs.com/) – backend-API.
+- [Vite](https://vitejs.dev/) – frontendbygning og udvikling.
+- [PostgreSQL](https://www.postgresql.org/) – database.
+- [GitHub](https://github.com/) – versionsstyring og samarbejde.
+- [DataGrip](https://www.jetbrains.com/datagrip/) og
+  [pgAdmin](https://www.pgadmin.org/) – databaseadministration.
+- [Bruno](https://www.usebruno.com/) – test af HTTP-kald.
+- [Zod](https://zod.dev/) – skemavalidering.
+- [CORS](https://www.npmjs.com/package/cors) – adgang til API'et fra frontenden.

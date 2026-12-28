@@ -1,24 +1,59 @@
 import { useForm } from "react-hook-form";
 
+import { useState } from "react";
+import { useNavigate } from "react-router";
+
 export default function NewCustomerPage() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({
+    mode: "onBlur",
+    reValidateMode: "onBlur",
     defaultValues: {
       address: { country: "DK" },
     },
   });
 
-  function onSubmit(data) {
-    console.log(data);
+  const navigate = useNavigate();
+  const [submitError, setSubmitError] = useState("");
+
+  async function onSubmit(data) {
+    setSubmitError("");
+
+    const customer = {
+      ...data,
+      address: {
+        ...data.address,
+        floor: data.address.floor || null,
+        door: data.address.door || null,
+      },
+    };
+
+    try {
+      const response = await fetch("http://localhost:3000/customers", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(customer),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Kunden kunne ikke oprettes.");
+      }
+
+      navigate("/kunder");
+    } catch (error) {
+      setSubmitError(error.message);
+    }
   }
 
   return (
     <section>
       <h1>Opret ny kunde</h1>
-
+      {submitError && <p role="alert">Fejl: {submitError}</p>}
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <label className="block">
@@ -83,11 +118,11 @@ export default function NewCustomerPage() {
               *
             </span>
             <input
-              {...register("birthday", { required: "Fødselsdato er påkrævet." })}
+              {...register("birthday_date", { required: "Fødselsdato er påkrævet." })}
               type="date"
               className="block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.birthday && <span className="text-red-500">{errors.birthday.message}</span>}
+            {errors.birthday_date && <span className="text-red-500">{errors.birthday_date.message}</span>}
           </label>
         </div>
 
@@ -176,8 +211,11 @@ export default function NewCustomerPage() {
         </div>
 
         <div className="flex justify-end">
-          <button type="submit" className="rounded-lg border border-black bg-black px-4 py-2 text-white underline-offset-4 hover:underline">
-            Opret kunde
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="rounded-lg border border-black bg-black px-4 py-2 text-white underline-offset-4 hover:underline">
+            {isSubmitting ? "Gemmer..." : "Opret kunde"}
           </button>
         </div>
       </form>

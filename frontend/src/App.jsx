@@ -5,21 +5,31 @@ import RescueCentrePage from "./components/pages/RescueCentrePage.jsx";
 import LocationPage from "./components/pages/LocationsPage.jsx";
 import CustomerPage from "./components/pages/CustomersPage.jsx";
 import NewCustomerPage from "./components/pages/NewCustomerPage.jsx";
+D;
 import AdoptionPage from "./components/pages/AdoptionsPage.jsx";
+
+import EditCustomerPage from "./components/pages/EditCustomerPage.jsx";
+import StaffsPage from "./components/pages/StaffsPage.jsx";
+import NewStaffPage from "./components/pages/NewStaffPage.jsx";
+import EditStaffPage from "./components/pages/EditStaffPage.jsx";
 
 function App() {
   return (
     <BrowserRouter>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<DashboardPage />} />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<DashboardPage />} />
           <Route path="/dyreinternat" element={<RescueCentrePage />} />
           <Route path="/adoptioner" element={<AdoptionPage />} />
           <Route path="/kunder" element={<CustomerPage />} />
+          <Route path="/kunder/:id/rediger" element={<EditCustomerPage />} />
           <Route path="/kunder/ny" element={<NewCustomerPage />} />
-          <Route path="/lokationer" element={<LocationPage />} />{" "}
-        </Routes>
-      </Layout>
+          <Route path="/lokationer" element={<LocationPage />} />
+          <Route path="/medarbejdere" element={<StaffsPage />} />
+          <Route path="/medarbejdere/ny" element={<NewStaffPage />} />
+          <Route path="/medarbejdere/:id/rediger" element={<EditStaffPage />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

@@ -1,5 +1,15 @@
 import * as service from "./service.js";
 import { createBlacklistedCustomerSchema } from "../../../dto/customer_schemas/createBlacklistedCustomer.dto.js";
+
+const parseBlacklistedCustomer = (body) => {
+  const result = createBlacklistedCustomerSchema.safeParse(body);
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+  return result.data;
+};
 import { validateId } from "../../../utils/validateId.js";
 
 export const getAllBlacklistedCustomers = async (req, res) => {
@@ -21,14 +31,12 @@ export const getBlacklistedCustomerById = async (req, res) => {
 };
 
 export const createBlacklisted = async (req, res) => {
-  const result = createBlacklistedCustomerSchema.safeParse(req.body);
-  if (!result.success) {
-    const error = new Error(result.error.message);
-    error.statusCode = 400;
-    throw error;
-  }
+  const blacklistedCustomer = parseBlacklistedCustomer(req.body);
 
-  const createdResult = await service.createBlacklisted(result.data);
+  // ! check if customer already blacklisted
+
+  // ! check if customer exist
+  const createdResult = await service.createBlacklisted(blacklistedCustomer);
   return res.status(201).json(createdResult);
 };
 

@@ -39,13 +39,13 @@ app.use("/staff", staffRouter);
 
 app.use("/adoptions", adoptionsRouter);
 
-app.use(rescuesRouter);
-app.use(speciesRouter);
-app.use(racesRouter);
-app.use(vaccinesRouter);
-app.use(statusesRouter);
-app.use(healthVisitsRouter);
-app.use(healthVisitsVaccinesRouter);
+app.use("/rescues", rescuesRouter);
+app.use("/species", speciesRouter);
+app.use("/races", racesRouter);
+app.use("/vaccines", vaccinesRouter);
+app.use("/statuses", statusesRouter);
+app.use("/health_visits", healthVisitsRouter);
+app.use("/health_visits_vaccines", healthVisitsVaccinesRouter);
 app.use(errorHandler);
 
 app.listen(3000, () => {

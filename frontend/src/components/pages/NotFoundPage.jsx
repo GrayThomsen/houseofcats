@@ -1,0 +1,20 @@
+import {Link, useLocation} from "react-router";
+
+export default function NotFoundPage() {
+  const {pathname} = useLocation();
+
+  return (
+    <section className="mx-auto flex max-w-xl flex-col items-center py-16 text-center">
+      <h1>Siden findes ikke</h1>
+      <p className="mt-2 text-slate-600">
+        Der blev ikke fundet en side på "{pathname}".
+      </p>
+      <Link
+        to="/"
+        className="mt-6 rounded-lg border border-black bg-black px-4 py-2 text-sm text-white underline-offset-4 hover:underline"
+      >
+        Tilbage til dashboard
+      </Link>
+    </section>
+  );
+}

@@ -1,4 +1,4 @@
-# Gruppekontrakt for Webudvikler Eksamen
+# Gruppekontrakt for webudviklereksamen
 
 Vi, underskrevne studerende på PBA-Webudvikler, forpligter os hermed til at samarbejde konstruktivt og effektivt i vores gruppearbejde. Denne kontrakt har til formål at skabe en fælles forståelse og forventninger til vores samarbejde.
 
@@ -20,7 +20,7 @@ Vi er enige om, at målet med vores samarbejde er at opnå en fælles definition
 
 Vi forpligter os til at følge denne kontrakt og arbejde sammen for at opnå vores fælles mål. Ved at underskrive nedenfor viser vi vores samtykke til kontrakten og vores vilje til at overholde den.
 
-# Gruppe Manifest
+## Gruppemanifest
 
 Kommunikation er essentiel for dette projekt, og derfor er det vigtigt at huske at alle gruppemedlemmer skal kommunikere med hinanden omkring forsinkelser, tilstedeværelse og konklusioner under projektet. 
 

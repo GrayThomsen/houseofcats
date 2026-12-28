@@ -1,16 +1,16 @@
-# Install dependencies
+# Installation af afhængigheder
 
-From the project root, run:
+Kør fra projektets rodmappe:
 
 ```bash
 npm run full-install
 ```
 
-or use the shortcut:
+Genvej:
 
 ```bash
 npm run fi
 ```
 
 
-This installs the dependencies for both the frontend and backend.
+Kommandoen installerer afhængighederne til rootprojektet, frontend og backend.

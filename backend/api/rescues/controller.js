@@ -1,6 +1,18 @@
 import * as rescuesServices from "./service.js";
 import createRescueSchema from "../../dto/rescue_schemas/createRescue.dto.js";
 
+const parsePositiveInteger = (name, value, defaultValue, max) => {
+  if (value === undefined) return defaultValue;
+  if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > max) {
+    const error = new Error(
+      `${name} must be a positive integer${max ? ` no greater than ${max}` : ""}`,
+    );
+    error.statusCode = 400;
+    throw error;
+  }
+  return Number(value);
+};
+
 const requireRescue = (rescue) => {
   if (!rescue) {
     const error = new Error("Rescue not found");
@@ -20,7 +32,8 @@ const parseRescue = async (body) => {
 };
 
 export const getAllRescues = async (req, res) => {
-  const {search, species_id, race_id, location_id} = req.query;
+  const {search, species_id, race_id, location_id, page, page_size} =
+    req.query;
   if (search !== undefined && typeof search !== "string") {
     const error = new Error("Search must be a string");
     error.statusCode = 400;
@@ -41,9 +54,14 @@ export const getAllRescues = async (req, res) => {
     numericFilters[name] = value === undefined ? undefined : Number(value);
   }
 
+  const pagination = {
+    page: parsePositiveInteger("Page", page, 1, 2147483647),
+    pageSize: parsePositiveInteger("Page size", page_size, 10, 100),
+  };
   const allRescues = await rescuesServices.getAllRescues({
     search,
     ...numericFilters,
+    ...pagination,
   });
   res.status(200).json(allRescues);
 };

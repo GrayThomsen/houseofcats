@@ -3,10 +3,10 @@ import * as controller from "./controller.js";
 
 const router = express.Router();
 
-router.post("/vaccines", controller.createVaccine);
-router.get("/vaccines", controller.getAllVaccines);
-router.get("/vaccines/:id", controller.getVaccineById);
-router.put("/vaccines/:id", controller.updateVaccine);
-router.delete("/vaccines/:id", controller.deleteVaccine);
+router.post("/", controller.createVaccine);
+router.get("/", controller.getAllVaccines);
+router.get("/:id", controller.getVaccineById);
+router.put("/:id", controller.updateVaccine);
+router.delete("/:id", controller.deleteVaccine);
 
 export default router;
