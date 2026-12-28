@@ -34,6 +34,7 @@ export const createAdoption = async (adoption) => {
   // todo
   //* [EMIL] if customer has previusly adopted an animal that is marked "cant live with other animals". they will not be allowed to adopt more animals.
 
+  
   //* [EMIL] if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
 
   // the customer must be at least 18 years old to adopt an animal
