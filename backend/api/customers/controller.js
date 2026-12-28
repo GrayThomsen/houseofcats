@@ -1,45 +1,97 @@
-import * as repository from "./repository.js";
+import * as service from "./service.js";
 import { createCustomerSchema } from "../../dto/customer_schemas/createCustomer.dto.js";
+import { updateCustomerSchema } from "../../dto/customer_schemas/updateCustomer.dto.js";
+import { validateId } from "../../utils/validateId.js";
+
+const parseBooleanFilter = (name, value) => {
+  if (value === undefined) {
+    return undefined;
+  }
+
+  if (value !== "true" && value !== "false") {
+    const error = new Error(`${name} must be true or false`);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return value === "true";
+};
 
 // get all customers
 export const getAllCustomers = async (req, res) => {
-  const all = await repository.getAllCustomers();
+  const { search, under_18, is_blacklisted } = req.query;
+  if (search !== undefined && typeof search !== "string") {
+    const error = new Error("Search must be a string");
+    error.statusCode = 400;
+    throw error;
+  }
+  const all = await service.getAllCustomers({
+    search,
+    under18: parseBooleanFilter("under_18", under_18),
+    isBlacklisted: parseBooleanFilter("is_blacklisted", is_blacklisted),
+  });
   return res.status(200).json(all);
 };
 
+// create new customer
 export const createCustomer = async (req, res) => {
-  const customer = createCustomerSchema.parse(req.body);
+  const result = createCustomerSchema.safeParse(req.body);
 
-  const createdResult = await repository.createCustomer(customer);
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const createdResult = await service.createCustomer(result.data);
   return res.status(201).json(createdResult);
 };
 
 // get customer by id
 export const getCustomerById = async (req, res) => {
-  const id = req.params.id;
-  const single = await repository.getCustomerById(id);
-
-  // if there is no customer with chosen ID:
-  if (single.rowCount === 0) {
-    // ! im not compleatly sure how the errorhandler is working
-    // ! this is not working and just to illustrate what i want it to do.
-    throw new httperror(404, "Customer not found");
+  const id = validateId(req.params.id);
+  const customer = await service.getCustomerById(id);
+  // errorhandling
+  if (customer.length === 0) {
+    const error = new Error("Customer not found.");
+    error.statusCode = 404;
+    throw error;
   }
-  return res.status(200).json(single.rows[0]);
+
+  return res.status(200).json(customer);
 };
 
 export const deleteCustomer = async (req, res) => {
-  const id = req.params.id;
-  const deletion = await repository.deleteCustomer(id);
+  const id = validateId(req.params.id);
+  const deletedCustomer = await service.deleteCustomer(id);
+  // errorhandling
 
-  //TODO: send error if there isnt any customer with chosen id
-  // "no customer with chosen id"
-  return res.status(200).json(deletion);
+  if (deletedCustomer.length === 0) {
+    const error = new Error("Customer not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return res.status(200).json(deletedCustomer);
 };
 
 export const updateCustomer = async (req, res) => {
-  const id = req.params.id;
-  const customer = req.body;
-  const updatedCustomer = await repository.updateCustomer(id, customer);
+  const id = validateId(req.params.id);
+  const result = updateCustomerSchema.safeParse(req.body);
+
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const updatedCustomer = await service.updateCustomer(id, result.data);
+
+  if (updatedCustomer.length === 0) {
+    const error = new Error("Customer not found.");
+    error.statusCode = 404;
+    throw error;
+  }
+
   return res.status(200).json(updatedCustomer);
 };

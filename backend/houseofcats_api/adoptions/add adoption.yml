@@ -6,6 +6,15 @@ info:
 http:
   method: POST
   url: "{{localhost}}/adoptions"
+  body:
+    type: json
+    data: |-
+      {
+        "fk_rescue_id": 1,
+        "fk_customer_id": 101,
+        "start_date": "2026-12-16",
+        "paid_price": 1200
+      }
   auth: inherit
 
 settings:

@@ -8,14 +8,23 @@ http:
   url: "{{localhost}}/customers/1"
   body:
     type: json
-    data: |2-
-       {
-              "first_name": "Ava",
-              "last_name": "Smith",
-              "phone_number": "12345678",
-              "email": "ava@example.com",
-              "birthday_date": "1998-06-15"
-            }
+    data: |-
+      {
+        "first_name": "Bob",
+        "last_name": "Kristoffersen",
+        "phone_number": "+4500003001",
+        "email": "seed.customer.001@example.test",
+        "birthday_date": "1996-04-09T22:00:00.000Z",
+        "address": {
+          "city": "Roskilde",
+          "door": "mf",
+          "floor": "2",
+          "street": "Skovpottevej",
+          "country": "DK",
+          "post_code": "4000",
+          "house_number": "16"
+        }
+      }
   auth: inherit
 
 settings:

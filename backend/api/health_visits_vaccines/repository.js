@@ -1,4 +1,32 @@
 import {pool} from "../../db.js";
+import {
+  DATABASE_ERROR_TYPES,
+  getDatabaseErrorType,
+} from "../../errors/postgresErrors.js";
+
+const withDatabaseErrors = async (operation) => {
+  try {
+    return await operation();
+  } catch (error) {
+    const errorType = getDatabaseErrorType(error);
+    if (errorType === DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION) {
+      error.statusCode = 400;
+      error.message = "Referenced record does not exist";
+    } else if (errorType === DATABASE_ERROR_TYPES.UNIQUE_VIOLATION) {
+      error.statusCode = 409;
+      error.message = "Record already exists";
+    } else if (
+      [
+        DATABASE_ERROR_TYPES.NUMERIC_VALUE_OUT_OF_RANGE,
+        DATABASE_ERROR_TYPES.DATETIME_FIELD_OVERFLOW,
+      ].includes(errorType)
+    ) {
+      error.statusCode = 400;
+      error.message = "Value is outside the database range";
+    }
+    throw error;
+  }
+};
 
 export const getVisitById = async (id) => {
   const result = await pool.query("SELECT id FROM health_visits WHERE id = $1", [id]);
@@ -15,14 +43,14 @@ export const getVaccinesForVisit = async (id) => {
   return result.rows;
 };
 
-export const addVaccineToVisit = async (visitId, vaccineId) => {
+export const addVaccineToVisit = (visitId, vaccineId) => withDatabaseErrors(async () => {
   const result = await pool.query(
     `INSERT INTO health_visits_vaccines (fk_health_visit_id, fk_vaccine_id)
      VALUES ($1, $2) RETURNING *`,
     [visitId, vaccineId],
   );
   return result.rows[0];
-};
+});
 
 export const vaccineMatchesVisit = async (visitId, vaccineId) => {
   const result = await pool.query(

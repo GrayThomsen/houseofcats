@@ -1,4 +1,8 @@
 import {pool} from "../../db.js";
+import {
+  DATABASE_ERROR_TYPES,
+  getDatabaseErrorType,
+} from "../../errors/postgresErrors.js";
 
 const invalidRescueDataErrors = new Set([
   "23503", // A rescue's race, location, or dependant reference is invalid.
@@ -80,7 +84,7 @@ export const getAllRescues = async ({
   locationId,
 }) => {
   const result = await pool.query(
-    /*SQL */
+    /* SQL */
     `${rescueSelect}
      WHERE ($1::text IS NULL OR EXISTS (
        SELECT 1
@@ -193,7 +197,15 @@ const writeRescue = async (data, subtype, id) => {
     return await getRescueById(rescue.id);
   } catch (error) {
     await client.query("ROLLBACK");
-    if (invalidRescueDataErrors.has(error.code)) {
+    if (
+      [
+        DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION,
+        DATABASE_ERROR_TYPES.STRING_DATA_RIGHT_TRUNCATION,
+        DATABASE_ERROR_TYPES.NUMERIC_VALUE_OUT_OF_RANGE,
+        DATABASE_ERROR_TYPES.INVALID_DATETIME_FORMAT,
+        DATABASE_ERROR_TYPES.DATETIME_FIELD_OVERFLOW,
+      ].includes(getDatabaseErrorType(error))
+    ) {
       error.statusCode = 400;
       error.message = "Invalid rescue data";
     }
@@ -217,7 +229,10 @@ export const deleteRescue = async (id) => {
     );
     return result.rows[0];
   } catch (error) {
-    if (error.code === "23503") {
+    if (
+      getDatabaseErrorType(error) ===
+      DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION
+    ) {
       error.statusCode = 409;
       error.message = "Rescue is referenced by other records";
     }

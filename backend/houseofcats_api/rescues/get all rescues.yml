@@ -5,15 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{localhost}}/rescues?search=Loke"
+  url: "{{localhost}}/rescues?search=Freja"
   params:
     - name: search
-      value: Loke
+      value: Freja
       type: query
-    - name: search
-      value: freja
-      type: query
-      disabled: true
   body:
     type: json
     data: ""
