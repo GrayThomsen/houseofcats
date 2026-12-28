@@ -12,17 +12,20 @@ export default function Header() {
         </Link>
 
         <nav aria-label="Hovednavigation" className="flex flex-wrap gap-1">
-          <Link to="/" className={linkClass}>
-            Dashboard
-          </Link>
           <Link to="/dyreinternat" className={linkClass}>
             Dyr
+          </Link>
+          <Link to="/adoptioner" className={linkClass}>
+            Adoptioner
           </Link>
           <Link to="/kunder" className={linkClass}>
             Kunder
           </Link>
           <Link to="/lokationer" className={linkClass}>
             Lokationer
+          </Link>
+          <Link to="/medarbejdere" className={linkClass}>
+            Medarbejdere
           </Link>
         </nav>
       </div>
