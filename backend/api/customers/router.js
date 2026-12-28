@@ -11,6 +11,6 @@ router.get("/:id", controller.getCustomerById);
 
 router.delete("/:id", controller.deleteCustomer);
 
-router.put("/:id", controller.updateCustomer);
+router.patch("/:id", controller.updateCustomer);
 
 export default router;

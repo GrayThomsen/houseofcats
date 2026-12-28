@@ -1,7 +1,8 @@
-import { pool } from "../../db.js";
+import {pool} from "../../db.js";
 
-export const getAllCustomers = async ({ search, under18, isBlacklisted }) => {
-  const data = await pool.query(`SELECT
+export const getAllCustomers = async ({search, under18, isBlacklisted}) => {
+  const data = await pool.query(
+    `SELECT
   c.id,
   c.first_name,
   c.last_name,
@@ -35,7 +36,7 @@ AND ($3::boolean IS NULL OR (b.fk_customer_id IS NOT NULL) = $3)`,
 };
 
 export const createCustomer = async (customer) => {
-  const { address } = customer;
+  const {address} = customer;
 
   const data = await pool.query(
     `WITH new_address AS (
@@ -47,7 +48,20 @@ export const createCustomer = async (customer) => {
     SELECT $8, $9, $10, new_address.id, $11, $12
     FROM new_address
     RETURNING *`,
-    [address.street, address.house_number, address.floor ?? null, address.door ?? null, address.post_code, address.city, address.country, customer.first_name, customer.last_name, customer.phone_number, customer.email, customer.birthday_date],
+    [
+      address.street,
+      address.house_number,
+      address.floor ?? null,
+      address.door ?? null,
+      address.post_code,
+      address.city,
+      address.country,
+      customer.first_name,
+      customer.last_name,
+      customer.phone_number,
+      customer.email,
+      customer.birthday_date,
+    ],
   );
 
   return data.rows;
@@ -76,33 +90,49 @@ export const getCustomerById = async (id) => {
 };
 
 export const deleteCustomer = async (id) => {
-  const data = await pool.query(`DELETE FROM customers WHERE id = $1  RETURNING *`, [id]);
+  const data = await pool.query(
+    `DELETE FROM customers WHERE id = $1  RETURNING *`,
+    [id],
+  );
   return data.rows;
 };
 
 export const updateCustomer = async (id, customer) => {
-  const { address } = customer;
+  const {address, ...fields} = customer;
   const data = await pool.query(
+    /*SQL */
     `WITH updated_customer AS (
        UPDATE customers AS c
-       SET first_name = $2,
-           last_name = $3,
-           phone_number = $4,
-           email = $5,
-           birthday_date = $6
+       SET first_name = CASE WHEN $2::jsonb ? 'first_name'
+             THEN $2::jsonb->>'first_name' ELSE c.first_name END,
+           last_name = CASE WHEN $2::jsonb ? 'last_name'
+             THEN $2::jsonb->>'last_name' ELSE c.last_name END,
+           phone_number = CASE WHEN $2::jsonb ? 'phone_number'
+             THEN $2::jsonb->>'phone_number' ELSE c.phone_number END,
+           email = CASE WHEN $2::jsonb ? 'email'
+             THEN $2::jsonb->>'email' ELSE c.email END,
+           birthday_date = CASE WHEN $2::jsonb ? 'birthday_date'
+             THEN $4::date ELSE c.birthday_date END
        WHERE c.id = $1
          AND EXISTS (SELECT 1 FROM addresses AS a WHERE a.id = c.fk_address_id)
        RETURNING c.*
      ),
      updated_address AS (
        UPDATE addresses AS a
-       SET street = $7,
-           house_number = $8,
-           floor = $9,
-           door = $10,
-           post_code = $11,
-           city = $12,
-           country = $13
+       SET street = CASE WHEN $3::jsonb ? 'street'
+             THEN $3::jsonb->>'street' ELSE a.street END,
+           house_number = CASE WHEN $3::jsonb ? 'house_number'
+             THEN $3::jsonb->>'house_number' ELSE a.house_number END,
+           floor = CASE WHEN $3::jsonb ? 'floor'
+             THEN $3::jsonb->>'floor' ELSE a.floor END,
+           door = CASE WHEN $3::jsonb ? 'door'
+             THEN $3::jsonb->>'door' ELSE a.door END,
+           post_code = CASE WHEN $3::jsonb ? 'post_code'
+             THEN $3::jsonb->>'post_code' ELSE a.post_code END,
+           city = CASE WHEN $3::jsonb ? 'city'
+             THEN $3::jsonb->>'city' ELSE a.city END,
+           country = CASE WHEN $3::jsonb ? 'country'
+             THEN $3::jsonb->>'country' ELSE a.country END
        FROM updated_customer AS c
        WHERE a.id = c.fk_address_id
        RETURNING a.street, a.house_number, a.floor, a.door, a.post_code, a.city, a.country
@@ -118,21 +148,7 @@ export const updateCustomer = async (id, customer) => {
      ) AS address
      FROM updated_customer AS c
      JOIN updated_address AS a ON TRUE`,
-    [
-      id,
-      customer.first_name,
-      customer.last_name,
-      customer.phone_number,
-      customer.email,
-      customer.birthday_date,
-      address.street,
-      address.house_number,
-      address.floor ?? null,
-      address.door ?? null,
-      address.post_code,
-      address.city,
-      address.country,
-    ],
+    [id, JSON.stringify(fields), JSON.stringify(address ?? {}), fields.birthday_date],
   );
 
   return data.rows;
