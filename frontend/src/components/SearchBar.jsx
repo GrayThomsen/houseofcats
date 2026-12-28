@@ -3,7 +3,6 @@ import {useId, useState} from "react";
 export default function SearchBar({
   initialSearch = "",
   onSearch,
-  searchFields = [],
   label = "Søg",
   placeholder = "Søg...",
   submitLabel = "Søg",
@@ -13,7 +12,7 @@ export default function SearchBar({
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    onSearch(query.trim(), searchFields);
+    onSearch(query.trim());
   };
 
   return (

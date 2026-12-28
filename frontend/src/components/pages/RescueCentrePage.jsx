@@ -3,8 +3,12 @@ import {useSearchParams} from "react-router";
 import SearchBar from "../SearchBar.jsx";
 import CreateRescueModal from "../CreateRescueModal.jsx";
 
-// Define which columns can be searched for rescues
-const rescueSearchFields = ["name", "species", "race"];
+// For searches
+const searchConfig = {
+  fields: ["name", "species", "race"],
+  label: "Søg efter navn, dyreart eller race",
+  placeholder: "Søg efter navn, dyreart eller race",
+};
 
 const formatArrivalDate = (date) => {
   if (!date) return "Ikke angivet";
@@ -27,7 +31,46 @@ export default function RescueCentrePage() {
   const requestedPage = Number(searchParams.get("page"));
   const page =
     Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+  const deleteRescue = async (selectedRescueId) => {
+    setDeleteError("");
+    try {
+      const response = await fetch(
+        `http://localhost:3000/rescues/${selectedRescueId}`,
+        {
+          method: "DELETE",
+        },
+      );
+      if (!response.ok) {
+        if (response.status === 409) {
+          throw new Error(
+            "Dyret kan ikke slettes, fordi det er tilknyttet andre oplysninger, f.eks. adoptioner eller helbredsbesøg.",
+          );
+        }
+        throw new Error(`Dyret kunne ikke slettes (HTTP ${response.status}).`);
+      }
+      setRefreshKey((prev) => prev + 1);
+    } catch (error) {
+      setDeleteError(error.message);
+    }
+  };
+
+  // Change the current page in the URL search parameters
+  const changePage = (nextPage) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("page", String(nextPage));
+    setSearchParams(nextParams);
+  };
+
+  // Get the current search query from the URL parameters
   const search = searchParams.get("search")?.trim() ?? "";
+
+  const handleSearch = (query) => {
+    const nextParams = new URLSearchParams();
+    if (query) nextParams.set("search", query);
+    nextParams.set("page", "1");
+    setSearchParams(nextParams);
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -40,7 +83,7 @@ export default function RescueCentrePage() {
         const query = new URLSearchParams({
           page: String(page),
           page_size: String(pageSize),
-          search_fields: rescueSearchFields.join(","),
+          search_fields: searchConfig.fields.join(","),
         });
         if (search) query.set("search", search);
 
@@ -73,42 +116,6 @@ export default function RescueCentrePage() {
     return () => controller.abort();
   }, [page, search, refreshKey]);
 
-  const deleteRescue = async (selectedRescueId) => {
-    setDeleteError("");
-    try {
-      const response = await fetch(
-        `http://localhost:3000/rescues/${selectedRescueId}`,
-        {
-          method: "DELETE",
-        },
-      );
-      if (!response.ok) {
-        if (response.status === 409) {
-          throw new Error(
-            "Dyret kan ikke slettes, fordi det er tilknyttet andre oplysninger, f.eks. adoptioner eller helbredsbesøg.",
-          );
-        }
-        throw new Error(`Dyret kunne ikke slettes (HTTP ${response.status}).`);
-      }
-      setRefreshKey((prev) => prev + 1);
-    } catch (error) {
-      setDeleteError(error.message);
-    }
-  };
-
-  const handleSearch = (query) => {
-    const nextParams = new URLSearchParams();
-    if (query) nextParams.set("search", query);
-    nextParams.set("page", "1");
-    setSearchParams(nextParams);
-  };
-
-  const changePage = (nextPage) => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set("page", String(nextPage));
-    setSearchParams(nextParams);
-  };
-
   return (
     <section>
       <div className="mb-6 flex items-start justify-between gap-4">
@@ -131,14 +138,17 @@ export default function RescueCentrePage() {
         key={search}
         initialSearch={search}
         onSearch={handleSearch}
-        searchFields={rescueSearchFields}
-        label="Søg efter navn, dyreart eller race"
-        placeholder="Søg efter navn, dyreart eller race"
+        label={searchConfig.label}
+        placeholder={searchConfig.placeholder}
       />
 
       {loading && rescues.length === 0 && <p>Henter dyr...</p>}
       {error && <p className="text-red-700">Fejl: {error}</p>}
-      {deleteError && <p role="alert" className="text-red-700">{deleteError}</p>}
+      {deleteError && (
+        <p role="alert" className="text-red-700">
+          {deleteError}
+        </p>
+      )}
 
       {!loading && !error && rescues.length === 0 && (
         <p>
