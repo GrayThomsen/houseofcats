@@ -16,6 +16,7 @@ import customerRouter from "./api/customers/router.js";
 import locationsRouter from "./api/locations/router.js";
 import staffRouter from "./api/staff/router.js";
 import blacklistRouter from "./api/customers/blacklist/router.js";
+import adoptionsRouter from "./api/adoptions/router.js";
 
 const app = express();
 app.use(cors({ origin: "http://localhost:5173" }));
@@ -35,6 +36,8 @@ app.use("/locations", locationsRouter);
 
 // staffRouter for all GET-routes related to staff
 app.use("/staff", staffRouter);
+
+app.use("/adoptions", adoptionsRouter);
 
 app.use("/rescues", rescuesRouter);
 app.use("/species", speciesRouter);

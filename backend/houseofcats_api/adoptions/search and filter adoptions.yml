@@ -1,0 +1,32 @@
+info:
+  name: search and filter adoptions
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{localhost}}/adoptions?search=simba"
+  params:
+    - name: search
+      value: simba
+      type: query
+    - name: active
+      value: "true"
+      type: query
+      disabled: true
+    - name: status_id
+      value: "8"
+      type: query
+      disabled: true
+    - name: customer_id
+      value: "2"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

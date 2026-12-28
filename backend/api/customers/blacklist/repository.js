@@ -15,8 +15,37 @@ join customers as c on b.fk_customer_id = c.id where fk_customer_id = $1`,
   return data.rows;
 };
 
+export const customerExists = async (customerId) => {
+  const data = await pool.query(
+    `SELECT EXISTS (
+       SELECT 1
+       FROM public.customers
+       WHERE id = $1
+     ) AS customer_exists`,
+    [customerId],
+  );
+  return data.rows[0].customer_exists;
+};
+
+export const isCustomerBlacklisted = async (customerId) => {
+  const data = await pool.query(
+    `SELECT EXISTS (
+       SELECT 1
+       FROM public.blacklist
+       WHERE fk_customer_id = $1
+     ) AS is_blacklisted`,
+    [customerId],
+  );
+  return data.rows[0].is_blacklisted;
+};
+
 export const createBlacklisted = async (blacklistedCustomer) => {
-  const data = await pool.query(`INSERT INTO blacklist (fk_customer_id, created_at_date, reason) values ( $1 , default, $2) returning *`, [blacklistedCustomer.fk_customer_id, blacklistedCustomer.reason]);
+  const data = await pool.query(
+    `INSERT INTO blacklist (fk_customer_id, created_at_date, reason)
+     VALUES ($1, default, $2)
+     RETURNING *`,
+    [blacklistedCustomer.fk_customer_id, blacklistedCustomer.reason ?? null],
+  );
   return data.rows;
 };
 

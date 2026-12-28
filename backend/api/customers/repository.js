@@ -1,6 +1,6 @@
 import { pool } from "../../db.js";
 
-export const getAllCustomers = async () => {
+export const getAllCustomers = async ({ search, under18, isBlacklisted }) => {
   const data = await pool.query(`SELECT
   c.id,
   c.first_name,
@@ -9,6 +9,7 @@ export const getAllCustomers = async () => {
   c.email,
   c.birthday_date,
   c.created_at_date,
+  b.fk_customer_id IS NOT NULL AS is_blacklisted,
   jsonb_build_object(
     'street', a.street,
     'house_number', a.house_number,
@@ -19,7 +20,16 @@ export const getAllCustomers = async () => {
     'country', a.country
   ) AS address
 FROM customers AS c
-JOIN addresses AS a ON c.fk_address_id = a.id;`);
+JOIN addresses AS a ON c.fk_address_id = a.id
+LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
+WHERE ($1::text IS NULL
+  OR concat_ws(' ', c.first_name, c.last_name) ILIKE '%' || $1 || '%'
+  OR c.email ILIKE '%' || $1 || '%'
+  OR c.phone_number ILIKE '%' || $1 || '%')
+AND ($2::boolean IS NULL OR (c.birthday_date > CURRENT_DATE - INTERVAL '18 years') = $2)
+AND ($3::boolean IS NULL OR (b.fk_customer_id IS NOT NULL) = $3)`,
+    [search || null, under18 ?? null, isBlacklisted ?? null],
+  );
 
   return data.rows;
 };
@@ -44,7 +54,24 @@ export const createCustomer = async (customer) => {
 };
 
 export const getCustomerById = async (id) => {
-  const data = await pool.query(`SELECT * FROM customers WHERE id = $1`, [id]);
+  const data = await pool.query(
+    `SELECT c.*,
+      b.fk_customer_id IS NOT NULL AS is_blacklisted,
+      jsonb_build_object(
+        'street', a.street,
+        'house_number', a.house_number,
+        'floor', a.floor,
+        'door', a.door,
+        'post_code', a.post_code,
+        'city', a.city,
+        'country', a.country
+      ) AS address
+    FROM customers AS c
+    JOIN addresses AS a ON a.id = c.fk_address_id
+    LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
+    WHERE c.id = $1`,
+    [id],
+  );
   return data.rows;
 };
 
@@ -53,18 +80,60 @@ export const deleteCustomer = async (id) => {
   return data.rows;
 };
 
-// ! this dont take the address stuff into consideration
 export const updateCustomer = async (id, customer) => {
+  const { address } = customer;
   const data = await pool.query(
-    `UPDATE customers
-     SET first_name = $2,
-         last_name = $3,
-         phone_number = $4,
-         email = $5,
-         birthday_date = $6
-     WHERE id = $1
-     RETURNING *`,
-    [id, customer.first_name, customer.last_name, customer.phone_number, customer.email, customer.birthday_date],
+    `WITH updated_customer AS (
+       UPDATE customers AS c
+       SET first_name = $2,
+           last_name = $3,
+           phone_number = $4,
+           email = $5,
+           birthday_date = $6
+       WHERE c.id = $1
+         AND EXISTS (SELECT 1 FROM addresses AS a WHERE a.id = c.fk_address_id)
+       RETURNING c.*
+     ),
+     updated_address AS (
+       UPDATE addresses AS a
+       SET street = $7,
+           house_number = $8,
+           floor = $9,
+           door = $10,
+           post_code = $11,
+           city = $12,
+           country = $13
+       FROM updated_customer AS c
+       WHERE a.id = c.fk_address_id
+       RETURNING a.street, a.house_number, a.floor, a.door, a.post_code, a.city, a.country
+     )
+     SELECT c.*, jsonb_build_object(
+       'street', a.street,
+       'house_number', a.house_number,
+       'floor', a.floor,
+       'door', a.door,
+       'post_code', a.post_code,
+       'city', a.city,
+       'country', a.country
+     ) AS address
+     FROM updated_customer AS c
+     JOIN updated_address AS a ON TRUE`,
+    [
+      id,
+      customer.first_name,
+      customer.last_name,
+      customer.phone_number,
+      customer.email,
+      customer.birthday_date,
+      address.street,
+      address.house_number,
+      address.floor ?? null,
+      address.door ?? null,
+      address.post_code,
+      address.city,
+      address.country,
+    ],
   );
+
   return data.rows;
 };
