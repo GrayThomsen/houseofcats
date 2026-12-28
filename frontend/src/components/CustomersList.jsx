@@ -3,9 +3,9 @@ import { useState } from "react";
 import ConfirmationPopup from "./ConfirmationPopup.jsx";
 //
 
-import Button from "./Button.jsx";
+// import Button from "./Button.jsx";
 
-export default function CustomersList({ customers, onDelete }) {
+export default function CustomersList({ customers, onDelete, onEdit }) {
   const [customerToDelete, setCustomerToDelete] = useState(null);
 
   if (customers.length === 0) {
@@ -40,7 +40,9 @@ export default function CustomersList({ customers, onDelete }) {
             </span>
             Slet
           </button>
-          <Button to={`/kunder/${customer.id}/rediger`}>Opdater</Button>{" "}
+          <button type="button" onClick={() => onEdit(customer)} className="rounded-lg border border-black bg-white px-4 py-2">
+            Opdater
+          </button>
           <ConfirmationPopup
             open={customerToDelete?.id === customer.id}
             title="Slet kunde?"
