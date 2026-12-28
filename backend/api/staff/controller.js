@@ -1,55 +1,61 @@
-import * as repository from "./repository.js";
 import createStaffSchema from "../../dto/staff_schemas/createStaff.dto.js";
+import * as service from "./service.js";
+
+const parseStaffBody = (body) => {
+  const result = createStaffSchema.safeParse(body);
+
+  if (!result.success) {
+    const error = new Error(result.error.message);
+    error.statusCode = 400;
+    throw error;
+  }
+
+  return result.data;
+};
+
+const requireStaff = (staff) => {
+  if (!staff) {
+    const error = new Error("Staff not found");
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return staff;
+};
 
 // GET all staff
-export const getStaff = async (req, res) => {
-  const staff = await repository.getAllStaff();
-  console.log("staff:", staff);
-  return res.status(200).json(staff);
+export const getAllStaff = async (req, res) => {
+  res.json(await service.getAllStaff());
 };
 
 // GET specific staff
 export const getStaffById = async (req, res) => {
-  const staff = await repository.getStaffById(req.params.id);
-
-  if (staff) {
-    return res.status(200).json(staff);
-  }
-
-  return res.status(404).json({error: "Staff not found."});
+  res.json(requireStaff(await service.getStaffById(req.params.id)));
 };
 
 // GET staff roles
 export const getStaffRoles = async (req, res) => {
-  const roles = await repository.getRolesByStaffId(req.params.id);
-  return res.status(200).json(roles);
+  requireStaff(await service.getStaffById(req.params.id));
+  const roles = await service.getRolesByStaffId(req.params.id);
+  res.json(roles);
 };
 
 // POST new staff
 export const createStaff = async (req, res) => {
-  const staff = createStaffSchema.parse(req.body);
-  const createdStaff = await repository.createStaff(staff);
-  return res.status(201).json(createdStaff);
+  const staff = parseStaffBody(req.body);
+  const createdStaff = await service.createStaff(staff);
+  res.status(201).json(createdStaff);
 };
 
 // PUT update staff
 export const updateStaff = async (req, res) => {
-  const staff = await repository.updateStaff(req.params.id, req.body);
-
-  if (staff) {
-    return res.status(200).json(staff);
-  }
-
-  return res.status(404).json({error: "Staff not found."});
+  const staff = parseStaffBody(req.body);
+  const updatedStaff = requireStaff(await service.updateStaff(req.params.id, staff));
+  res.json(updatedStaff);
 };
 
 // DELETE staff
 export const deleteStaff = async (req, res) => {
-  const staff = await repository.deleteStaff(req.params.id);
-
-  if (staff) {
-    return res.status(200).json(staff);
-  }
-
-  return res.status(404).json({error: "Staff not found."});
+  requireStaff(await service.deleteStaff(req.params.id));
+  res.status(204).end();
 };

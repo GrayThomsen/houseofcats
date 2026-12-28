@@ -1,3 +1,21 @@
+# Locations endpoints
+
+- `GET /locations` returnerer alle lokationer som en liste.
+- `GET /locations/:id` returnerer én lokation eller 404, hvis den ikke findes.
+- `GET /locations/:id/staff` returnerer lokationens medarbejdere som en liste.
+- `GET /locations/:id/rescues` returnerer lokationens dyr som en liste.
+- De to sidste endpoints returnerer 404, hvis lokationen ikke findes, og en tom liste, hvis den ikke har tilknyttede poster.
+
+# Staff endpoints
+
+- `GET /staff` returnerer alle medarbejdere som en liste.
+- `GET /staff/:id` returnerer én medarbejder eller 404, hvis den ikke findes.
+- `GET /staff/:id/roles` returnerer medarbejderens roller som en liste eller 404, hvis medarbejderen ikke findes.
+- `POST /staff` opretter en medarbejder og returnerer den med status 201.
+- `PUT /staff/:id` opdaterer en medarbejder eller returnerer 404, hvis den ikke findes.
+- `DELETE /staff/:id` sletter en medarbejder og returnerer 204 eller 404, hvis den ikke findes.
+- POST og PUT kræver felterne fra `dto/staff_schemas/createStaff.dto.js`. Ugyldige data giver 400; databasekonflikter kan give 409.
+
 # Rescue endpoints
 
 - `POST /rescues` creates a rescue and returns it with status 201.

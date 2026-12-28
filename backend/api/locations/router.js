@@ -4,7 +4,7 @@ import * as locationsController from "./controller.js";
 const router = express.Router();
 
 // GET all locations
-router.get("/", locationsController.getLocations);
+router.get("/", locationsController.getAllLocations);
 
 // GET specific location
 router.get("/:id", locationsController.getLocationById);

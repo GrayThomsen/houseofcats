@@ -9,6 +9,7 @@ const adoptions = [
     species: "Kat",
     races: "Huskat",
     status: "Kan adopteres",
+    images: null,
   },
   {
     id: 2,
@@ -16,6 +17,7 @@ const adoptions = [
     species: "Hund",
     races: "Labrador",
     status: "Midlertidig utilgængelig",
+    images: null,
   },
   {
     id: 3,
@@ -23,6 +25,7 @@ const adoptions = [
     species: "Hund",
     races: "Golden Retriever",
     status: "Ikke tilgængelig for adoption",
+    images: null,
   },
 ];
 
@@ -39,6 +42,13 @@ export default function RescueCentrePage() {
           <li
             key={adoption.id}
             className="flex flex-col gap-2 rounded-2xl border border-slate-300 p-4 md:flex-row md:flex-wrap md:items-center md:gap-x-8">
+            <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-slate-100">
+              {adoption.image ? (
+                <img src={adoption.image} alt={`Billede af ${adoption.name}`} className="h-full w-full object-cover" />
+              ) : (
+                <div className="grid h-full place-items-center text-sm text-slate-500">Intet billede</div>
+              )}
+            </div>
             <h2 className="font-normal">{adoption.name}</h2>
 
             <span>Dyreart: {adoption.species}</span>
