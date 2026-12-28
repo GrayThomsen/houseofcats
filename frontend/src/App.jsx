@@ -5,9 +5,7 @@ import RescueCentrePage from "./components/pages/RescueCentrePage.jsx";
 import LocationPage from "./components/pages/LocationsPage.jsx";
 import CustomerPage from "./components/pages/CustomersPage.jsx";
 import NewCustomerPage from "./components/pages/NewCustomerPage.jsx";
-D;
 import AdoptionPage from "./components/pages/AdoptionsPage.jsx";
-
 import EditCustomerPage from "./components/pages/EditCustomerPage.jsx";
 import StaffsPage from "./components/pages/StaffsPage.jsx";
 import NewStaffPage from "./components/pages/NewStaffPage.jsx";
