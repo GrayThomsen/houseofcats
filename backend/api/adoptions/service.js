@@ -20,6 +20,7 @@ export const createAdoption = async (adoption) => {
   if (isCustomerBlacklisted) {
     const error = new Error("Customer is blacklisted and cannot adopt an animal.");
     error.statusCode = 403;
+    error.message = "Customer is blacklisted and cannot adopt an animal.";
     throw error;
   }
 
@@ -27,6 +28,7 @@ export const createAdoption = async (adoption) => {
   if (hasRecentAdoption) {
     const error = new Error("Customer has adopted an animal in the last 6 months.");
     error.statusCode = 409;
+    error.message = "Customer has adopted an animal in the last 6 months.";
     throw error;
   }
   // todo
@@ -38,6 +40,7 @@ export const createAdoption = async (adoption) => {
   if (customerAge < 18) {
     const error = new Error("Customer must be at least 18 years old.");
     error.statusCode = 400;
+    error.message = "Customer must be at least 18 years old.";
     throw error;
   }
 
@@ -45,6 +48,7 @@ export const createAdoption = async (adoption) => {
   if (hasActiveAdoption) {
     const error = new Error("This rescue already adopted.");
     error.statusCode = 409;
+    error.message = "This rescue already adopted.";
     throw error;
   }
 
