@@ -32,19 +32,11 @@ export const getBlacklistedCustomerById = async (req, res) => {
 
 export const createBlacklisted = async (req, res) => {
   const blacklistedCustomer = parseBlacklistedCustomer(req.body);
-  const createdResult = await repository.createBlacklisted(blacklistedCustomer);
 
   // ! check if customer already blacklisted
 
   // ! check if customer exist
-  const result = createBlacklistedCustomerSchema.safeParse(req.body);
-  if (!result.success) {
-    const error = new Error(result.error.message);
-    error.statusCode = 400;
-    throw error;
-  }
-
-  const createdResult = await service.createBlacklisted(result.data);
+  const createdResult = await service.createBlacklisted(blacklistedCustomer);
   return res.status(201).json(createdResult);
 };
 
