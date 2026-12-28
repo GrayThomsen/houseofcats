@@ -13,7 +13,7 @@ export const createAdoption = async (adoption) => {
   const isCustomerBlacklisted = await repository.isCustomerBlacklisted(adoption.fk_customer_id);
 
   //! not possible with current database
-  //an animal can not be adopted by a customer that doesnt live up to the requirements: other animals, kids, living space ect.
+  //* [EMIL] an animal can not be adopted by a customer that doesnt live up to the requirements: other animals, kids, living space ect. Do it as part of the pop-up.
 
 
   // the customer must not be blacklisted to adopt an animal
@@ -29,14 +29,10 @@ export const createAdoption = async (adoption) => {
     error.statusCode = 409;
     throw error;
   }
-
-  // ! not possible with current database
-  //  the chosen animal must have a "ready for adoption" status
-
   // todo
-  // if customer has previusly adopted an animal that is marked "cant live with other animals". they will not be allowed to adopt more animals
+  //* [EMIL] if customer has previusly adopted an animal that is marked "cant live with other animals". they will not be allowed to adopt more animals.
 
-  // if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
+  //* [EMIL] if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
 
   // the customer must be at least 18 years old to adopt an animal
   if (customerAge < 18) {

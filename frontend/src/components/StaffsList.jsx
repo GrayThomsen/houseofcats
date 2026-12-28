@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Button from "./Button.jsx";
+// import Button from "./Button.jsx";
 import ConfirmationPopup from "./ConfirmationPopup.jsx";
 
-export default function StaffList({ staff, onDelete }) {
+export default function StaffList({ staff, onDelete, onEdit }) {
   const [staffToDelete, setStaffToDelete] = useState(null);
 
   if (staff.length === 0) {
@@ -21,9 +21,13 @@ export default function StaffList({ staff, onDelete }) {
 
           <span>{person.email}</span>
           <span>Telefon: {person.phone_number || "Ikke oplyst"}</span>
+          <span>Rolle: {person.role_title}</span>
+          <span>Lokation: {person.location_name}</span>
 
           <div className="flex gap-2 self-end md:ml-auto">
-            <Button to={`/medarbejdere/${person.id}/rediger`}>Opdater</Button>
+            <button type="button" onClick={() => onEdit(person)} className="rounded-lg border border-black bg-white px-4 py-2">
+              Opdater
+            </button>
 
             <button
               type="button"

@@ -1,7 +1,13 @@
-import { pool } from "../../db.js";
+import {pool} from "../../db.js";
 
-export const getAllAdoptions = async ({ search, active, statusId, customerId }) => {
-  const data = await pool.query(`SELECT
+export const getAllAdoptions = async ({
+  search,
+  active,
+  statusId,
+  customerId,
+}) => {
+  const data = await pool.query(
+    /* SQL */ `SELECT
     a.id                 AS adoption_id,
     a.start_date,
     a.end_date,
@@ -46,7 +52,7 @@ AND ($4::integer IS NULL OR a.fk_customer_id = $4)`,
 
 export const getAdoptionById = async (id) => {
   const data = await pool.query(
-    `SELECT
+    /* SQL */ `SELECT
     a.id                 AS adoption_id,
     a.start_date,
     a.end_date,
@@ -80,9 +86,12 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id where a.id = $1;`,
 
 export const getAdoptionHistory = async (id) => {
   const data = await pool.query(
-    `SELECT
+    /* SQL */ `SELECT
+    a.id                 AS adoption_id,
     a.start_date,
     a.end_date,
+    a.paid_price,
+    statuses.title       AS status,
     r.id                 AS animal_id,
     r.name               AS rescue_name,
     ra.name              AS rescue_race,
@@ -104,8 +113,11 @@ FROM public.adoptions AS a
 JOIN public.rescues   AS r  ON r.id  = a.fk_rescue_id
 JOIN public.races     AS ra ON ra.id = r.fk_race_id
 JOIN public.species   AS s  ON s.id  = ra.fk_species_id
+JOIN public.statuses  AS statuses ON statuses.id = a.fk_status_id
 JOIN public.customers AS c  ON c.id  = a.fk_customer_id
-JOIN public.addresses AS ad ON ad.id = c.fk_address_id where r.id = $1;`,
+JOIN public.addresses AS ad ON ad.id = c.fk_address_id
+WHERE r.id = $1
+ORDER BY a.start_date DESC;`,
     [id],
   );
   return data.rows;
@@ -113,7 +125,7 @@ JOIN public.addresses AS ad ON ad.id = c.fk_address_id where r.id = $1;`,
 
 export const hasActiveAdoption = async (rescueId) => {
   const data = await pool.query(
-    `SELECT EXISTS (
+    /* SQL */ `SELECT EXISTS (
        SELECT 1
        FROM public.adoptions
        WHERE fk_rescue_id = $1
@@ -127,7 +139,7 @@ export const hasActiveAdoption = async (rescueId) => {
 
 export const getCustomerAge = async (customerId) => {
   const data = await pool.query(
-    `SELECT EXTRACT(YEAR FROM age(CURRENT_DATE, birthday_date))::int AS age
+    /* SQL */ `SELECT EXTRACT(YEAR FROM age(CURRENT_DATE, birthday_date))::int AS age
      FROM public.customers
      WHERE id = $1`,
     [customerId],
@@ -138,7 +150,7 @@ export const getCustomerAge = async (customerId) => {
 
 export const hasRecentAdoption = async (customerId) => {
   const data = await pool.query(
-    `SELECT EXISTS (
+    /* SQL */ `SELECT EXISTS (
        SELECT 1
        FROM public.adoptions
        WHERE fk_customer_id = $1
@@ -153,7 +165,7 @@ export const hasRecentAdoption = async (customerId) => {
 
 export const isCustomerBlacklisted = async (customerId) => {
   const data = await pool.query(
-    `SELECT EXISTS (
+    /* SQL */ `SELECT EXISTS (
        SELECT 1
        FROM public.blacklist
        WHERE fk_customer_id = $1
@@ -166,10 +178,15 @@ export const isCustomerBlacklisted = async (customerId) => {
 
 export const createAdoption = async (adoption) => {
   const data = await pool.query(
-    `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, start_date, paid_price, fk_status_id)
+    /* SQL */ `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, start_date, paid_price, fk_status_id)
      VALUES ($1, $2, COALESCE($3::date, CURRENT_DATE), $4, (SELECT id FROM public.statuses WHERE title = 'registered'))
      RETURNING *`,
-    [adoption.fk_rescue_id, adoption.fk_customer_id, adoption.start_date, adoption.paid_price],
+    [
+      adoption.fk_rescue_id,
+      adoption.fk_customer_id,
+      adoption.start_date,
+      adoption.paid_price,
+    ],
   );
 
   return data.rows[0];
@@ -190,12 +207,18 @@ export const updateAdoption = async (adoption) => {
     assignments.push(`fk_status_id=$${params.length}`);
   }
 
-  const data = await pool.query(`UPDATE adoptions SET ${assignments.join(", ")} WHERE id=$1 RETURNING *`, params);
+  const data = await pool.query(
+    /* SQL */ `UPDATE adoptions SET ${assignments.join(", ")} WHERE id=$1 RETURNING *`,
+    params,
+  );
 
   return data.rows[0];
 };
 
 export const deleteAdoption = async (id) => {
-  const data = await pool.query(`DELETE FROM adoptions WHERE id = $1  RETURNING *`, [id]);
+  const data = await pool.query(
+    /* SQL */ `DELETE FROM adoptions WHERE id = $1  RETURNING *`,
+    [id],
+  );
   return data.rows;
 };

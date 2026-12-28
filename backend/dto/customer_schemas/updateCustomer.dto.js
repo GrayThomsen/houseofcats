@@ -1,16 +1,22 @@
 import * as z from "zod";
-import createAddressSchema from "../address_schemas/createAddress.dto.js";
+import {createCustomerSchema} from "./createCustomer.dto.js";
+import {createAddressSchema} from "../address_schemas/createAddress.dto.js";
 
-export const updateCustomerSchema = z.strictObject({
-  first_name: z.string().trim().min(1).max(255),
-  last_name: z.string().trim().min(1).max(255),
-  phone_number: z.string().trim().min(1).max(16),
-  email: z.string().trim().email().max(255),
-  birthday_date: z.coerce.date().refine(
-    (birthdayDate) => birthdayDate <= new Date(),
-    "Birthday date cannot be in the future.",
-  ),
-  address: createAddressSchema,
-});
+export const updateCustomerSchema = createCustomerSchema
+  .partial()
+  .extend({
+    birthday_date: z
+      .unknown()
+      .refine((value) => value !== null, "Birthday date cannot be null.")
+      .pipe(createCustomerSchema.shape.birthday_date)
+      .optional(),
+    address: createAddressSchema.partial().optional(),
+  })
+  .refine(
+    (customer) =>
+      Object.keys(customer).some((key) => key !== "address") ||
+      Object.keys(customer.address ?? {}).length > 0,
+    "Provide at least one field to update.",
+  );
 
 export default updateCustomerSchema;

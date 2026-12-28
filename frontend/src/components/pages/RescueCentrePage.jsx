@@ -1,7 +1,14 @@
 import {useEffect, useState} from "react";
-import {useSearchParams} from "react-router";
-import RescueSearch from "../RescueSearch.jsx";
-import CreateRescueModal from "../CreateRescueModal.jsx";
+import {useNavigate, useSearchParams} from "react-router";
+import SearchBar from "../SearchBar.jsx";
+import CreateRescueModal from "../RescueModal.jsx";
+
+// For searches
+const searchConfig = {
+  fields: ["name", "species", "race"],
+  label: "Søg efter navn, dyreart eller race",
+  placeholder: "Søg efter navn, dyreart eller race",
+};
 
 const formatArrivalDate = (date) => {
   if (!date) return "Ikke angivet";
@@ -12,10 +19,12 @@ const formatArrivalDate = (date) => {
 
 export default function RescueCentrePage() {
   const [rescues, setRescues] = useState([]);
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   //? I reccomend a value in the 3-times table for better grid layout.
@@ -23,7 +32,54 @@ export default function RescueCentrePage() {
   const requestedPage = Number(searchParams.get("page"));
   const page =
     Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+
+  const deleteRescue = async (selectedRescueId) => {
+    setDeleteError("");
+    try {
+      const response = await fetch(
+        `http://localhost:3000/rescues/${selectedRescueId}`,
+        {
+          method: "DELETE",
+        },
+      );
+      if (!response.ok) {
+        if (response.status === 409) {
+          throw new Error(
+            "Dyret kan ikke slettes, fordi det er tilknyttet andre oplysninger, f.eks. adoptioner eller helbredsbesøg.",
+          );
+        }
+        throw new Error(`Dyret kunne ikke slettes (HTTP ${response.status}).`);
+      }
+      setRefreshKey((prev) => prev + 1);
+    } catch (error) {
+      setDeleteError(error.message);
+    }
+  };
+
+  // Change the current page in the URL search parameters
+  const changePage = (nextPage) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set("page", String(nextPage));
+    setSearchParams(nextParams);
+  };
+
+  // Get the current search query from the URL parameters
   const search = searchParams.get("search")?.trim() ?? "";
+
+  const handleSearch = (query) => {
+    const nextParams = new URLSearchParams();
+    if (query) nextParams.set("search", query);
+    nextParams.set("page", "1");
+    setSearchParams(nextParams);
+  };
+
+  const openRescue = (rescue) => {
+    navigate(`/dyreinternat/${rescue.id}`);
+  };
+
+  const closeRescueModal = () => {
+    setCreateModalOpen(false);
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -36,6 +92,7 @@ export default function RescueCentrePage() {
         const query = new URLSearchParams({
           page: String(page),
           page_size: String(pageSize),
+          search_fields: searchConfig.fields.join(","),
         });
         if (search) query.set("search", search);
 
@@ -68,19 +125,6 @@ export default function RescueCentrePage() {
     return () => controller.abort();
   }, [page, search, refreshKey]);
 
-  const handleSearch = (query) => {
-    const nextParams = new URLSearchParams();
-    if (query) nextParams.set("search", query);
-    nextParams.set("page", "1");
-    setSearchParams(nextParams);
-  };
-
-  const changePage = (nextPage) => {
-    const nextParams = new URLSearchParams(searchParams);
-    nextParams.set("page", String(nextPage));
-    setSearchParams(nextParams);
-  };
-
   return (
     <section>
       <div className="mb-6 flex items-start justify-between gap-4">
@@ -99,14 +143,21 @@ export default function RescueCentrePage() {
         </button>
       </div>
 
-      <RescueSearch
+      <SearchBar
         key={search}
         initialSearch={search}
         onSearch={handleSearch}
+        label={searchConfig.label}
+        placeholder={searchConfig.placeholder}
       />
 
       {loading && rescues.length === 0 && <p>Henter dyr...</p>}
       {error && <p className="text-red-700">Fejl: {error}</p>}
+      {deleteError && (
+        <p role="alert" className="text-red-700">
+          {deleteError}
+        </p>
+      )}
 
       {!loading && !error && rescues.length === 0 && (
         <p>
@@ -122,13 +173,35 @@ export default function RescueCentrePage() {
             {rescues.map((rescue) => (
               <li
                 key={rescue.id}
-                className="rounded-2xl border border-slate-300 bg-white p-5"
+                role="button"
+                tabIndex="0"
+                onClick={() => openRescue(rescue)}
+                onKeyDown={(event) => {
+                  if (
+                    event.target === event.currentTarget &&
+                    (event.key === "Enter" || event.key === " ")
+                  ) {
+                    event.preventDefault();
+                    openRescue(rescue);
+                  }
+                }}
+                className="cursor-pointer rounded-2xl border border-slate-300 bg-white p-5 transition hover:border-slate-500 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-black"
               >
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <h2>{rescue.name}</h2>
                   <span className="rounded bg-yellow-200 px-3 py-1 text-xs">
                     {rescue.species}
                   </span>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      deleteRescue(rescue.id);
+                    }}
+                    className="rounded-lg border border-black bg-black px-4 py-2 text-white"
+                  >
+                    Slet dyr
+                  </button>
                 </div>
 
                 <dl className="space-y-2 text-sm">
@@ -190,8 +263,8 @@ export default function RescueCentrePage() {
 
       <CreateRescueModal
         open={createModalOpen}
-        onClose={() => setCreateModalOpen(false)}
-        onCreated={() => {
+        onClose={closeRescueModal}
+        onSaved={() => {
           setRefreshKey((current) => current + 1);
           const nextParams = new URLSearchParams(searchParams);
           nextParams.set("page", "1");

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import CustomersList from "../CustomersList.jsx";
+import CreateCustomerModal from "../CreateCustomerModal.jsx";
+import UpdateCustomerModal from "../UpdateCustomerModal.jsx";
 
 // Til test af ConfirmationPopup.jsx
 // import { useState } from "react";
 // import ConfirmationPopup from "../ConfirmationPopup.jsx";
 
-import Button from "../Button.jsx";
+// import Button from "../Button.jsx";
 
 const API_URL = "http://localhost:3000/customers"; // Backendens endpoint for at hente kunder
 
@@ -15,6 +17,9 @@ export default function CustomersPage() {
   const [loading, setLoading] = useState(true); // Starter som true, hvilket indikerer, at dataene er ved at blive hentet
   const [searchTerm, setSearchTerm] = useState(""); // Søgefunktion, som starter tom og opdateres, når brugeren skriver i søgefeltet
   const [deleteError, setDeleteError] = useState(""); // Sletning af kunder: Starter som en tom streng
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [customerToEdit, setCustomerToEdit] = useState(null);
 
   useEffect(() => {
     // Sender HTTP GET-request til API'et for at hente kunder, når komponenten mountes (første gang den vises i browseren)
@@ -29,7 +34,7 @@ export default function CustomersPage() {
       .then(setCustomers) // Opdaterer state med de hentede kunder, så de kan vises i komponenten og browseren
       .catch((err) => setError(err.message)) // Hvis der opstår en fejl under fetch, gemmes fejlmeddelelsen i state, så den kan vises i browseren
       .finally(() => setLoading(false)); // Uanset om fetch lykkes eller fejler, sættes loading til false, hvilket indikerer, at dataene er hentet (eller fejlet) og komponenten kan opdateres i browseren
-  }, []); // Tomt array depedency: kun én gang, når siden åbnes, fetches kunder fra API'et
+  }, [refreshKey]); // Tomt array depedency: kun én gang, når siden åbnes, fetches kunder fra API'et
 
   async function handleDeleteCustomer(id) {
     setDeleteError("");
@@ -71,9 +76,16 @@ export default function CustomersPage() {
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2 focus:border-sky-600 focus:outline-none focus:ring-2 focus:ring-sky-200"
             />
           </label>
-
-          <Button to="/kunder/ny">Opret ny kunde</Button>
         </div>
+        <button type="button" onClick={() => setCreateModalOpen(true)} className="rounded-lg border border-black bg-black px-4 py-2 text-white">
+          Opret ny kunde
+        </button>
+
+        <CreateCustomerModal
+          open={createModalOpen}
+          onClose={() => setCreateModalOpen(false)}
+          onCreated={() => setRefreshKey((current) => current + 1)}
+        />
       </div>
       {loading && <p>Henter kunder...</p>}
       {error && <p>Fejl: {error}</p>}
@@ -84,7 +96,18 @@ export default function CustomersPage() {
 
       {deleteError && <p role="alert">Fejl ved sletning: {deleteError}</p>}
 
-      {!loading && !error && filteredCustomers.length > 0 && <CustomersList customers={filteredCustomers} onDelete={handleDeleteCustomer} />}
+      {!loading && !error && filteredCustomers.length > 0 && (
+        <CustomersList customers={filteredCustomers} onDelete={handleDeleteCustomer} onEdit={setCustomerToEdit} />
+      )}
+      <UpdateCustomerModal
+        open={customerToEdit !== null}
+        customer={customerToEdit}
+        onClose={() => setCustomerToEdit(null)}
+        onUpdated={() => {
+          setCustomerToEdit(null);
+          setRefreshKey((current) => current + 1);
+        }}
+      />
       {/* CustomersPage sender listen videre til CustomersList som prop med navnet customers */}
     </section>
   );

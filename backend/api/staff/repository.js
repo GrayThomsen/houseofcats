@@ -1,17 +1,20 @@
 // Database
-import {pool} from "../../db.js";
+import { pool } from "../../db.js";
 
 // GET all staff
 export async function getAllStaff() {
-  const result = await pool.query(/*sql*/ `SELECT * FROM staff`);
+  const result = await pool.query(/*sql*/ `SELECT staff.*,
+    roles.title AS role_title,
+    locations.name AS location_name
+    FROM staff
+    JOIN roles ON roles.id = staff.fk_role_id
+    JOIN locations ON locations.id = staff.fk_location_id`);
   return result.rows;
 }
 
 // GET specific staff
 export async function getStaffById(id) {
-  const result = await pool.query(/*sql*/ `SELECT * FROM staff WHERE id = $1`, [
-    id,
-  ]);
+  const result = await pool.query(/*sql*/ `SELECT * FROM staff WHERE id = $1`, [id]);
 
   if (result.rowCount === 0) {
     return null;
@@ -43,15 +46,7 @@ export async function createStaff(staff) {
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
     `,
-    [
-      staff.first_name,
-      staff.last_name,
-      staff.phone_number,
-      staff.email,
-      staff.img,
-      staff.fk_role_id,
-      staff.fk_location_id,
-    ],
+    [staff.first_name, staff.last_name, staff.phone_number, staff.email, staff.img, staff.fk_role_id, staff.fk_location_id],
   );
 
   return result.rows[0];
@@ -72,16 +67,7 @@ export async function updateStaff(id, staff) {
       WHERE id = $8
       RETURNING *
     `,
-    [
-      staff.first_name,
-      staff.last_name,
-      staff.phone_number,
-      staff.email,
-      staff.img,
-      staff.fk_role_id,
-      staff.fk_location_id,
-      id,
-    ],
+    [staff.first_name, staff.last_name, staff.phone_number, staff.email, staff.img, staff.fk_role_id, staff.fk_location_id, id],
   );
 
   if (result.rowCount === 0) {
@@ -93,10 +79,7 @@ export async function updateStaff(id, staff) {
 
 // DELETE staff
 export async function deleteStaff(id) {
-  const result = await pool.query(
-    /*sql*/ `DELETE FROM staff WHERE id = $1 RETURNING *`,
-    [id],
-  );
+  const result = await pool.query(/*sql*/ `DELETE FROM staff WHERE id = $1 RETURNING *`, [id]);
 
   if (result.rowCount === 0) {
     return null;

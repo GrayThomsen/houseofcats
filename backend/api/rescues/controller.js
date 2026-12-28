@@ -1,6 +1,37 @@
 import * as rescuesServices from "./service.js";
 import createRescueSchema from "../../dto/rescue_schemas/createRescue.dto.js";
 
+const searchableFields = new Set([
+  "name",
+  "sex",
+  "color",
+  "notes",
+  "race",
+  "species",
+  "location",
+  "dependant",
+]);
+
+const parseSearchFields = (value) => {
+  if (value === undefined) return undefined;
+  if (typeof value !== "string") {
+    const error = new Error("Search fields must be a comma-separated string");
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const fields = [...new Set(value.split(",").map((field) => field.trim()))];
+  if (
+    fields.length === 0 ||
+    fields.some((field) => !searchableFields.has(field))
+  ) {
+    const error = new Error("Search fields contain an unsupported field");
+    error.statusCode = 400;
+    throw error;
+  }
+  return fields;
+};
+
 const parsePositiveInteger = (name, value, defaultValue, max) => {
   if (value === undefined) return defaultValue;
   if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > max) {
@@ -32,8 +63,15 @@ const parseRescue = async (body) => {
 };
 
 export const getAllRescues = async (req, res) => {
-  const {search, species_id, race_id, location_id, page, page_size} =
-    req.query;
+  const {
+    search,
+    search_fields,
+    species_id,
+    race_id,
+    location_id,
+    page,
+    page_size,
+  } = req.query;
   if (search !== undefined && typeof search !== "string") {
     const error = new Error("Search must be a string");
     error.statusCode = 400;
@@ -60,6 +98,7 @@ export const getAllRescues = async (req, res) => {
   };
   const allRescues = await rescuesServices.getAllRescues({
     search,
+    searchFields: parseSearchFields(search_fields),
     ...numericFilters,
     ...pagination,
   });
