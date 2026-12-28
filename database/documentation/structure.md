@@ -25,7 +25,8 @@ Den samlede databaseopsætning findes i
 - Et sundhedsbesøg tilhører ét dyr.
 - `health_visits_vaccines` håndterer mange-til-mange-relationen mellem
   sundhedsbesøg og vacciner.
-- `staff_locations` og `staff_roles` håndterer medarbejderrelationer.
+- En medarbejder har en lokation via `staff.fk_location_id`.
+- `staff_locations` og `staff_roles` håndterer yderligere medarbejderrelationer.
 
 ## Vigtige begrænsninger
 
