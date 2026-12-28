@@ -4,14 +4,6 @@ import {
   getDatabaseErrorType,
 } from "../../errors/postgresErrors.js";
 
-const invalidRescueDataErrors = new Set([
-  "23503", // A rescue's race, location, or dependant reference is invalid.
-  "22001", // A string exceeds the length allowed by its database column.
-  "22003", // A numeric value exceeds the range allowed by its database column.
-  "22007", // A date/time value has an invalid format.
-  "22008", // A date/time value is outside PostgreSQL's supported range.
-]);
-
 const subtypeFields = {
   cat: ["chipped", "grooming", "outdoor"],
   dog: ["chipped", "grooming", "activity_level", "living_space"],
@@ -40,6 +32,8 @@ const rescueFields = [
   "fk_location_id",
   "notes",
 ];
+
+// Expressions used for searching rescues by various fields
 const rescueSearchExpressions = {
   name: "r.name",
   sex: "r.sex",
@@ -81,9 +75,6 @@ const rescueSelect = /* SQL */ `
 
 const flattenRescue = ({
   subtype,
-  fk_race_id,
-  fk_location_id,
-  fk_dependant_on_other_rescue_id,
   ...rescue
 }) => ({...rescue, ...subtype});
 
@@ -103,7 +94,7 @@ export const getAllRescues = async ({
     WHERE ($1::text IS NULL OR EXISTS (
        SELECT 1
        FROM unnest(ARRAY[
-         ${selectedSearchExpressions.join(",\n         ")}
+         ${selectedSearchExpressions.join(",\n")}
        ]) AS field
        WHERE field ILIKE '%' || $1 || '%'
      ))

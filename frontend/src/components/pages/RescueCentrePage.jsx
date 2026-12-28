@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
-import {useSearchParams} from "react-router";
+import {useNavigate, useSearchParams} from "react-router";
 import SearchBar from "../SearchBar.jsx";
-import CreateRescueModal from "../CreateRescueModal.jsx";
+import CreateRescueModal from "../RescueModal.jsx";
 
 // For searches
 const searchConfig = {
@@ -19,6 +19,7 @@ const formatArrivalDate = (date) => {
 
 export default function RescueCentrePage() {
   const [rescues, setRescues] = useState([]);
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [pagination, setPagination] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -70,6 +71,14 @@ export default function RescueCentrePage() {
     if (query) nextParams.set("search", query);
     nextParams.set("page", "1");
     setSearchParams(nextParams);
+  };
+
+  const openRescue = (rescue) => {
+    navigate(`/dyreinternat/${rescue.id}`);
+  };
+
+  const closeRescueModal = () => {
+    setCreateModalOpen(false);
   };
 
   useEffect(() => {
@@ -164,7 +173,19 @@ export default function RescueCentrePage() {
             {rescues.map((rescue) => (
               <li
                 key={rescue.id}
-                className="rounded-2xl border border-slate-300 bg-white p-5"
+                role="button"
+                tabIndex="0"
+                onClick={() => openRescue(rescue)}
+                onKeyDown={(event) => {
+                  if (
+                    event.target === event.currentTarget &&
+                    (event.key === "Enter" || event.key === " ")
+                  ) {
+                    event.preventDefault();
+                    openRescue(rescue);
+                  }
+                }}
+                className="cursor-pointer rounded-2xl border border-slate-300 bg-white p-5 transition hover:border-slate-500 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-black"
               >
                 <div className="mb-4 flex items-start justify-between gap-3">
                   <h2>{rescue.name}</h2>
@@ -173,7 +194,10 @@ export default function RescueCentrePage() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => deleteRescue(rescue.id)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      deleteRescue(rescue.id);
+                    }}
                     className="rounded-lg border border-black bg-black px-4 py-2 text-white"
                   >
                     Slet dyr
@@ -239,8 +263,8 @@ export default function RescueCentrePage() {
 
       <CreateRescueModal
         open={createModalOpen}
-        onClose={() => setCreateModalOpen(false)}
-        onCreated={() => {
+        onClose={closeRescueModal}
+        onSaved={() => {
           setRefreshKey((current) => current + 1);
           const nextParams = new URLSearchParams(searchParams);
           nextParams.set("page", "1");
