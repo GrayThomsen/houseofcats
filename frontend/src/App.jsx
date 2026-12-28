@@ -5,6 +5,7 @@ import RescueCentrePage from "./pages/RescueCentrePage.jsx";
 
 import LocationPage from "./pages/LocationsPage.jsx";
 import CustomerPage from "./pages/CustomersPage.jsx";
+import CreateAdoptionPage from "./pages/CreateAdoptionPage.jsx";
 import AdoptionPage from "./pages/AdoptionsPage.jsx";
 
 import LocationsPage from "./pages/LocationsPage.jsx";
@@ -20,6 +21,7 @@ function App() {
           <Route index element={<DashboardPage />} />
           <Route path="/dyreinternat" element={<RescueCentrePage />} />
           <Route path="/adoptioner" element={<AdoptionPage />} />
+          <Route path="/adoptioner/registrer" element={<CreateAdoptionPage />} />
           <Route path="/kunder" element={<CustomerPage />} />
           <Route path="/lokationer" element={<LocationPage />} />
           <Route path="/kunder" element={<CustomersPage />} />
