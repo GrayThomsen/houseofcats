@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:3000/adoptions";
+const ADOPTIONS_URL = "http://localhost:3000/adoptions";
+const STATUSES_URL = "http://localhost:3000/statuses";
 
 let pendingAdoptionsRequest;
 
 function fetchAdoptions() {
   if (!pendingAdoptionsRequest) {
-    pendingAdoptionsRequest = fetch(API_URL)
+    pendingAdoptionsRequest = fetch(ADOPTIONS_URL)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Kunne ikke hente adoptioner (HTTP ${response.status}).`);
@@ -26,24 +27,45 @@ function fetchAdoptions() {
 
   return pendingAdoptionsRequest;
 }
+function fetchStatuses() {
+  return fetch(STATUSES_URL)
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Kunne ikke hente statusser (HTTP ${response.status}).`);
+      }
+      return response.json();
+    })
+    .then((data) => {
+      if (!Array.isArray(data)) {
+        throw new Error("API'et returnerede et ugyldigt statusssvar.");
+      }
+      return data;
+    });
+}
 
 const statusStyles = {
   Aktiv: "bg-green-100 text-green-800",
   Afsluttet: "bg-slate-100 text-slate-700",
 };
 
+const dateFormatter = (date) => {
+  return new Date(date).toLocaleDateString("da-DK", { timeZone: "CET" });
+};
+
 function AdoptionsPage() {
   const [adoptions, setAdoptions] = useState([]);
+  const [statuses, setStatuses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
 
-    fetchAdoptions()
-      .then((data) => {
+    Promise.all([fetchAdoptions(), fetchStatuses()])
+      .then(([adoptionData, statusData]) => {
         if (!cancelled) {
-          setAdoptions(data);
+          setAdoptions(adoptionData);
+          setStatuses(statusData);
         }
       })
       .catch((fetchError) => {
@@ -70,15 +92,23 @@ function AdoptionsPage() {
           Opret ny adoption
         </a>
       </div>
+      {/* INSERT REAL SEARCHBAR WHENEVER EMIL IS FINISHED */}
+      <div className="mb-6 flex items-center  gap-4">
+        <input type="text" placeholder="Søg efter dyr" className="inputField" />
+        <button type="button" className="blackButton">
+          søg
+        </button>
+      </div>
 
-      <input type="text" placeholder="Søg efter dyr" className="self-stretch h-11 px-2.5 py-1.25 bg-white rounded-lg outline-1 outline-Color outline-slate-200 inline-flex justify-start items-center gap-2.5" />
-      <button>søg</button>
-
-      <select name="filter" id="filter">
+      <select className="inputField" name="filter" id="filter">
         <option value="all">Alle</option>
-        <option value="active">Aktive</option>
-        <option value="inProgress">Igangværende</option>
-        <option value="completed">Afsluttede</option>
+        {statuses.map((status) => {
+          return (
+            <option key={status.id} value={status.id}>
+              {status.title}
+            </option>
+          );
+        })}
       </select>
 
       {loading && <p>Henter adoptioner...</p>}
@@ -87,38 +117,7 @@ function AdoptionsPage() {
       {!loading && !error && adoptions.length > 0 && (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {adoptions.map((adoption) => {
-            const status = adoption.end_date === null ? "Aktiv" : "Afsluttet";
-
-            return (
-              <li key={adoption.adoption_id} className="rounded-2xl border border-slate-300 bg-white p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-semibold capitalize">{adoption.rescue_name}</h3>
-                  <span className={`shrink-0 rounded-full px-3 py-1 text-sm font-medium ${statusStyles[status]}`}>{status}</span>
-                </div>
-                <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-                  <div>
-                    <dt className="text-slate-500">Dyretype</dt>
-                    <dd className="font-medium text-slate-900">{adoption.rescue_species}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Adoptant</dt>
-                    <dd className="font-medium text-slate-900">
-                      {adoption.customer_first_name} {adoption.customer_last_name}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-slate-500">Startdato</dt>
-                    <dd className="font-medium text-slate-900">{new Date(adoption.start_date).toLocaleDateString("da-DK", { timeZone: "UTC" })}</dd>
-                  </div>
-                  {adoption.end_date && (
-                    <div>
-                      <dt className="text-slate-500">Slutdato</dt>
-                      <dd className="font-medium text-slate-900">{new Date(adoption.end_date).toLocaleDateString("da-DK", { timeZone: "UTC" })}</dd>
-                    </div>
-                  )}
-                </dl>
-              </li>
-            );
+            return <AdoptionCard key={adoption.adoption_id} adoption={adoption} />;
           })}
         </ul>
       )}
@@ -127,3 +126,38 @@ function AdoptionsPage() {
 }
 
 export default AdoptionsPage;
+
+const AdoptionCard = ({ adoption }) => {
+  const status = adoption.end_date === null ? "Aktiv" : "Afsluttet";
+
+  return (
+    <li key={adoption.adoption_id} className="container">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="">{adoption.rescue_name}</h3>
+        <span className={`rounded-(--radius-small) px-3 py-1  ${statusStyles[status]}`}>{status}</span>
+      </div>
+      <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+        <div>
+          <dt className="text-slate-500">Dyretype</dt>
+          <dd className="font-medium text-slate-900">{adoption.rescue_species}</dd>
+        </div>
+        <div>
+          <dt className="text-slate-500">Adoptant</dt>
+          <dd className="font-medium text-slate-900">
+            {adoption.customer_first_name} {adoption.customer_last_name}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-slate-500">Startdato</dt>
+          <dd className="font-medium text-slate-900">{dateFormatter(adoption.start_date)}</dd>
+        </div>
+        {adoption.end_date && (
+          <div>
+            <dt className="text-slate-500">Slutdato</dt>
+            <dd className="font-medium text-slate-900">{dateFormatter(adoption.end_date)}</dd>
+          </div>
+        )}
+      </dl>
+    </li>
+  );
+};
