@@ -4,7 +4,7 @@ const linkClass = "px-3 py-2 text-sm underline-offset-4 hover:underline";
 
 export default function Header() {
   return (
-    <header>
+    <header className="divider">
       <div className="flex flex-col gap-3 items-center">
         <Link to="/" className="flex gap-3 items-center">
           <img src="/logo_cat_black.svg" alt="" className="h-9 w-9" />
