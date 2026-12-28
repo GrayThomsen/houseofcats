@@ -1,4 +1,4 @@
-import Feedback from "./feedback";
+import Feedback from "./Feedback.jsx";
 const inputField = "self-stretch h-11 px-2.5 py-1.25 bg-gray-50 rounded-lg outline-1 outline-Color  outline-slate-200  inline-flex justify-start items-center gap-2.5";
 
 const buttonStyling = "min-w-28 px-3 py-1 bg-black rounded shadow-[0px_1px_2px_0px_rgba(0,0,0,0.10)] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.09)] shadow-[0px_9px_6px_0px_rgba(0,0,0,0.05)] shadow-[0px_17px_7px_0px_rgba(0,0,0,0.01)] shadow-[0px_26px_7px_0px_rgba(0,0,0,0.00)] inline-flex justify-center items-center gap-2.5";
