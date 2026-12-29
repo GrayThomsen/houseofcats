@@ -4321,11 +4321,11 @@ INSERT INTO public.locations OVERRIDING SYSTEM VALUE VALUES (5, 'House of Cats �
 -- Data for Name: races; Type: TABLE DATA; Schema: public; Owner: houseofcats
 --
 
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (1, 'Unknown', 1);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (2, 'Unknown', 2);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (3, 'Unknown', 3);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (4, 'Unknown', 4);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (5, 'Unknown', 5);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (1, 'Ukendt', 1);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (2, 'Ukendt', 2);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (3, 'Ukendt', 3);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (4, 'Ukendt', 4);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (5, 'Ukendt', 5);
 INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (6, 'Almindelig korthårskat', 2);
 INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (7, 'Almindelig langhårskat', 2);
 INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (8, 'Maine Coon', 2);
@@ -4378,11 +4378,11 @@ INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (54, 'Blandet kaninrace'
 INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (55, 'Løvehovedkanin', 5);
 INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (56, 'Mini rex', 5);
 INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (57, 'Nederlandsk dværgkanin', 5);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (58, 'Unknown', 11);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (59, 'Unknown', 12);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (60, 'Unknown', 13);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (61, 'Unknown', 14);
-INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (62, 'Unknown', 15);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (58, 'Ukendt', 11);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (59, 'Ukendt', 12);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (60, 'Ukendt', 13);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (61, 'Ukendt', 14);
+INSERT INTO public.races OVERRIDING SYSTEM VALUE VALUES (62, 'Ukendt', 15);
 
 
 --
@@ -5439,16 +5439,16 @@ INSERT INTO public.roles OVERRIDING SYSTEM VALUE VALUES (8, 'Driftsassistent', '
 -- Data for Name: species; Type: TABLE DATA; Schema: public; Owner: houseofcats
 --
 
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (1, 'dog');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (2, 'cat');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (3, 'fish');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (4, 'bird');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (5, 'rodent');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (11, 'snake');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (12, 'frog');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (13, 'turtle');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (14, 'lizard');
-INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (15, 'spider');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (1, 'hund');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (2, 'kat');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (3, 'fisk');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (4, 'fugl');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (5, 'gnaver');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (11, 'slange');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (12, 'frø');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (13, 'skildpadde');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (14, 'firben');
+INSERT INTO public.species OVERRIDING SYSTEM VALUE VALUES (15, 'edderkop');
 
 
 --
@@ -5605,9 +5605,9 @@ INSERT INTO public.staff_roles VALUES (40, 6, 0.00, '2021-09-15', NULL);
 -- Data for Name: statuses; Type: TABLE DATA; Schema: public; Owner: houseofcats
 --
 
-INSERT INTO public.statuses OVERRIDING SYSTEM VALUE VALUES (7, 'registered');
-INSERT INTO public.statuses OVERRIDING SYSTEM VALUE VALUES (8, 'adopted');
-INSERT INTO public.statuses OVERRIDING SYSTEM VALUE VALUES (9, 'returned');
+INSERT INTO public.statuses OVERRIDING SYSTEM VALUE VALUES (7, 'registreret');
+INSERT INTO public.statuses OVERRIDING SYSTEM VALUE VALUES (8, 'adopteret');
+INSERT INTO public.statuses OVERRIDING SYSTEM VALUE VALUES (9, 'returneret');
 
 
 --
@@ -5929,28 +5929,28 @@ CREATE TRIGGER trg_health_visits_updated_date BEFORE UPDATE ON public.health_vis
 -- Name: rescue_bird validate_rescue_bird; Type: TRIGGER; Schema: public; Owner: houseofcats
 --
 
-CREATE TRIGGER validate_rescue_bird BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_bird FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('bird');
+CREATE TRIGGER validate_rescue_bird BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_bird FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('fugl');
 
 
 --
 -- Name: rescue_cat validate_rescue_cat; Type: TRIGGER; Schema: public; Owner: houseofcats
 --
 
-CREATE TRIGGER validate_rescue_cat BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_cat FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('cat');
+CREATE TRIGGER validate_rescue_cat BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_cat FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('kat');
 
 
 --
 -- Name: rescue_dog validate_rescue_dog; Type: TRIGGER; Schema: public; Owner: houseofcats
 --
 
-CREATE TRIGGER validate_rescue_dog BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_dog FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('dog');
+CREATE TRIGGER validate_rescue_dog BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_dog FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('hund');
 
 
 --
 -- Name: rescue_fish validate_rescue_fish; Type: TRIGGER; Schema: public; Owner: houseofcats
 --
 
-CREATE TRIGGER validate_rescue_fish BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_fish FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('fish');
+CREATE TRIGGER validate_rescue_fish BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_fish FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('fisk');
 
 
 --
@@ -5964,7 +5964,7 @@ CREATE TRIGGER validate_rescue_race_change BEFORE UPDATE OF fk_race_id ON public
 -- Name: rescue_rodent validate_rescue_rodent; Type: TRIGGER; Schema: public; Owner: houseofcats
 --
 
-CREATE TRIGGER validate_rescue_rodent BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_rodent FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('rodent');
+CREATE TRIGGER validate_rescue_rodent BEFORE INSERT OR UPDATE OF fk_rescue_id ON public.rescue_rodent FOR EACH ROW EXECUTE FUNCTION public.validate_rescue_subtype('gnaver');
 
 
 --

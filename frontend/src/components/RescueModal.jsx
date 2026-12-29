@@ -8,16 +8,10 @@ const today = () => {
 };
 
 const subtypeDefinitions = {
-  // Kun dobbelt navne da vi planlægger at ændre database til dansk.
-  cat: ["chipped", "grooming", "outdoor"],
   kat: ["chipped", "grooming", "outdoor"],
-  dog: ["chipped", "grooming", "activity_level", "living_space"],
   hund: ["chipped", "grooming", "activity_level", "living_space"],
-  rodent: ["chipped", "grooming", "outdoor"],
   gnaver: ["chipped", "grooming", "outdoor"],
-  fish: ["outdoor"],
   fisk: ["outdoor"],
-  bird: ["outdoor"],
   fugl: ["outdoor"],
 };
 
@@ -258,7 +252,7 @@ export default function CreateRescueModal({
     const unknownRace = races.find(
       (race) =>
         String(race.fk_species_id) === event.target.value &&
-        race.name.toLowerCase() === "unknown",
+        race.name.toLowerCase() === "ukendt",
     );
     setValue("fk_race_id", unknownRace?.id ?? "", {
       shouldValidate: true,
