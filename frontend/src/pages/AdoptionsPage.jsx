@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-
+import AdoptionInformationModal from "../components/AdoptionInformationModal.jsx";
 const ADOPTIONS_URL = "http://localhost:3000/adoptions";
 const STATUSES_URL = "http://localhost:3000/statuses";
 
@@ -83,9 +83,12 @@ function AdoptionsPage() {
       cancelled = true;
     };
   }, []);
+  const [createModalOpen, setCreateModalOpen] = useState(false);
 
   return (
     <section>
+      <AdoptionInformationModal open={createModalOpen} onClose={() => setCreateModalOpen(false)} onCreated={() => setRefreshKey((current) => current + 1)} />
+
       <div className="flex items-center justify-between">
         <h1>Adoptioner</h1>
         <a href="adoptioner/registrer" className="blackButton">
@@ -117,7 +120,7 @@ function AdoptionsPage() {
       {!loading && !error && adoptions.length > 0 && (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {adoptions.map((adoption) => {
-            return <AdoptionCard key={adoption.adoption_id} adoption={adoption} />;
+            return <AdoptionCard key={adoption.adoption_id} adoption={adoption} onClick={() => setCreateModalOpen(true)} />;
           })}
         </ul>
       )}
@@ -127,11 +130,11 @@ function AdoptionsPage() {
 
 export default AdoptionsPage;
 
-const AdoptionCard = ({ adoption }) => {
+const AdoptionCard = ({ adoption, onClick }) => {
   const status = adoption.end_date === null ? "Aktiv" : "Afsluttet";
 
   return (
-    <li key={adoption.adoption_id} className="container">
+    <li className="container cursor-pointer" onClick={onClick}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="">{adoption.rescue_name}</h3>
         <span className={`rounded-(--radius-small) px-3 py-1  ${statusStyles[status]}`}>{status}</span>
