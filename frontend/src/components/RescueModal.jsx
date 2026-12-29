@@ -503,7 +503,7 @@ export default function CreateRescueModal({
                   {...register("activity_level", {maxLength: 50})}
                   aria-label="Aktivitetsniveau"
                   maxLength="50"
-                  placeholder="Fx lav, middel eller høj"
+                  placeholder="Fx lavt, moderat eller højt"
                   className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
                 />
               </label>
@@ -515,7 +515,7 @@ export default function CreateRescueModal({
                   {...register("living_space", {maxLength: 30})}
                   aria-label="Boligkrav"
                   maxLength="30"
-                  placeholder="Fx lejlighed, hus eller land"
+                  placeholder="Fx lejlighed, hus eller hus med have"
                   className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
                 />
               </label>
