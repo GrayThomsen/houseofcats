@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 import CustomersList from "../CustomersList.jsx";
 import CreateCustomerModal from "../CreateCustomerModal.jsx";
 import UpdateCustomerModal from "../UpdateCustomerModal.jsx";
@@ -49,7 +49,9 @@ export default function CustomersPage() {
         throw new Error(result.message || "Kunden kunne ikke slettes.");
       }
 
-      setCustomers((currentCustomers) => currentCustomers.filter((customer) => customer.id !== id));
+      setCustomers((currentCustomers) =>
+        currentCustomers.filter((customer) => customer.id !== id),
+      );
     } catch (error) {
       setDeleteError(error.message);
     }
@@ -57,7 +59,11 @@ export default function CustomersPage() {
 
   const normalizedSearch = searchTerm.trim().toLowerCase();
 
-  const filteredCustomers = customers.filter((customer) => `${customer.first_name} ${customer.last_name}`.toLowerCase().includes(normalizedSearch));
+  const filteredCustomers = customers.filter((customer) =>
+    `${customer.first_name} ${customer.last_name}`
+      .toLowerCase()
+      .includes(normalizedSearch),
+  );
 
   return (
     <section>
@@ -77,7 +83,11 @@ export default function CustomersPage() {
             />
           </label>
         </div>
-        <button type="button" onClick={() => setCreateModalOpen(true)} className="rounded-lg border border-black bg-black px-4 py-2 text-white">
+        <button
+          type="button"
+          onClick={() => setCreateModalOpen(true)}
+          className="rounded-lg border border-black bg-black px-4 py-2 text-white"
+        >
           Opret ny kunde
         </button>
 
@@ -90,14 +100,25 @@ export default function CustomersPage() {
       {loading && <p>Henter kunder...</p>}
       {error && <p>Fejl: {error}</p>}
 
-      {!loading && !error && customers.length === 0 && <p>Der er ingen kunder at vise.</p>}
+      {!loading && !error && customers.length === 0 && (
+        <p>Der er ingen kunder at vise.</p>
+      )}
 
-      {!loading && !error && customers.length > 0 && filteredCustomers.length === 0 && <p>Ingen kunder matcher søgningen.</p>}
+      {!loading &&
+        !error &&
+        customers.length > 0 &&
+        filteredCustomers.length === 0 && (
+          <p>Ingen kunder matcher søgningen.</p>
+        )}
 
       {deleteError && <p role="alert">Fejl ved sletning: {deleteError}</p>}
 
       {!loading && !error && filteredCustomers.length > 0 && (
-        <CustomersList customers={filteredCustomers} onDelete={handleDeleteCustomer} onEdit={setCustomerToEdit} />
+        <CustomersList
+          customers={filteredCustomers}
+          onDelete={handleDeleteCustomer}
+          onEdit={setCustomerToEdit}
+        />
       )}
       <UpdateCustomerModal
         open={customerToEdit !== null}
