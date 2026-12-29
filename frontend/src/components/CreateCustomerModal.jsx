@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import {useEffect, useRef, useState} from "react";
+import {useForm} from "react-hook-form";
 
-export default function CreateCustomerModal({ open, onClose, onCreated }) {
+export default function CreateCustomerModal({open, onClose, onCreated}) {
   const dialogRef = useRef(null);
   const [submitError, setSubmitError] = useState("");
 
@@ -9,10 +9,10 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: {errors, isSubmitting},
   } = useForm({
     defaultValues: {
-      address: { country: "DK" },
+      address: {country: "DK"},
     },
   });
 
@@ -25,7 +25,7 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
   }, [open]);
 
   const closeModal = () => {
-    reset({ address: { country: "DK" } });
+    reset({address: {country: "DK"}});
     setSubmitError("");
     onClose();
   };
@@ -45,7 +45,7 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
     try {
       const response = await fetch("http://localhost:3000/customers", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify(customer),
       });
 
@@ -70,10 +70,16 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
         event.preventDefault();
         closeModal();
       }}
-      className="m-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl p-6 shadow-xl backdrop:bg-black/50">
+      className="m-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-2xl p-6 shadow-xl backdrop:bg-black/50"
+    >
       <div className="mb-5 flex items-center justify-between gap-4">
         <h2 id="create-customer-title">Opret ny kunde</h2>
-        <button type="button" aria-label="Luk" onClick={closeModal} className="px-2 py-1 text-lg">
+        <button
+          type="button"
+          aria-label="Luk"
+          onClick={closeModal}
+          className="px-2 py-1 text-lg"
+        >
           ×
         </button>
       </div>
@@ -83,19 +89,23 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
           <label className="block">
             Fornavn
             <input
-              {...register("first_name", { required: "Fornavn er påkrævet." })}
+              {...register("first_name", {required: "Fornavn er påkrævet."})}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.first_name && <span className="text-red-500">{errors.first_name.message}</span>}
+            {errors.first_name && (
+              <span className="text-red-500">{errors.first_name.message}</span>
+            )}
           </label>
 
           <label className="block">
             Efternavn
             <input
-              {...register("last_name", { required: "Efternavn er påkrævet." })}
+              {...register("last_name", {required: "Efternavn er påkrævet."})}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.last_name && <span className="text-red-500">{errors.last_name.message}</span>}
+            {errors.last_name && (
+              <span className="text-red-500">{errors.last_name.message}</span>
+            )}
           </label>
 
           <label className="block">
@@ -107,17 +117,23 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
               type="tel"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.phone_number && <span className="text-red-500">{errors.phone_number.message}</span>}
+            {errors.phone_number && (
+              <span className="text-red-500">
+                {errors.phone_number.message}
+              </span>
+            )}
           </label>
 
           <label className="block">
             E-mail
             <input
-              {...register("email", { required: "E-mail er påkrævet." })}
+              {...register("email", {required: "E-mail er påkrævet."})}
               type="email"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.email && <span className="text-red-500">{errors.email.message}</span>}
+            {errors.email && (
+              <span className="text-red-500">{errors.email.message}</span>
+            )}
           </label>
 
           <label className="block">
@@ -129,7 +145,11 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
               type="date"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.birthday_date && <span className="text-red-500">{errors.birthday_date.message}</span>}
+            {errors.birthday_date && (
+              <span className="text-red-500">
+                {errors.birthday_date.message}
+              </span>
+            )}
           </label>
         </div>
 
@@ -137,10 +157,14 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
           <label className="block">
             Vej
             <input
-              {...register("address.street", { required: "Vej er påkrævet." })}
+              {...register("address.street", {required: "Vej er påkrævet."})}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.address?.street && <span className="text-red-500">{errors.address.street.message}</span>}
+            {errors.address?.street && (
+              <span className="text-red-500">
+                {errors.address.street.message}
+              </span>
+            )}
           </label>
 
           <label className="block">
@@ -151,17 +175,27 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
               })}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.address?.house_number && <span className="text-red-500">{errors.address.house_number.message}</span>}
+            {errors.address?.house_number && (
+              <span className="text-red-500">
+                {errors.address.house_number.message}
+              </span>
+            )}
           </label>
 
           <label className="block">
             Etage
-            <input {...register("address.floor")} className="mt-1 block w-full rounded-lg border border-slate-300 p-2" />
+            <input
+              {...register("address.floor")}
+              className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
+            />
           </label>
 
           <label className="block">
             Dør
-            <input {...register("address.door")} className="mt-1 block w-full rounded-lg border border-slate-300 p-2" />
+            <input
+              {...register("address.door")}
+              className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
+            />
           </label>
         </div>
 
@@ -169,10 +203,14 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
           <label className="block">
             By
             <input
-              {...register("address.city", { required: "By er påkrævet." })}
+              {...register("address.city", {required: "By er påkrævet."})}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.address?.city && <span className="text-red-500">{errors.address.city.message}</span>}
+            {errors.address?.city && (
+              <span className="text-red-500">
+                {errors.address.city.message}
+              </span>
+            )}
           </label>
 
           <label className="block">
@@ -183,7 +221,11 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
               })}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.address?.post_code && <span className="text-red-500">{errors.address.post_code.message}</span>}
+            {errors.address?.post_code && (
+              <span className="text-red-500">
+                {errors.address.post_code.message}
+              </span>
+            )}
           </label>
 
           <label className="block">
@@ -194,7 +236,11 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
               })}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
-            {errors.address?.country && <span className="text-red-500">{errors.address.country.message}</span>}
+            {errors.address?.country && (
+              <span className="text-red-500">
+                {errors.address.country.message}
+              </span>
+            )}
           </label>
         </div>
 
@@ -205,10 +251,18 @@ export default function CreateCustomerModal({ open, onClose, onCreated }) {
         )}
 
         <div className="flex justify-end gap-3">
-          <button type="button" onClick={closeModal} className="rounded-lg border border-black bg-white px-4 py-2">
+          <button
+            type="button"
+            onClick={closeModal}
+            className="rounded-lg border border-black bg-white px-4 py-2"
+          >
             Annuller
           </button>
-          <button type="submit" disabled={isSubmitting} className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-50">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-50"
+          >
             {isSubmitting ? "Opretter..." : "Opret kunde"}
           </button>
         </div>

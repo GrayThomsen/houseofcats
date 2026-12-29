@@ -1,11 +1,14 @@
 import Feedback from "./Feedback.jsx";
-const inputField = "self-stretch h-11 px-2.5 py-1.25 bg-gray-50 rounded-lg outline-1 outline-Color  outline-slate-200  inline-flex justify-start items-center gap-2.5";
+const inputField =
+  "self-stretch h-11 px-2.5 py-1.25 bg-gray-50 rounded-lg outline-1 outline-Color  outline-slate-200  inline-flex justify-start items-center gap-2.5";
 
-const buttonStyling = "min-w-28 px-3 py-1 bg-black rounded shadow-[0px_1px_2px_0px_rgba(0,0,0,0.10)] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.09)] shadow-[0px_9px_6px_0px_rgba(0,0,0,0.05)] shadow-[0px_17px_7px_0px_rgba(0,0,0,0.01)] shadow-[0px_26px_7px_0px_rgba(0,0,0,0.00)] inline-flex justify-center items-center gap-2.5";
+const buttonStyling =
+  "min-w-28 px-3 py-1 bg-black rounded shadow-[0px_1px_2px_0px_rgba(0,0,0,0.10)] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.09)] shadow-[0px_9px_6px_0px_rgba(0,0,0,0.05)] shadow-[0px_17px_7px_0px_rgba(0,0,0,0.01)] shadow-[0px_26px_7px_0px_rgba(0,0,0,0.00)] inline-flex justify-center items-center gap-2.5";
 
 const buttonTextStyling = "text-white text-base font-extrabold font-['Gilroy']";
 
-const box = "bg-white flex flex-col p-5 gap-2 rounded-lg outline-1 outline-slate-200 overflow-hidden mb-4";
+const box =
+  "bg-white flex flex-col p-5 gap-2 rounded-lg outline-1 outline-slate-200 overflow-hidden mb-4";
 
 const requiredField = <span className="text-red-500">*</span>;
 function AdoptionForm() {
@@ -18,12 +21,24 @@ function AdoptionForm() {
         <div className={box}>
           <h2>Dyr</h2>
           <label htmlFor="animal">Vælg ønsket dyr {requiredField}</label>
-          <input type="text" id="animal" placeholder="Indtast dyrets navn" className={inputField} />
+          <input
+            type="text"
+            id="animal"
+            placeholder="Indtast dyrets navn"
+            className={inputField}
+          />
         </div>
         <div className={box}>
           <h2>Kunde</h2>
-          <label htmlFor="customer">Kundens navn, email eller telefonnummer {requiredField}</label>
-          <input type="text" id="customer" placeholder="Indtast kundens navn" className={inputField} />
+          <label htmlFor="customer">
+            Kundens navn, email eller telefonnummer {requiredField}
+          </label>
+          <input
+            type="text"
+            id="customer"
+            placeholder="Indtast kundens navn"
+            className={inputField}
+          />
           <div>
             <p>hvis kunden ikke allerede eksisterer </p>
             <button className={buttonStyling}>
