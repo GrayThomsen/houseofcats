@@ -85,11 +85,7 @@ export default function RescueDetailPage() {
             }),
           ]);
 
-        if (
-          !rescueResponse.ok ||
-          !visitsResponse.ok ||
-          !adoptionsResponse.ok
-        ) {
+        if (!rescueResponse.ok || !visitsResponse.ok || !adoptionsResponse.ok) {
           throw new Error(
             rescueResponse.status === 404
               ? "Dyret findes ikke."
@@ -105,13 +101,13 @@ export default function RescueDetailPage() {
 
         setRescue(rescueData);
         setVisits(
-          [...visitData].sort(
-            (a, b) => b.created_date.localeCompare(a.created_date),
+          [...visitData].sort((a, b) =>
+            b.created_date.localeCompare(a.created_date),
           ),
         );
         setAdoptions(
-          [...adoptionData].sort(
-            (a, b) => b.start_date.localeCompare(a.start_date),
+          [...adoptionData].sort((a, b) =>
+            b.start_date.localeCompare(a.start_date),
           ),
         );
       } catch (requestError) {
@@ -126,7 +122,12 @@ export default function RescueDetailPage() {
   }, [id, refreshKey]);
 
   if (loading) return <p>Henter dyrets oplysninger...</p>;
-  if (error) return <p role="alert" className="text-red-700">Fejl: {error}</p>;
+  if (error)
+    return (
+      <p role="alert" className="text-red-700">
+        Fejl: {error}
+      </p>
+    );
   if (!rescue) return <p>Dyret findes ikke.</p>;
 
   const generalInfo = [
@@ -137,7 +138,10 @@ export default function RescueDetailPage() {
     {label: "Fødselsdato", value: formatDate(rescue.birthday_date)},
     {label: "Ankomstdato", value: formatDate(rescue.arrival_date)},
     {label: "Lokation", value: rescue.location},
-    {label: "Vægt", value: rescue.weight ? `${rescue.weight} kg` : "Ikke angivet"},
+    {
+      label: "Vægt",
+      value: rescue.weight ? `${rescue.weight} kg` : "Ikke angivet",
+    },
     {label: "Pris", value: formatPrice(rescue.price)},
     {label: "Steriliseret", value: formatBoolean(rescue.sterile)},
     {label: "Tam", value: formatBoolean(rescue.tame)},
@@ -146,6 +150,7 @@ export default function RescueDetailPage() {
     {label: "Afhængig af", value: rescue.dependant_on},
   ];
 
+  // Samler oplysninger, der kun findes for bestemte dyrearter.
   const subtypeInfo = [
     {label: "Chippet", value: rescue.chipped},
     {label: "Pelspleje", value: rescue.grooming},
@@ -153,11 +158,15 @@ export default function RescueDetailPage() {
     {label: "Aktivitetsniveau", value: rescue.activity_level},
     {label: "Boligkrav", value: rescue.living_space},
   ]
+    // Felter, som ikke findes i API-svaret, springes over.
     .filter(({value}) => value !== undefined)
+    // Boolean-værdier oversættes til det læsbare "Ja" eller "Nej".
     .map((item) => ({
       ...item,
       value:
-        typeof item.value === "boolean" ? formatBoolean(item.value) : item.value,
+        typeof item.value === "boolean"
+          ? formatBoolean(item.value)
+          : item.value,
     }));
 
   return (
@@ -165,18 +174,16 @@ export default function RescueDetailPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <Link to="/dyreinternat" className="text-sm text-slate-600 underline">
-            ← Tilbage til dyrene
+            Tilbage til dyrecenteret
           </Link>
-          <h1 className="mt-2">{rescue.name}</h1>
-          <p className="text-slate-600">
-            {rescue.species} · {rescue.race}
-          </p>
+          <h1 className="mt-2">Information om {rescue.name}</h1>
+          <p className="text-slate-600"></p>
         </div>
       </div>
 
       <section className="rounded-2xl border border-slate-300 bg-white p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2>Information om {rescue.name}</h2>
+          <h2>Dyreoplysninger</h2>
           <button
             type="button"
             onClick={() => setEditOpen(true)}
@@ -188,7 +195,7 @@ export default function RescueDetailPage() {
         <InfoList items={generalInfo} />
         {subtypeInfo.length > 0 && (
           <div className="mt-6">
-            <h3 className="font-semibold">Artspecifikke oplysninger</h3>
+            <h3 className="font-semibold">Specielle oplysninger</h3>
             <InfoList items={subtypeInfo} />
           </div>
         )}
@@ -222,10 +229,7 @@ export default function RescueDetailPage() {
         ) : (
           <div className="grid grid-cols-1 gap-4">
             {visits.map((visit) => (
-              <article
-                key={visit.id}
-                className="rounded-xl bg-slate-50 p-4"
-              >
+              <article key={visit.id} className="rounded-xl bg-slate-50 p-4">
                 <div className="flex items-start justify-between gap-4">
                   <h3 className="font-semibold">{visit.title}</h3>
                   <time className="shrink-0 text-sm text-slate-600">
@@ -271,7 +275,9 @@ export default function RescueDetailPage() {
                 </div>
                 <div className="text-sm">
                   <p>{adoption.customer_email || "E-mail ikke angivet"}</p>
-                  <p>{adoption.customer_phone_number || "Telefon ikke angivet"}</p>
+                  <p>
+                    {adoption.customer_phone_number || "Telefon ikke angivet"}
+                  </p>
                   <p className="mt-2">{address(adoption)}</p>
                 </div>
               </article>

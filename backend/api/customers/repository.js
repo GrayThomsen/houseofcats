@@ -171,7 +171,12 @@ export const updateCustomer = async (id, customer) => {
      ) AS address
      FROM updated_customer AS c
      JOIN updated_address AS a ON TRUE`,
-    [id, JSON.stringify(fields), JSON.stringify(address ?? {}), fields.birthday_date],
+    [
+      id,
+      JSON.stringify(fields),
+      JSON.stringify(address ?? {}),
+      fields.birthday_date,
+    ],
   );
 
   return data.rows;

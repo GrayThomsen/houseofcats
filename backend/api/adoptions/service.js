@@ -18,33 +18,38 @@ export const createAdoption = async (adoption) => {
 
   // the customer must not be blacklisted to adopt an animal
   if (isCustomerBlacklisted) {
-    const error = new Error("Customer is blacklisted and cannot adopt an animal.");
+    const error = new Error("Kunden er sortlistet og kan ikke adoptere et dyr.");
     error.statusCode = 403;
+    error.message = "Kunden er sortlistet og kan ikke adoptere et dyr.";
     throw error;
   }
 
   // a customer must wait six months between adoptions
   if (hasRecentAdoption) {
-    const error = new Error("Customer has adopted an animal in the last 6 months.");
+    const error = new Error("Kunden har adopteret et dyr inden for de sidste 6 måneder.");
     error.statusCode = 409;
+    error.message = "Kunden har adopteret et dyr inden for de sidste 6 måneder.";
     throw error;
   }
   // todo
   //* [EMIL] if customer has previusly adopted an animal that is marked "cant live with other animals". they will not be allowed to adopt more animals.
 
+  
   //* [EMIL] if customer has previusly adopted an animal, and now tries to adopt an animal that cant live with other animals, the adoption wont go trough.
 
   // the customer must be at least 18 years old to adopt an animal
   if (customerAge < 18) {
-    const error = new Error("Customer must be at least 18 years old.");
+    const error = new Error("Kunde skal være mindst 18 år gammel.");
     error.statusCode = 400;
+    error.message = "Kunde skal være mindst 18 år gammel.";
     throw error;
   }
 
   // checks if the animal has already have an active adoption
   if (hasActiveAdoption) {
-    const error = new Error("This rescue already adopted.");
+    const error = new Error("Dette dyr er allerede adopteret.");
     error.statusCode = 409;
+    error.message = "Dette dyr er allerede adopteret.";
     throw error;
   }
 

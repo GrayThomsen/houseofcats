@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 import CustomersList from "../CustomersList.jsx";
 import CreateCustomerModal from "../CreateCustomerModal.jsx";
 import UpdateCustomerModal from "../UpdateCustomerModal.jsx";

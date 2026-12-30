@@ -8,16 +8,10 @@ const today = () => {
 };
 
 const subtypeDefinitions = {
-  // Kun dobbelt navne da vi planlægger at ændre database til dansk.
-  cat: ["chipped", "grooming", "outdoor"],
   kat: ["chipped", "grooming", "outdoor"],
-  dog: ["chipped", "grooming", "activity_level", "living_space"],
   hund: ["chipped", "grooming", "activity_level", "living_space"],
-  rodent: ["chipped", "grooming", "outdoor"],
   gnaver: ["chipped", "grooming", "outdoor"],
-  fish: ["outdoor"],
   fisk: ["outdoor"],
-  bird: ["outdoor"],
   fugl: ["outdoor"],
 };
 
@@ -118,21 +112,20 @@ export default function CreateRescueModal({
           speciesResponse,
           locationsResponse,
           rescuesResponse,
-        ] =
-          await Promise.all([
-            fetch("http://localhost:3000/races", {
-              signal: controller.signal,
-            }),
-            fetch("http://localhost:3000/species", {
-              signal: controller.signal,
-            }),
-            fetch("http://localhost:3000/locations", {
-              signal: controller.signal,
-            }),
-            fetch("http://localhost:3000/rescues?page_size=100", {
-              signal: controller.signal,
-            }),
-          ]);
+        ] = await Promise.all([
+          fetch("http://localhost:3000/races", {
+            signal: controller.signal,
+          }),
+          fetch("http://localhost:3000/species", {
+            signal: controller.signal,
+          }),
+          fetch("http://localhost:3000/locations", {
+            signal: controller.signal,
+          }),
+          fetch("http://localhost:3000/rescues?page_size=100", {
+            signal: controller.signal,
+          }),
+        ]);
 
         if (
           !racesResponse.ok ||
@@ -143,12 +136,13 @@ export default function CreateRescueModal({
           throw new Error("Formularens valg kunne ikke hentes.");
         }
 
-        const [raceData, speciesData, locationData, rescueData] = await Promise.all([
-          racesResponse.json(),
-          speciesResponse.json(),
-          locationsResponse.json(),
-          rescuesResponse.json(),
-        ]);
+        const [raceData, speciesData, locationData, rescueData] =
+          await Promise.all([
+            racesResponse.json(),
+            speciesResponse.json(),
+            locationsResponse.json(),
+            rescuesResponse.json(),
+          ]);
         setRaces(raceData);
         setSpecies(speciesData);
         setLocations(locationData);
@@ -159,16 +153,15 @@ export default function CreateRescueModal({
           if (!values.fk_race_id) {
             values.fk_race_id =
               raceData.find(
-              (race) =>
-                String(race.fk_species_id) === String(rescue.species_id) &&
-                race.name === rescue.race,
+                (race) =>
+                  String(race.fk_species_id) === String(rescue.species_id) &&
+                  race.name === rescue.race,
               )?.id ?? "";
           }
           if (!values.fk_location_id) {
             values.fk_location_id =
-              locationData.find(
-                (location) => location.name === rescue.location,
-              )?.id ?? "";
+              locationData.find((location) => location.name === rescue.location)
+                ?.id ?? "";
           }
           if (!values.fk_dependant_on_other_rescue_id) {
             values.fk_dependant_on_other_rescue_id =
@@ -259,7 +252,7 @@ export default function CreateRescueModal({
     const unknownRace = races.find(
       (race) =>
         String(race.fk_species_id) === event.target.value &&
-        race.name.toLowerCase() === "unknown",
+        race.name.toLowerCase() === "ukendt",
     );
     setValue("fk_race_id", unknownRace?.id ?? "", {
       shouldValidate: true,
@@ -270,6 +263,7 @@ export default function CreateRescueModal({
     <dialog
       ref={dialogRef}
       aria-labelledby="rescue-modal-title"
+      aria-label={isEditing ? `Rediger ${rescue.name}` : "Opret nyt dyr"}
       onCancel={(event) => {
         event.preventDefault();
         closeModal();
@@ -282,7 +276,11 @@ export default function CreateRescueModal({
         </h2>
         <button
           type="button"
-          aria-label="Luk"
+          aria-label={
+            isEditing
+              ? `Luk redigering af ${rescue.name}`
+              : "Luk oprettelse af dyr"
+          }
           onClick={closeModal}
           className="px-2 py-1 text-lg"
         >
@@ -290,12 +288,19 @@ export default function CreateRescueModal({
         </button>
       </div>
 
-      <form onSubmit={handleSubmit(submitRescue)} className="space-y-5">
+      <form
+        aria-label={
+          isEditing ? `Rediger oplysninger om ${rescue.name}` : "Opret nyt dyr"
+        }
+        onSubmit={handleSubmit(submitRescue)}
+        className="space-y-5"
+      >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block text-sm">
             Navn *
             <input
               {...register("name", {required: "Navn er påkrævet."})}
+              aria-label="Navn"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
             {errors.name && (
@@ -310,6 +315,7 @@ export default function CreateRescueModal({
                 required: "Ankomstdato er påkrævet.",
               })}
               type="date"
+              aria-label="Ankomstdato"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
             {errors.arrival_date && (
@@ -323,6 +329,7 @@ export default function CreateRescueModal({
             Køn *
             <select
               {...register("sex", {required: "Køn er påkrævet."})}
+              aria-label="Køn"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             >
               <option value="">Vælg køn</option>
@@ -339,6 +346,7 @@ export default function CreateRescueModal({
             Farve *
             <input
               {...register("color", {required: "Farve er påkrævet."})}
+              aria-label="Farve"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
             {errors.color && (
@@ -350,6 +358,7 @@ export default function CreateRescueModal({
             Dyreart *
             <select
               {...speciesField}
+              aria-label="Dyreart"
               onChange={selectSpecies}
               disabled={loadingOptions}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
@@ -372,6 +381,7 @@ export default function CreateRescueModal({
               {...register("fk_race_id", {
                 required: "Race er påkrævet.",
               })}
+              aria-label="Race"
               disabled={loadingOptions || !selectedSpeciesId}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2 disabled:bg-slate-100"
             >
@@ -393,6 +403,7 @@ export default function CreateRescueModal({
               {...register("fk_location_id", {
                 required: "Lokation er påkrævet.",
               })}
+              aria-label="Lokation"
               disabled={loadingOptions}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             >
@@ -415,6 +426,7 @@ export default function CreateRescueModal({
             <input
               {...register("birthday_date")}
               type="date"
+              aria-label="Fødselsdato"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             />
           </label>
@@ -423,6 +435,7 @@ export default function CreateRescueModal({
             Afhængig af
             <select
               {...register("fk_dependant_on_other_rescue_id")}
+              aria-label="Dyret er afhængig af et andet dyr"
               disabled={loadingOptions}
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
             >
@@ -442,6 +455,7 @@ export default function CreateRescueModal({
             <input
               {...register("weight", {min: 0})}
               type="number"
+              aria-label="Vægt i kilogram"
               min="0"
               step="0.01"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
@@ -453,6 +467,7 @@ export default function CreateRescueModal({
             <input
               {...register("price", {min: 0})}
               type="number"
+              aria-label="Adoptionspris"
               min="0"
               step="0.01"
               className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
@@ -472,6 +487,7 @@ export default function CreateRescueModal({
                   {subtypeLabels[field]}
                   <select
                     {...register(field)}
+                    aria-label={subtypeLabels[field]}
                     className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
                   >
                     <option value="">Ukendt</option>
@@ -485,8 +501,9 @@ export default function CreateRescueModal({
                 Aktivitetsniveau
                 <input
                   {...register("activity_level", {maxLength: 50})}
+                  aria-label="Aktivitetsniveau"
                   maxLength="50"
-                  placeholder="Fx lav, middel eller høj"
+                  placeholder="Fx lavt, moderat eller højt"
                   className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
                 />
               </label>
@@ -496,8 +513,9 @@ export default function CreateRescueModal({
                 Boligkrav
                 <input
                   {...register("living_space", {maxLength: 30})}
+                  aria-label="Boligkrav"
                   maxLength="30"
-                  placeholder="Fx lejlighed, hus eller land"
+                  placeholder="Fx lejlighed, hus eller hus med have"
                   className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
                 />
               </label>
@@ -508,19 +526,31 @@ export default function CreateRescueModal({
         <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <legend className="mb-2 text-sm">Egenskaber</legend>
           <label className="flex items-center gap-2 text-sm">
-            <input {...register("sterile")} type="checkbox" />
+            <input
+              {...register("sterile")}
+              type="checkbox"
+              aria-label="Steriliseret"
+            />
             Steriliseret
           </label>
           <label className="flex items-center gap-2 text-sm">
-            <input {...register("tame")} type="checkbox" />
+            <input {...register("tame")} type="checkbox" aria-label="Tam" />
             Tam
           </label>
           <label className="flex items-center gap-2 text-sm">
-            <input {...register("child_friendly")} type="checkbox" />
+            <input
+              {...register("child_friendly")}
+              type="checkbox"
+              aria-label="Børnevenlig"
+            />
             Børnevenlig
           </label>
           <label className="flex items-center gap-2 text-sm">
-            <input {...register("other_animals")} type="checkbox" />
+            <input
+              {...register("other_animals")}
+              type="checkbox"
+              aria-label="Kan være sammen med andre dyr"
+            />
             Andre dyr
           </label>
         </fieldset>
@@ -530,12 +560,17 @@ export default function CreateRescueModal({
           <textarea
             {...register("notes")}
             rows="3"
+            aria-label="Noter om dyret"
             className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
           />
         </label>
 
         {submitError && (
-          <p role="alert" className="text-red-700">
+          <p
+            role="alert"
+            aria-label="Fejl ved gemning af dyr"
+            className="text-red-700"
+          >
             {submitError}
           </p>
         )}
@@ -543,6 +578,11 @@ export default function CreateRescueModal({
         <div className="flex justify-end gap-3">
           <button
             type="button"
+            aria-label={
+              isEditing
+                ? "Annuller redigering af dyr"
+                : "Annuller oprettelse af dyr"
+            }
             onClick={closeModal}
             className="rounded-lg border border-black bg-white px-4 py-2"
           >
@@ -550,6 +590,7 @@ export default function CreateRescueModal({
           </button>
           <button
             type="submit"
+            aria-label={isEditing ? "Gem ændringer for dyret" : "Opret dyret"}
             disabled={isSubmitting || loadingOptions}
             className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-50"
           >

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import {useEffect, useRef, useState} from "react";
+import {useForm} from "react-hook-form";
 
 const STAFF_URL = "http://localhost:3000/staff";
 const LOCATIONS_URL = "http://localhost:3000/locations";
@@ -10,7 +10,7 @@ const emptyForm = {
   fk_location_id: "",
 };
 
-export default function CreateStaffModal({ open, onClose, onCreated }) {
+export default function CreateStaffModal({open, onClose, onCreated}) {
   const dialogRef = useRef(null);
   const [locations, setLocations] = useState([]);
   const [loadingLocations, setLoadingLocations] = useState(false);
@@ -20,8 +20,8 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
-  } = useForm({ defaultValues: emptyForm });
+    formState: {errors, isSubmitting},
+  } = useForm({defaultValues: emptyForm});
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -86,13 +86,15 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
     try {
       const response = await fetch(STAFF_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {"Content-Type": "application/json"},
         body: JSON.stringify(staff),
       });
       const result = await response.json().catch(() => null);
 
       if (!response.ok) {
-        throw new Error(result?.message || "Medarbejderen kunne ikke oprettes.");
+        throw new Error(
+          result?.message || "Medarbejderen kunne ikke oprettes.",
+        );
       }
 
       closeModal();
@@ -110,10 +112,16 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
         event.preventDefault();
         closeModal();
       }}
-      className="m-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl p-6 shadow-xl backdrop:bg-black/50">
+      className="m-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl p-6 shadow-xl backdrop:bg-black/50"
+    >
       <div className="mb-5 flex items-center justify-between gap-4">
         <h2 id="create-staff-title">Opret medarbejder</h2>
-        <button type="button" aria-label="Luk" onClick={closeModal} className="px-2 py-1 text-lg">
+        <button
+          type="button"
+          aria-label="Luk"
+          onClick={closeModal}
+          className="px-2 py-1 text-lg"
+        >
           ×
         </button>
       </div>
@@ -126,11 +134,13 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
           <input
             {...register("first_name", {
               required: "Fornavn er påkrævet.",
-              maxLength: { value: 50, message: "Maks. 50 tegn." },
+              maxLength: {value: 50, message: "Maks. 50 tegn."},
             })}
             className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
           />
-          {errors.first_name && <span className="text-red-500">{errors.first_name.message}</span>}
+          {errors.first_name && (
+            <span className="text-red-500">{errors.first_name.message}</span>
+          )}
         </label>
 
         <label className="block">
@@ -138,38 +148,47 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
           <input
             {...register("last_name", {
               required: "Efternavn er påkrævet.",
-              maxLength: { value: 50, message: "Maks. 50 tegn." },
+              maxLength: {value: 50, message: "Maks. 50 tegn."},
             })}
             className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
           />
-          {errors.last_name && <span className="text-red-500">{errors.last_name.message}</span>}
+          {errors.last_name && (
+            <span className="text-red-500">{errors.last_name.message}</span>
+          )}
         </label>
 
         <label className="block">
           Telefon
           <input
             {...register("phone_number", {
-              maxLength: { value: 11, message: "Maks. 11 tegn." },
+              maxLength: {value: 11, message: "Maks. 11 tegn."},
             })}
             type="tel"
             className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
           />
-          {errors.phone_number && <span className="text-red-500">{errors.phone_number.message}</span>}
+          {errors.phone_number && (
+            <span className="text-red-500">{errors.phone_number.message}</span>
+          )}
         </label>
 
         <label className="block">
           E-mail
           <input
-            {...register("email", { required: "E-mail er påkrævet." })}
+            {...register("email", {required: "E-mail er påkrævet."})}
             type="email"
             className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
           />
-          {errors.email && <span className="text-red-500">{errors.email.message}</span>}
+          {errors.email && (
+            <span className="text-red-500">{errors.email.message}</span>
+          )}
         </label>
 
         <label className="block">
           Rolle
-          <select {...register("fk_role_id", { required: "Vælg en rolle." })} className="block w-full rounded-lg border border-slate-300 p-2">
+          <select
+            {...register("fk_role_id", {required: "Vælg en rolle."})}
+            className="block w-full rounded-lg border border-slate-300 p-2"
+          >
             <option value="">Vælg rolle</option>
             <optgroup label="Management">
               <option value="1">Shelter manager</option>
@@ -190,12 +209,17 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
               <option value="8">Maintenance assistant</option>
             </optgroup>
           </select>
-          {errors.fk_role_id && <span className="text-red-500">{errors.fk_role_id.message}</span>}
+          {errors.fk_role_id && (
+            <span className="text-red-500">{errors.fk_role_id.message}</span>
+          )}
         </label>
 
         <label className="block">
           Lokation
-          <select {...register("fk_location_id", { required: "Vælg en lokation." })} className="block w-full rounded-lg border border-slate-300 p-2">
+          <select
+            {...register("fk_location_id", {required: "Vælg en lokation."})}
+            className="block w-full rounded-lg border border-slate-300 p-2"
+          >
             <option value="">Vælg lokation</option>
             {locations.map((location) => (
               <option key={location.id} value={location.id}>
@@ -203,7 +227,11 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
               </option>
             ))}
           </select>
-          {errors.fk_location_id && <span className="text-red-500">{errors.fk_location_id.message}</span>}
+          {errors.fk_location_id && (
+            <span className="text-red-500">
+              {errors.fk_location_id.message}
+            </span>
+          )}
         </label>
 
         {error && (
@@ -213,13 +241,20 @@ export default function CreateStaffModal({ open, onClose, onCreated }) {
         )}
 
         <div className="flex justify-end gap-3">
-          <button type="button" onClick={closeModal} className="rounded-lg border border-black bg-white px-4 py-2">
+          <button
+            type="button"
+            onClick={closeModal}
+            className="rounded-lg border border-black bg-white px-4 py-2"
+          >
             Annuller
           </button>
           <button
             type="submit"
-            disabled={isSubmitting || loadingLocations || locations.length === 0}
-            className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-50">
+            disabled={
+              isSubmitting || loadingLocations || locations.length === 0
+            }
+            className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-50"
+          >
             {isSubmitting ? "Opretter..." : "Opret medarbejder"}
           </button>
         </div>

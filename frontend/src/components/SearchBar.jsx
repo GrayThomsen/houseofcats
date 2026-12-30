@@ -27,6 +27,7 @@ export default function SearchBar({
       <input
         id={inputId}
         type="search"
+        aria-label={label}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder={placeholder}
@@ -34,6 +35,7 @@ export default function SearchBar({
       />
       <button
         type="submit"
+        aria-label={submitLabel}
         className="rounded-lg border border-black bg-black px-4 py-2 text-white"
       >
         {submitLabel}
