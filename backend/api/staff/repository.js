@@ -1,8 +1,8 @@
 // Database
-import { pool } from "../../db.js";
+import {pool} from "../../db.js";
 
 // GET all staff
-export async function getAllStaff({ search, page = 1, pageSize = 9 }) {
+export async function getAllStaff({search, page = 1, pageSize = 9}) {
   const offset = (page - 1) * pageSize;
 
   const fromWhere = /* SQL */ `
@@ -17,11 +17,14 @@ export async function getAllStaff({ search, page = 1, pageSize = 9 }) {
       OR locations.name ILIKE '%' || $1 || '%'
     )
   `;
-
+    
   const filterValues = [search || null];
 
   const [countResult, data] = await Promise.all([
-    pool.query(/* SQL */ `SELECT COUNT(*)::integer AS total ${fromWhere}`, filterValues),
+    pool.query(
+      /* SQL */ `SELECT COUNT(*)::integer AS total ${fromWhere}`,
+      filterValues,
+    ),
     pool.query(
       /* SQL */ `SELECT staff.*,
         roles.title AS role_title,
@@ -48,7 +51,9 @@ export async function getAllStaff({ search, page = 1, pageSize = 9 }) {
 
 // GET specific staff
 export async function getStaffById(id) {
-  const result = await pool.query(/*sql*/ `SELECT * FROM staff WHERE id = $1`, [id]);
+  const result = await pool.query(/*sql*/ `SELECT * FROM staff WHERE id = $1`, [
+    id,
+  ]);
 
   if (result.rowCount === 0) {
     return null;
@@ -80,7 +85,15 @@ export async function createStaff(staff) {
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
     `,
-    [staff.first_name, staff.last_name, staff.phone_number, staff.email, staff.img, staff.fk_role_id, staff.fk_location_id],
+    [
+      staff.first_name,
+      staff.last_name,
+      staff.phone_number,
+      staff.email,
+      staff.img,
+      staff.fk_role_id,
+      staff.fk_location_id,
+    ],
   );
 
   return result.rows[0];
@@ -101,7 +114,16 @@ export async function updateStaff(id, staff) {
       WHERE id = $8
       RETURNING *
     `,
-    [staff.first_name, staff.last_name, staff.phone_number, staff.email, staff.img, staff.fk_role_id, staff.fk_location_id, id],
+    [
+      staff.first_name,
+      staff.last_name,
+      staff.phone_number,
+      staff.email,
+      staff.img,
+      staff.fk_role_id,
+      staff.fk_location_id,
+      id,
+    ],
   );
 
   if (result.rowCount === 0) {
@@ -113,7 +135,10 @@ export async function updateStaff(id, staff) {
 
 // DELETE staff
 export async function deleteStaff(id) {
-  const result = await pool.query(/*sql*/ `DELETE FROM staff WHERE id = $1 RETURNING *`, [id]);
+  const result = await pool.query(
+    /*sql*/ `DELETE FROM staff WHERE id = $1 RETURNING *`,
+    [id],
+  );
 
   if (result.rowCount === 0) {
     return null;
