@@ -15,7 +15,7 @@ const formatArrivalDate = (date) => {
   if (!date) return "Ikke angivet";
 
   const [year, month, day] = date.slice(0, 10).split("-");
-  return year && month && day ? `${day}.${month}.${year}` : "Ikke angivet";
+  return year && month && day ? `${day}/${month}/${year}` : "Ikke angivet";
 };
 
 export default function RescueCentrePage() {
@@ -28,11 +28,13 @@ export default function RescueCentrePage() {
   const [deleteError, setDeleteError] = useState("");
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [showAllRescues, setShowAllRescues] = useState(false);
   //? I reccomend a value in the 3-times table for better grid layout.
   const pageSize = 9;
   const requestedPage = Number(searchParams.get("page"));
   const page =
     Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  const totalPages = pagination?.totalPages ?? 1;
 
   const deleteRescue = async (selectedRescueId) => {
     setDeleteError("");
@@ -94,6 +96,7 @@ export default function RescueCentrePage() {
           page: String(page),
           page_size: String(pageSize),
           search_fields: searchConfig.fields.join(","),
+          include_adopted: String(showAllRescues),
         });
         if (search) query.set("search", search);
 
@@ -109,6 +112,15 @@ export default function RescueCentrePage() {
         }
 
         const data = await response.json();
+
+        const lastPage = Math.max(data.pagination.totalPages, 1);
+        if (page > lastPage) {
+          const nextParams = new URLSearchParams(searchParams);
+          nextParams.set("page", String(lastPage));
+          setSearchParams(nextParams, {replace: true});
+          return;
+        }
+
         setRescues(data.rescues);
         setPagination(data.pagination);
       } catch (requestError) {
@@ -124,7 +136,14 @@ export default function RescueCentrePage() {
 
     loadRescues();
     return () => controller.abort();
-  }, [page, search, refreshKey]);
+  }, [
+    page,
+    search,
+    refreshKey,
+    showAllRescues,
+    searchParams,
+    setSearchParams,
+  ]);
 
   return (
     <section aria-labelledby="rescue-centre-title">
@@ -152,6 +171,20 @@ export default function RescueCentrePage() {
         label={searchConfig.label}
         placeholder={searchConfig.placeholder}
       />
+
+      <label className="mb-4 flex w-fit items-center gap-2">
+        <input
+          type="checkbox"
+          checked={showAllRescues}
+          onChange={(event) => {
+            setShowAllRescues(event.target.checked);
+            const nextParams = new URLSearchParams(searchParams);
+            nextParams.set("page", "1");
+            setSearchParams(nextParams);
+          }}
+        />
+        Vis også adopterede dyr
+      </label>
 
       {loading && rescues.length === 0 && (
         <p role="status" aria-label="Henter dyr">
@@ -258,7 +291,7 @@ export default function RescueCentrePage() {
           {pagination && (
             <Pagination
               page={page}
-              totalPages={pagination.totalPages}
+              totalPages={totalPages}
               onPageChange={changePage}
               loading={loading}
             />

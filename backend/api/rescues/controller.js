@@ -44,6 +44,16 @@ const parsePositiveInteger = (name, value, defaultValue, max) => {
   return Number(value);
 };
 
+const parseBoolean = (name, value) => {
+  if (value === undefined) return false;
+  if (value !== "true" && value !== "false") {
+    const error = new Error(`${name} must be true or false`);
+    error.statusCode = 400;
+    throw error;
+  }
+  return value === "true";
+};
+
 const requireRescue = (rescue) => {
   if (!rescue) {
     const error = new Error("Rescue not found");
@@ -69,6 +79,7 @@ export const getAllRescues = async (req, res) => {
     species_id,
     race_id,
     location_id,
+    include_adopted,
     page,
     page_size,
   } = req.query;
@@ -100,6 +111,7 @@ export const getAllRescues = async (req, res) => {
     search,
     searchFields: parseSearchFields(search_fields),
     ...numericFilters,
+    includeAdopted: parseBoolean("Include adopted", include_adopted),
     ...pagination,
   });
   res.status(200).json(allRescues);

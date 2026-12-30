@@ -21,6 +21,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<DashboardPage />} />
           <Route path="/dyreinternat" element={<RescueCentrePage />} />
+          
           <Route path="/dyreinternat/:id" element={<RescueDetailPage />} />
           <Route path="/adoptioner" element={<AdoptionPage />} />
           <Route path="/adoptioner/registrer" element={<CreateAdoptionPage />} />

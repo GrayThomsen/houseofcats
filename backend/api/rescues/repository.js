@@ -81,6 +81,7 @@ export const getAllRescues = async ({
   speciesId,
   raceId,
   locationId,
+  includeAdopted = false,
   page = 1,
   pageSize = 10,
 }) => {
@@ -97,12 +98,26 @@ export const getAllRescues = async ({
      ))
      AND ($2::integer IS NULL OR species.id = $2)
      AND ($3::integer IS NULL OR races.id = $3)
-     AND ($4::integer IS NULL OR r.fk_location_id = $4)`;
+     AND ($4::integer IS NULL OR r.fk_location_id = $4)
+     AND ($5::boolean OR NOT EXISTS (
+       SELECT 1
+       FROM adoptions a
+       JOIN statuses s ON s.id = a.fk_status_id
+       WHERE a.id = (
+         SELECT latest.id
+         FROM adoptions latest
+         WHERE latest.fk_rescue_id = r.id
+         ORDER BY latest.start_date DESC, latest.id DESC
+         LIMIT 1
+       )
+       AND s.title = 'adopteret'
+     ))`;
   const filterValues = [
     search === undefined || search === "" ? null : search,
     speciesId ?? null,
     raceId ?? null,
     locationId ?? null,
+    includeAdopted,
   ];
   const offset = (page - 1) * pageSize;
 
@@ -123,7 +138,7 @@ export const getAllRescues = async ({
       `${rescueSelect}
        ${where}
        ORDER BY r.id
-       LIMIT $5 OFFSET $6`,
+       LIMIT $6 OFFSET $7`,
       [...filterValues, pageSize, offset],
     ),
   ]);
