@@ -1,9 +1,16 @@
-import { useEffect, useRef } from "react";
+import {useEffect, useRef} from "react";
 
-export default function ConfirmDialog({ open, title, message, confirmText = "Bekræft", onConfirm, onCancel }) {
+export default function ConfirmDialog({
+  open,
+  title,
+  message,
+  confirmText = "Bekræft",
+  onConfirm,
+  onCancel,
+}) {
   // Komponenten modtager props ovenfor
-  
-    const dialogRef = useRef(null); // Først lig null, da HTML-elementet ikke er oprettet endnu. Vi bruger useRef til at referere til dialog-elementet.
+
+  const dialogRef = useRef(null); // Først lig null, da HTML-elementet ikke er oprettet endnu. Vi bruger useRef til at referere til dialog-elementet.
 
   useEffect(() => {
     const dialog = dialogRef.current; // Når komponenten er renderet, vil dialogRef.current referere til dialog-elementet og gemmer det i en variabel.
@@ -17,19 +24,29 @@ export default function ConfirmDialog({ open, title, message, confirmText = "Bek
   return (
     <dialog
       ref={dialogRef} // Vi binder dialogRef til dialog-elementet, så vi kan referere til det senere.
-      onCancel={(event) => { // Når brugeren trykker på Escape-tasten eller klikker udenfor dialogen, kaldes onCancel.
+      onCancel={(event) => {
+        // Når brugeren trykker på Escape-tasten eller klikker udenfor dialogen, kaldes onCancel.
         event.preventDefault();
         onCancel();
       }}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-black/50">
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl p-6 shadow-xl backdrop:bg-black/50"
+    >
       <h2>{title}</h2>
       <p className="my-4">{message}</p>
 
       <div className="flex justify-end gap-3">
-        <button type="button" onClick={onCancel} className="rounded-lg border px-4 py-2">
+        <button
+          type="button"
+          onClick={onCancel}
+          className="rounded-lg border px-4 py-2"
+        >
           Annuller
         </button>
-        <button type="button" onClick={onConfirm} className="rounded-lg bg-red-600 px-4 py-2 text-white">
+        <button
+          type="button"
+          onClick={onConfirm}
+          className="rounded-lg bg-red-600 px-4 py-2 text-white"
+        >
           {confirmText}
         </button>
       </div>

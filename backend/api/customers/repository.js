@@ -2,6 +2,7 @@ import {pool} from "../../db.js";
 
 export const getAllCustomers = async ({search, under18, isBlacklisted}) => {
   const data = await pool.query(
+    /* SQL */
     `SELECT
   c.id,
   c.first_name,
@@ -39,6 +40,7 @@ export const createCustomer = async (customer) => {
   const {address} = customer;
 
   const data = await pool.query(
+    /* SQL */
     `WITH new_address AS (
       INSERT INTO addresses (street, house_number, floor, door, post_code, city, country)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -69,6 +71,7 @@ export const createCustomer = async (customer) => {
 
 export const getCustomerById = async (id) => {
   const data = await pool.query(
+    /* SQL */
     `SELECT c.*,
       b.fk_customer_id IS NOT NULL AS is_blacklisted,
       jsonb_build_object(
@@ -91,6 +94,7 @@ export const getCustomerById = async (id) => {
 
 export const deleteCustomer = async (id) => {
   const data = await pool.query(
+    /* SQL */
     `DELETE FROM customers WHERE id = $1  RETURNING *`,
     [id],
   );
@@ -148,7 +152,12 @@ export const updateCustomer = async (id, customer) => {
      ) AS address
      FROM updated_customer AS c
      JOIN updated_address AS a ON TRUE`,
-    [id, JSON.stringify(fields), JSON.stringify(address ?? {}), fields.birthday_date],
+    [
+      id,
+      JSON.stringify(fields),
+      JSON.stringify(address ?? {}),
+      fields.birthday_date,
+    ],
   );
 
   return data.rows;

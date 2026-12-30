@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import Layout from "./Layout.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
-import RescueCentrePage from "./pages/RescueCentrePage.jsx";
+import DashboardPage from "./components/pages/DashboardPage.jsx";
+import RescueCentrePage from "./components/pages/RescueCentrePage.jsx";
+import RescueDetailPage from "./components/pages/RescueDetailPage.jsx";
 
 import LocationPage from "./pages/LocationsPage.jsx";
 import CustomerPage from "./pages/CustomersPage.jsx";
@@ -20,6 +21,7 @@ function App() {
         <Route element={<Layout />}>
           <Route index element={<DashboardPage />} />
           <Route path="/dyreinternat" element={<RescueCentrePage />} />
+          <Route path="/dyreinternat/:id" element={<RescueDetailPage />} />
           <Route path="/adoptioner" element={<AdoptionPage />} />
           <Route path="/adoptioner/registrer" element={<CreateAdoptionPage />} />
           <Route path="/kunder" element={<CustomerPage />} />

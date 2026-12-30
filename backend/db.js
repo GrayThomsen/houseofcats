@@ -1,6 +1,10 @@
 /* Database connection setup */
 import "dotenv/config";
-import { Pool } from "pg";
+import {Pool, types} from "pg";
+
+/* Return DATE columns as "YYYY-MM-DD"; a JS Date would shift the day when serialized to UTC */
+/* This is needed, since we are in Denmark and want to avoid timezone shifts for DATE columns */
+types.setTypeParser(types.builtins.DATE, (value) => value);
 
 /* Initialize PostgreSQL connection pool */
 const pool = new Pool({
@@ -11,4 +15,4 @@ const pool = new Pool({
   database: process.env.DB_NAME,
 });
 
-export { pool };
+export {pool};

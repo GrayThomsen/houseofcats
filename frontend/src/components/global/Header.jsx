@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import {Link} from "react-router";
 
 const linkClass = "px-3 py-2 text-sm underline-offset-4 hover:underline";
 

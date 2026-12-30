@@ -6,11 +6,11 @@ import fishSchema from "../../dto/rescue_schemas/createRescueFish.dto.js";
 import birdSchema from "../../dto/rescue_schemas/createRescueBird.dto.js";
 
 const subtypes = [
-  {type: "cat", names: ["cat", "kat"], schema: catSchema},
-  {type: "dog", names: ["dog", "hund"], schema: dogSchema},
-  {type: "rodent", names: ["rodent", "gnaver"], schema: rodentSchema},
-  {type: "fish", names: ["fish", "fisk"], schema: fishSchema},
-  {type: "bird", names: ["bird", "fugl"], schema: birdSchema},
+  {type: "cat", speciesName: "kat", schema: catSchema},
+  {type: "dog", speciesName: "hund", schema: dogSchema},
+  {type: "rodent", speciesName: "gnaver", schema: rodentSchema},
+  {type: "fish", speciesName: "fisk", schema: fishSchema},
+  {type: "bird", speciesName: "fugl", schema: birdSchema},
 ];
 const subtypeFields = [
   "chipped",
@@ -36,8 +36,8 @@ const getSubtype = async (data) => {
     throw error;
   }
 
-  const subtype = subtypes.find(({names}) =>
-    names.includes(species?.toLowerCase()),
+  const subtype = subtypes.find(
+    ({speciesName}) => speciesName === species?.toLowerCase(),
   );
   if (!subtype) {
     if (Object.keys(fields).length) {

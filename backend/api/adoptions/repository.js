@@ -185,7 +185,7 @@ export const isCustomerBlacklisted = async (customerId) => {
 export const createAdoption = async (adoption) => {
   const data = await pool.query(
     /* SQL */ `INSERT INTO adoptions (fk_rescue_id, fk_customer_id, start_date, paid_price, fk_status_id)
-     VALUES ($1, $2, COALESCE($3::date, CURRENT_DATE), $4, (SELECT id FROM public.statuses WHERE title = 'registered'))
+     VALUES ($1, $2, COALESCE($3::date, CURRENT_DATE), $4, (SELECT id FROM public.statuses WHERE title = 'registreret'))
      RETURNING *`,
     [
       adoption.fk_rescue_id,

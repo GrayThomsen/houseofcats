@@ -126,16 +126,17 @@ export default function RescueCentrePage() {
   }, [page, search, refreshKey]);
 
   return (
-    <section>
+    <section aria-labelledby="rescue-centre-title">
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <h1>Dyr</h1>
+          <h1 id="rescue-centre-title">Dyr</h1>
           <p className="text-slate-600">
             Oversigt over dyrene på dyreinternatet.
           </p>
         </div>
         <button
           type="button"
+          aria-label="Opret nyt dyr"
           onClick={() => setCreateModalOpen(true)}
           className="rounded-lg border border-black bg-black px-4 py-2 text-white"
         >
@@ -151,10 +152,26 @@ export default function RescueCentrePage() {
         placeholder={searchConfig.placeholder}
       />
 
-      {loading && rescues.length === 0 && <p>Henter dyr...</p>}
-      {error && <p className="text-red-700">Fejl: {error}</p>}
+      {loading && rescues.length === 0 && (
+        <p role="status" aria-label="Henter dyr">
+          Henter dyr...
+        </p>
+      )}
+      {error && (
+        <p
+          role="alert"
+          aria-label="Fejl ved hentning af dyr"
+          className="text-red-700"
+        >
+          Fejl: {error}
+        </p>
+      )}
       {deleteError && (
-        <p role="alert" className="text-red-700">
+        <p
+          role="alert"
+          aria-label="Fejl ved sletning af dyr"
+          className="text-red-700"
+        >
           {deleteError}
         </p>
       )}
@@ -169,12 +186,16 @@ export default function RescueCentrePage() {
 
       {!error && rescues.length > 0 && (
         <div aria-busy={loading}>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <ul
+            aria-label="Dyr på dyreinternatet"
+            className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+          >
             {rescues.map((rescue) => (
               <li
                 key={rescue.id}
                 role="button"
                 tabIndex="0"
+                aria-label={`Åbn oplysninger om ${rescue.name}`}
                 onClick={() => openRescue(rescue)}
                 onKeyDown={(event) => {
                   if (
@@ -194,6 +215,7 @@ export default function RescueCentrePage() {
                   </span>
                   <button
                     type="button"
+                    aria-label={`Slet ${rescue.name}`}
                     onClick={(event) => {
                       event.stopPropagation();
                       deleteRescue(rescue.id);
@@ -239,6 +261,7 @@ export default function RescueCentrePage() {
             >
               <button
                 type="button"
+                aria-label={`Gå til side ${page - 1} med dyr`}
                 onClick={() => changePage(page - 1)}
                 disabled={loading || page === 1}
                 className="rounded-lg border border-black bg-white px-4 py-2 disabled:cursor-not-allowed disabled:opacity-40"
@@ -250,6 +273,7 @@ export default function RescueCentrePage() {
               </span>
               <button
                 type="button"
+                aria-label={`Gå til side ${page + 1} med dyr`}
                 onClick={() => changePage(page + 1)}
                 disabled={loading || page >= pagination.totalPages}
                 className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"

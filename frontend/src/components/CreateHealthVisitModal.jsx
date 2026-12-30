@@ -103,7 +103,10 @@ export default function CreateHealthVisitModal({
         <label className="block text-sm">
           Titel *
           <input
-            {...register("title", {required: "Titel er påkrævet.", maxLength: 255})}
+            {...register("title", {
+              required: "Titel er påkrævet.",
+              maxLength: 255,
+            })}
             maxLength="255"
             className="mt-1 block w-full rounded-lg border border-slate-300 p-2"
           />

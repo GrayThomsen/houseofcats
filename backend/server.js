@@ -19,7 +19,7 @@ import blacklistRouter from "./api/customers/blacklist/router.js";
 import adoptionsRouter from "./api/adoptions/router.js";
 
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(cors({origin: "http://localhost:5173"}));
 
 app.use(express.json());
 

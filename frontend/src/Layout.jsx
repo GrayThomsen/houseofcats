@@ -1,7 +1,7 @@
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
-import ErrorBoundary from "./components/ErrorBoundary.jsx";
-import { Outlet } from "react-router";
+import Header from "./components/global/Header.jsx";
+import Footer from "./components/global/Footer.jsx";
+import ErrorBoundary from "./components/global/ErrorBoundary.jsx";
+import {Outlet} from "react-router";
 
 export default function MainLayout() {
   return (
