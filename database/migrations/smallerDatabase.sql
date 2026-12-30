@@ -2603,11 +2603,11 @@ COPY public.health_visits_vaccines (fk_health_visit_id, fk_vaccine_id) FROM stdi
 --
 
 COPY public.locations (id, name, fk_address_id, ean_number, cvr_number, phone_number, email) FROM stdin;
-1	House of Cats Helsingør	1	5790001000004	41000001	+45 49 21 10 01	helsingoer@houseofcats.example.test
-2	House of Cats København	2	5790001000011	41000138	+45 49 21 10 02	koebenhavn@houseofcats.example.test
-3	House of Cats Hillerød	3	5790001000028	41000275	+45 49 21 10 03	hilleroed@houseofcats.example.test
-4	House of Cats Roskilde	4	5790001000035	41000412	+45 49 21 10 04	roskilde@houseofcats.example.test
-5	House of Cats Køge	5	5790001000042	41000549	+45 49 21 10 05	koege@houseofcats.example.test
+1	House of Cats Helsingør	1	5790001000004	41000001	+45 49211001	helsingoer@houseofcats.example.test
+2	House of Cats København	2	5790001000011	41000138	+45 49211002	koebenhavn@houseofcats.example.test
+3	House of Cats Hillerød	3	5790001000028	41000275	+45 49211003	hilleroed@houseofcats.example.test
+4	House of Cats Roskilde	4	5790001000035	41000412	+45 49211004	roskilde@houseofcats.example.test
+5	House of Cats Køge	5	5790001000042	41000549	+45 49211005	koege@houseofcats.example.test
 \.
 
 
@@ -3266,46 +3266,46 @@ COPY public.species (id, name) FROM stdin;
 --
 
 COPY public.staff (id, first_name, last_name, phone_number, fk_role_id, fk_location_id, email, img) FROM stdin;
-1	Ane	Damgaard	+45 41 20 2001	1	1	ane.damgaard@houseofcats.example.test	\N
-2	Anna	Hansen	+45 41 20 2002	1	2	anna.hansen@houseofcats.example.test	\N
-3	Anton	Jensen	+45 41 20 2003	1	3	anton.jensen@houseofcats.example.test	\N
-4	Astrid	Koch	+45 41 20 2004	1	4	astrid.koch@houseofcats.example.test	\N
-5	Bjørn	Lind	+45 41 20 2005	1	5	bjoern.lind@houseofcats.example.test	\N
-6	Camilla	Møller	+45 41 20 2006	3	1	camilla.moeller@houseofcats.example.test	\N
-7	Caroline	Pedersen	+45 41 20 2007	7	2	caroline.pedersen@houseofcats.example.test	\N
-8	Christian	Schmidt	+45 41 20 2008	2	3	christian.schmidt@houseofcats.example.test	\N
-9	Clara	Thomsen	+45 41 20 2009	2	4	clara.thomsen@houseofcats.example.test	\N
-10	Daniel	Østergaard	+45 41 20 2010	2	5	daniel.oestergaard@houseofcats.example.test	\N
-11	Ditte	Bertelsen	+45 41 20 2011	5	1	ditte.bertelsen@houseofcats.example.test	\N
-12	Dorte	Clausen	+45 41 20 2012	4	2	dorte.clausen@houseofcats.example.test	\N
-13	Elias	Frederiksen	+45 41 20 2013	2	3	elias.frederiksen@houseofcats.example.test	\N
-14	Emil	Iversen	+45 41 20 2014	6	4	emil.iversen@houseofcats.example.test	\N
-15	Frederik	Kjær	+45 41 20 2015	8	5	frederik.kjaer@houseofcats.example.test	\N
-16	Freja	Larsen	+45 41 20 2016	5	1	freja.larsen@houseofcats.example.test	\N
-17	Gustav	Mikkelsen	+45 41 20 2017	4	2	gustav.mikkelsen@houseofcats.example.test	\N
-18	Helene	Olesen	+45 41 20 2018	4	3	helene.olesen@houseofcats.example.test	\N
-19	Henrik	Rasmussen	+45 41 20 2019	2	4	henrik.rasmussen@houseofcats.example.test	\N
-20	Hjalte	Sørensen	+45 41 20 2020	5	5	hjalte.soerensen@houseofcats.example.test	\N
-21	Ida	Vestergaard	+45 41 20 2021	6	1	ida.vestergaard@houseofcats.example.test	\N
-22	Ingrid	Bech	+45 41 20 2022	3	2	ingrid.bech@houseofcats.example.test	\N
-23	Ivan	Christensen	+45 41 20 2023	5	3	ivan.christensen@houseofcats.example.test	\N
-24	Jakob	Eriksen	+45 41 20 2024	7	4	jakob.eriksen@houseofcats.example.test	\N
-25	Karen	Henriksen	+45 41 20 2025	7	5	karen.henriksen@houseofcats.example.test	\N
-26	Kirsten	Jessen	+45 41 20 2026	3	1	kirsten.jessen@houseofcats.example.test	\N
-27	Lasse	Kristensen	+45 41 20 2027	3	2	lasse.kristensen@houseofcats.example.test	\N
-28	Laura	Lund	+45 41 20 2028	5	3	laura.lund@houseofcats.example.test	\N
-29	Lene	Nielsen	+45 41 20 2029	6	4	lene.nielsen@houseofcats.example.test	\N
-30	Magnus	Petersen	+45 41 20 2030	5	5	magnus.petersen@houseofcats.example.test	\N
-31	Malene	Simonsen	+45 41 20 2031	2	1	malene.simonsen@houseofcats.example.test	\N
-32	Mathilde	Thorsen	+45 41 20 2032	2	2	mathilde.thorsen@houseofcats.example.test	\N
-33	Mikkel	Andersen	+45 41 20 2033	3	3	mikkel.andersen@houseofcats.example.test	\N
-34	Nanna	Brandt	+45 41 20 2034	5	4	nanna.brandt@houseofcats.example.test	\N
-35	Nikolaj	Dahl	+45 41 20 2035	6	5	nikolaj.dahl@houseofcats.example.test	\N
-36	Pernille	Gregersen	+45 41 20 2036	2	1	pernille.gregersen@houseofcats.example.test	\N
-37	Rasmus	Jakobsen	+45 41 20 2037	7	2	rasmus.jakobsen@houseofcats.example.test	\N
-38	Signe	Knudsen	+45 41 20 2038	7	3	signe.knudsen@houseofcats.example.test	\N
-39	Søren	Laursen	+45 41 20 2039	6	4	soeren.laursen@houseofcats.example.test	\N
-40	Tobias	Mortensen	+45 41 20 2040	6	5	tobias.mortensen@houseofcats.example.test	\N
+1	Ane	Damgaard	+45 41202001	1	1	ane.damgaard@houseofcats.example.test	\N
+2	Anna	Hansen	+45 41202002	1	2	anna.hansen@houseofcats.example.test	\N
+3	Anton	Jensen	+45 41202003  	1	3	anton.jensen@houseofcats.example.test	\N
+4	Astrid	Koch	+45 41202004	1	4	astrid.koch@houseofcats.example.test	\N
+5	Bjørn	Lind	+45 41202005	1	5	bjoern.lind@houseofcats.example.test	\N
+6	Camilla	Møller	+45 41202006	3	1	camilla.moeller@houseofcats.example.test	\N
+7	Caroline	Pedersen	+45 41202007	7	2	caroline.pedersen@houseofcats.example.test	\N
+8	Christian	Schmidt	+45 41202008	2	3	christian.schmidt@houseofcats.example.test	\N
+9	Clara	Thomsen	+45 41202009	2	4	clara.thomsen@houseofcats.example.test	\N
+10	Daniel	Østergaard	+45 41202010	2	5	daniel.oestergaard@houseofcats.example.test	\N
+11	Ditte	Bertelsen	+45 41202011	5	1	ditte.bertelsen@houseofcats.example.test	\N
+12	Dorte	Clausen	+45 41202012	4	2	dorte.clausen@houseofcats.example.test	\N
+13	Elias	Frederiksen	+45 41202013	2	3	elias.frederiksen@houseofcats.example.test	\N
+14	Emil	Iversen	+45 41202014	6	4	emil.iversen@houseofcats.example.test	\N
+15	Frederik	Kjær	+45 41202015	8	5	frederik.kjaer@houseofcats.example.test	\N
+16	Freja	Larsen	+45 41202016	5	1	freja.larsen@houseofcats.example.test	\N
+17	Gustav	Mikkelsen	+45 41202017	4	2	gustav.mikkelsen@houseofcats.example.test	\N
+18	Helene	Olesen	+45 41202018	4	3	helene.olesen@houseofcats.example.test	\N
+19	Henrik	Rasmussen	+45 41202019	2	4	henrik.rasmussen@houseofcats.example.test	\N
+20	Hjalte	Sørensen	+45 41202020	5	5	hjalte.soerensen@houseofcats.example.test	\N
+21	Ida	Vestergaard	+45 41202021	6	1	ida.vestergaard@houseofcats.example.test	\N
+22	Ingrid	Bech	+45 41202022	3	2	ingrid.bech@houseofcats.example.test	\N
+23	Ivan	Christensen	+45 41202023	5	3	ivan.christensen@houseofcats.example.test	\N
+24	Jakob	Eriksen	+45 41202024	7	4	jakob.eriksen@houseofcats.example.test	\N
+25	Karen	Henriksen	+45 41202025	7	5	karen.henriksen@houseofcats.example.test	\N
+26	Kirsten	Jessen	+45 41202026	3	1	kirsten.jessen@houseofcats.example.test	\N
+27	Lasse	Kristensen	+45 41202027	3	2	lasse.kristensen@houseofcats.example.test	\N
+28	Laura	Lund	+45 41202028	5	3	laura.lund@houseofcats.example.test	\N
+29	Lene	Nielsen	+45 41202029	6	4	lene.nielsen@houseofcats.example.test	\N
+30	Magnus	Petersen	+45 41202030	5	5	magnus.petersen@houseofcats.example.test	\N
+31	Malene	Simonsen	+45 41202031	2	1	malene.simonsen@houseofcats.example.test	\N
+32	Mathilde	Thorsen	+45 41202032	2	2	mathilde.thorsen@houseofcats.example.test	\N
+33	Mikkel	Andersen	+45 41202033	3	3	mikkel.andersen@houseofcats.example.test	\N
+34	Nanna	Brandt	+45 41202034	5	4	nanna.brandt@houseofcats.example.test	\N
+35	Nikolaj	Dahl	+45 41202035	6	5	nikolaj.dahl@houseofcats.example.test	\N
+36	Pernille	Gregersen	+45 41202036	2	1	pernille.gregersen@houseofcats.example.test	\N
+37	Rasmus	Jakobsen	+45 41202037	7	2	rasmus.jakobsen@houseofcats.example.test	\N
+38	Signe	Knudsen	+45 41202038	7	3	signe.knudsen@houseofcats.example.test	\N
+39	Søren	Laursen	+45 41202039	6	4	soeren.laursen@houseofcats.example.test	\N
+40	Tobias	Mortensen	+45 41202040	6	5	tobias.mortensen@houseofcats.example.test	\N
 \.
 
 
