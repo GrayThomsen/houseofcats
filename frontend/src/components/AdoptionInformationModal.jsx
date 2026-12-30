@@ -5,6 +5,12 @@ const formatDate = (date) => {
   return new Date(date).toLocaleDateString("da-DK", { timeZone: "CET" });
 };
 
+const statusColors = {
+  returneret: "text-red-700",
+  registreret: "text-blue-700",
+  adopteret: "text-green-700",
+};
+
 export default function AdoptionInformationModal({ open, adoptionId, onClose }) {
   const dialogRef = useRef(null);
   const [result, setResult] = useState(null);
@@ -90,7 +96,7 @@ export default function AdoptionInformationModal({ open, adoptionId, onClose }) 
           </div>
           <div className="divider py-2">
             <dt className="text-slate-600">Status</dt>
-            <dd className="font-medium capitalize">{adoption.status}</dd>
+            <dd className={`font-medium capitalize ${statusColors[adoption.status?.toLowerCase()] ?? ""}`}>{adoption.status}</dd>
           </div>
           <div className="divider py-2">
             <dt className="text-slate-600">Betalt pris</dt>
@@ -117,12 +123,12 @@ export default function AdoptionInformationModal({ open, adoptionId, onClose }) 
             </dd>
           </div>
           <div className="divider py-2">
-            <dt className="text-slate-600">E-mail og telefon</dt>
-            <dd className="font-medium">
-              {adoption.customer_email || "Ikke angivet"}
-              <br />
-              {adoption.customer_phone_number || "Ikke angivet"}
-            </dd>
+            <dt className="text-slate-600">E-mail</dt>
+            <dd className="font-medium">{adoption.customer_email || "Ikke angivet"}</dd>
+          </div>
+          <div className="divider py-2">
+            <dt className="text-slate-600">Telefon</dt>
+            <dd className="font-medium">{adoption.customer_phone_number || "Ikke angivet"}</dd>
           </div>
           <div className="divider py-2">
             <dt className="text-slate-600">Startdato</dt>
