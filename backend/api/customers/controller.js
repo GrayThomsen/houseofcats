@@ -17,18 +17,34 @@ const parseBooleanFilter = (name, value) => {
   return value === "true";
 };
 
+const parsePositiveInteger = (name, value, defaultValue, max) => {
+  if (value === undefined) return defaultValue;
+  if (!/^\d+$/.test(value) || Number(value) < 1 || Number(value) > max) {
+    const error = new Error(`${name} must be a positive integer${max ? ` no greater than ${max}` : ""}`);
+    error.statusCode = 400;
+    throw error;
+  }
+  return Number(value);
+};
+
 // get all customers
 export const getAllCustomers = async (req, res) => {
-  const { search, under_18, is_blacklisted } = req.query;
+  const { search, under_18, is_blacklisted, page, page_size } = req.query;
   if (search !== undefined && typeof search !== "string") {
     const error = new Error("Search must be a string");
     error.statusCode = 400;
     throw error;
   }
+  const pagination = {
+    page: parsePositiveInteger("Page", page, 1, 2147483647),
+    pageSize: parsePositiveInteger("Page size", page_size, 9, 100),
+  };
+
   const all = await service.getAllCustomers({
     search,
     under18: parseBooleanFilter("under_18", under_18),
     isBlacklisted: parseBooleanFilter("is_blacklisted", is_blacklisted),
+    ...pagination,
   });
   return res.status(200).json(all);
 };

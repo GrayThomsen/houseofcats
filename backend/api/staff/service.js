@@ -19,7 +19,7 @@ const withDatabaseErrors = async (operation, deleting = false) => {
   }
 };
 
-export const getAllStaff = () => repository.getAllStaff();
+export const getAllStaff = (filters) => repository.getAllStaff(filters);
 export const getStaffById = (id) => repository.getStaffById(id);
 export const getRolesByStaffId = (id) => repository.getRolesByStaffId(id);
 
