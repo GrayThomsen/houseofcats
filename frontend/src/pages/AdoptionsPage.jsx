@@ -129,16 +129,21 @@ function AdoptionsPage() {
       >
         <SearchBar key={search} initialSearch={search} onSearch={handleSearch} label="Søg efter dyr, dyrets id eller adoptant" placeholder="Søg efter dyr, dyrets id eller adoptant" />
 
-        <select className=" rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm sm:max-w-md h-fit" name="filter" id="filter" value={statusId} onChange={handleStatusChange}>
-          <option value="all">Alle</option>
-          {statuses.map((status) => {
-            return (
-              <option key={status.id} value={status.id}>
-                {status.title}
-              </option>
-            );
-          })}
-        </select>
+        <div>
+          <button type="button" className="whiteButton" disabled={statusId === "all"} onClick={() => handleStatusChange({ target: { value: "all" } })}>
+            Alle
+          </button>
+          <select className=" rounded-lg border border-slate-300  bg-white px-3 py-2 text-sm sm:max-w-md h-fit" name="filter" id="filter" value={statusId} onChange={handleStatusChange}>
+            <option value="all">Alle</option>
+            {statuses.map((status) => {
+              return (
+                <option className="" key={status.id} value={status.id}>
+                  {status.title}
+                </option>
+              );
+            })}
+          </select>
+        </div>
       </div>
 
       {loading && <p>Henter adoptioner...</p>}
@@ -159,13 +164,14 @@ function AdoptionsPage() {
   );
 }
 
+// hent
 export default AdoptionsPage;
 
 const AdoptionCard = ({ adoption, onClick }) => {
   return (
     <li className="container cursor-pointer" onClick={onClick}>
       <div className="flex items-start justify-between gap-3">
-        <h3 className="">{adoption.rescue_name}</h3>
+        <h2 className="">{adoption.rescue_name}</h2>
         <span className={`rounded-(--radius-small) px-3 py-1 capitalize ${statusStyles[adoption.status] ?? "bg-slate-100 text-slate-700"}`}>{adoption.status}</span>
       </div>
       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
