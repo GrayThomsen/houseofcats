@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
 import {useNavigate, useSearchParams} from "react-router";
+import Pagination from "../components/Pagination.jsx";
 import SearchBar from "../components/SearchBar.jsx";
 import CreateRescueModal from "../components/RescueModal.jsx";
 
@@ -254,33 +255,13 @@ export default function RescueCentrePage() {
             ))}
           </ul>
 
-          {pagination && pagination.totalPages > 1 && (
-            <nav
-              aria-label="Sidenavigation"
-              className="mt-6 flex items-center justify-center gap-4"
-            >
-              <button
-                type="button"
-                aria-label={`Gå til side ${page - 1} med dyr`}
-                onClick={() => changePage(page - 1)}
-                disabled={loading || page === 1}
-                className="rounded-lg border border-black bg-white px-4 py-2 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Forrige
-              </button>
-              <span className="text-sm">
-                Side {pagination.page} af {pagination.totalPages}
-              </span>
-              <button
-                type="button"
-                aria-label={`Gå til side ${page + 1} med dyr`}
-                onClick={() => changePage(page + 1)}
-                disabled={loading || page >= pagination.totalPages}
-                className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Næste
-              </button>
-            </nav>
+          {pagination && (
+            <Pagination
+              page={page}
+              totalPages={pagination.totalPages}
+              onPageChange={changePage}
+              loading={loading}
+            />
           )}
         </div>
       )}
