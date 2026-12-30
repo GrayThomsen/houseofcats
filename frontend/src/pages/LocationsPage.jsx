@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import LocationsList from "../LocationsList.jsx";
+import LocationsList from "../components/LocationsList.jsx";
 
 const API_URL = "http://localhost:3000/locations"; // Backendens endpoint for at hente lokationer
 

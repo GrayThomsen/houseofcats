@@ -1,6 +1,6 @@
 export default function Feedback({children, type}) {
   const icon = type === "error" ? "priority_high" : "check";
-  const color = type === "error" ? "text-red-600" : "text-green-600";
+  const color = type === "error" ? "text-(--red)" : "text-(--green)";
 
   return (
     <div className={`flex ${color}`}>

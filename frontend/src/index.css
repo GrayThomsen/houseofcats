@@ -1,56 +1,136 @@
 @import "tailwindcss";
 
 :root {
+  --red: #c70000;
+  --off-gray: #e2edf3;
   --slate: #515663;
-  --yellow: #ffe66d;
-  --skyblue: #6ca6c1;
-  --offwhite: #f7fff7;
-  --rosa: #f4989c;
   --black: #000000;
   --white: #ffffff;
+  --green: #1bc700;
+  --bg-gray: #fbfcfd;
+  --pastels-green: #e2f3e5;
+  --pastels-yellow: #f3f3e2;
+  --pastels-pink: #f3e2e2;
+  --dark-red: #502d2d;
+  --dark-yellow: #504f2d;
+  --dark-green: #2f502d;
 
   /* fonts */
-  --primary-font: Arial, sans-serif;
+  --primary-font: inter, sans-serif;
+
+  /* borders */
+  --radius-small: 4px;
+  --radius-medium: 8px;
+  --radius-large: 12px;
+}
+main {
+  background-color: var(--bg-gray);
 }
 
 h1 {
+  color: var(--black);
   font-family: var(--primary-font);
-  font-size: 2rem;
+  font-size: 2.25rem;
+  font-style: normal;
   font-weight: 400;
+  line-height: normal;
+  margin-bottom: 5px;
 }
 
 h2 {
+  color: var(--black);
   font-family: var(--primary-font);
-  font-size: 1.6rem;
+  font-size: 1.75rem;
+  font-style: normal;
   font-weight: 400;
+  line-height: normal;
 }
 
 h3 {
   font-family: var(--primary-font);
-  font-size: 1rem;
+  color: var(--black);
+  font-size: 1.5rem;
+  font-style: normal;
   font-weight: 400;
+  line-height: normal;
 }
 
 p {
-  font-family: var(--primary-font);
-  font-size: 0.75rem;
+  font-family: Arial;
+  font-size: 0.875rem;
+  font-style: normal;
   font-weight: 400;
-}
-
-.small-text {
-  font-family: var(--primary-font);
-  font-size: 0.625rem;
-  font-weight: 400;
-}
-.label {
-  font-family: var(--primary-font);
-  font-size: 0.625rem;
-  font-weight: 400;
-  /* ! this is missing narrow font */
+  line-height: normal;
 }
 
 button {
   font-family: var(--primary-font);
   font-size: 0.625rem;
   font-weight: 700;
+}
+
+.container {
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  gap: 0.5rem;
+  border-radius: var(--radius-medium);
+  outline: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.blackButton,
+.whiteButton {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  justify-content: center;
+  align-items: center;
+  height: fit-content;
+  border: 1px solid #000;
+  border-radius: 0.5rem;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--primary-font);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: normal;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.blackButton {
+  background: var(--black);
+  color: var(--white);
+}
+
+.whiteButton {
+  background: var(--white);
+  color: var(--black);
+}
+
+.blackButton:disabled,
+.whiteButton:disabled {
+  opacity: 0.4;
+}
+
+.inputField {
+  display: flex;
+  height: 44px;
+  padding: 5px 10px;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--radius-medium);
+  border: 1px solid var(--off-gray);
+  background: #fff;
+}
+
+.divider {
+  border-bottom: 1px solid var(--off-gray);
+}
+
+button,
+a {
+  cursor: pointer;
 }

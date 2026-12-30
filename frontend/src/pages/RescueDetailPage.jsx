@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {Link, useParams} from "react-router";
-import CreateHealthVisitModal from "../CreateHealthVisitModal.jsx";
-import RescueModal from "../RescueModal.jsx";
+import CreateHealthVisitModal from "../components/CreateHealthVisitModal.jsx";
+import RescueModal from "../components/RescueModal.jsx";
 
 const formatDate = (date) => {
   if (!date) return "Ikke angivet";

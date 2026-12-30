@@ -1,4 +1,4 @@
-import DashboardCard from "../DashboardCard.jsx";
+import DashboardCard from "../components/DashboardCard.jsx";
 
 // Samler indhold og placering for hvert dashboardkort.
 // "to" er adressen, som hele kortet navigerer til.

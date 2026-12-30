@@ -11,6 +11,8 @@ export const getAllAdoptions = async ({
     a.id                 AS adoption_id,
     a.start_date,
     a.end_date,
+    a.paid_price,
+    statuses.title       AS status,
     r.id                 AS animal_id,
     r.name               AS rescue_name,
     ra.name              AS rescue_race,
@@ -32,6 +34,7 @@ FROM public.adoptions AS a
 JOIN public.rescues   AS r  ON r.id  = a.fk_rescue_id
 JOIN public.races     AS ra ON ra.id = r.fk_race_id
 JOIN public.species   AS s  ON s.id  = ra.fk_species_id
+JOIN public.statuses AS statuses ON statuses.id = a.fk_status_id
 JOIN public.customers AS c  ON c.id  = a.fk_customer_id
 JOIN public.addresses AS ad ON ad.id = c.fk_address_id
 WHERE ($1::text IS NULL
@@ -56,6 +59,8 @@ export const getAdoptionById = async (id) => {
     a.id                 AS adoption_id,
     a.start_date,
     a.end_date,
+    a.paid_price,
+    statuses.title       AS status,
     r.id                 AS animal_id,
     r.name               AS rescue_name,
     ra.name              AS rescue_race,
@@ -77,6 +82,7 @@ FROM public.adoptions AS a
 JOIN public.rescues   AS r  ON r.id  = a.fk_rescue_id
 JOIN public.races     AS ra ON ra.id = r.fk_race_id
 JOIN public.species   AS s  ON s.id  = ra.fk_species_id
+JOIN public.statuses AS statuses ON statuses.id = a.fk_status_id
 JOIN public.customers AS c  ON c.id  = a.fk_customer_id
 JOIN public.addresses AS ad ON ad.id = c.fk_address_id where a.id = $1;`,
     [id],

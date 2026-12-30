@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import StaffsList from "../StaffsList.jsx";
-import CreateStaffModal from "../CreateStaffModal.jsx";
-import UpdateStaffModal from "../UpdateStaffModal.jsx";
-import SearchBar from "../SearchBar.jsx";
+import StaffsList from "../components/StaffsList.jsx";
+import CreateStaffModal from "../components/CreateStaffModal.jsx";
+import UpdateStaffModal from "../components/UpdateStaffModal.jsx";
+import SearchBar from "../components/SearchBar.jsx";
 import { useSearchParams } from "react-router";
 
 const API_URL = "http://localhost:3000/staff";
