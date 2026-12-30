@@ -1372,106 +1372,106 @@ COPY public.blacklist (fk_customer_id, created_at_date, reason) FROM stdin;
 --
 
 COPY public.customers (id, first_name, last_name, phone_number, fk_address_id, email, birthday_date, created_at_date) FROM stdin;
-1	Ada	Andersen	+45 31 10 3001	6	ada.andersen.001@example.test	1996-04-10	2023-07-04
-2	Agnes	Christensen	+45 31 10 3002	7	agnes.christensen.002@example.test	1984-07-20	2023-07-20
-3	Aksel	Frederiksen	+45 31 10 3003	8	aksel.frederiksen.003@example.test	1968-08-21	2023-03-30
-4	Albert	Jensen	+45 31 10 3004	9	albert.jensen.004@example.test	1986-12-11	2022-10-10
-5	Alberte	Krogh	+45 31 10 3005	10	alberte.krogh.005@example.test	1977-03-18	2022-12-29
-6	Alfred	Møller	+45 31 10 3006	11	alfred.moeller.006@example.test	1964-02-20	2023-01-29
-7	Alma	Poulsen	+45 31 10 3007	12	alma.poulsen.007@example.test	1956-12-25	2022-02-03
-8	Amalie	Søndergaard	+45 31 10 3008	13	amalie.soendergaard.008@example.test	2005-02-15	2022-06-20
-9	Amanda	Andersen	+45 31 10 3009	14	amanda.andersen.009@example.test	1963-09-20	2022-04-16
-10	Anders	Christensen	+45 31 10 3010	15	anders.christensen.010@example.test	1961-06-02	2022-08-20
-11	Andrea	Gregersen	+45 31 10 3011	16	andrea.gregersen.011@example.test	1966-10-03	2022-01-15
-12	Ane	Jessen	+45 31 10 3012	17	ane.jessen.012@example.test	1996-12-16	2022-09-08
-13	Anna	Larsen	+45 31 10 3013	18	anna.larsen.013@example.test	1992-11-22	2022-07-25
-14	Anton	Møller	+45 31 10 3014	19	anton.moeller.014@example.test	1975-11-16	2022-06-10
-15	Arthur	Poulsen	+45 31 10 3015	20	arthur.poulsen.015@example.test	1994-11-02	2022-05-17
-16	Astrid	Thomsen	+45 31 10 3016	21	astrid.thomsen.016@example.test	2004-02-08	2023-01-17
-17	August	Bach	+45 31 10 3017	22	august.bach.017@example.test	1988-01-07	2022-08-20
-18	Augusta	Christiansen	+45 31 10 3018	23	augusta.christiansen.018@example.test	1974-10-14	2022-10-25
-19	Axel	Gregersen	+45 31 10 3019	24	axel.gregersen.019@example.test	1975-03-24	2022-07-08
-20	Bente	Jessen	+45 31 10 3020	25	bente.jessen.020@example.test	1952-06-02	2023-08-15
-21	Bent	Laursen	+45 31 10 3021	26	bent.laursen.021@example.test	1953-09-04	2023-06-25
-22	Bertram	Nielsen	+45 31 10 3022	27	bertram.nielsen.022@example.test	1967-06-12	2023-03-21
-23	Bettina	Rasmussen	+45 31 10 3023	28	bettina.rasmussen.023@example.test	1965-05-18	2023-01-24
-24	Birgit	Thomsen	+45 31 10 3024	29	birgit.thomsen.024@example.test	1979-06-09	2023-05-19
-25	Bjørn	Bach	+45 31 10 3025	30	bjoern.bach.025@example.test	1993-08-02	2022-07-08
-26	Bo	Clausen	+45 31 10 3026	31	bo.clausen.026@example.test	1995-04-09	2023-09-07
-27	Bodil	Hansen	+45 31 10 3027	32	bodil.hansen.027@example.test	1998-03-20	2022-10-30
-28	Camilla	Jørgensen	+45 31 10 3028	33	camilla.joergensen.028@example.test	1977-06-24	2023-08-19
-29	Caroline	Laursen	+45 31 10 3029	34	caroline.laursen.029@example.test	1962-04-04	2023-05-03
-30	Cecilie	Nielsen	+45 31 10 3030	35	cecilie.nielsen.030@example.test	2003-04-09	2023-02-05
-31	Christian	Ravn	+45 31 10 3031	36	christian.ravn.031@example.test	1973-05-22	2022-11-17
-32	Clara	Thorsen	+45 31 10 3032	37	clara.thorsen.032@example.test	1994-04-10	2022-12-17
-33	Dagmar	Bech	+45 31 10 3033	38	dagmar.bech.033@example.test	1974-10-14	2022-06-22
-34	Dagny	Clausen	+45 31 10 3034	39	dagny.clausen.034@example.test	1974-07-09	2023-01-21
-35	Daniel	Hansen	+45 31 10 3035	40	daniel.hansen.035@example.test	1975-03-05	2022-05-06
-36	David	Kjær	+45 31 10 3036	41	david.kjaer.036@example.test	2002-07-07	2022-05-14
-37	Ditte	Lind	+45 31 10 3037	42	ditte.lind.037@example.test	1952-08-11	2022-08-23
-38	Doris	Nørgaard	+45 31 10 3038	43	doris.noergaard.038@example.test	1977-10-21	2022-04-14
-39	Ebba	Ravn	+45 31 10 3039	44	ebba.ravn.039@example.test	1972-04-12	2022-04-16
-40	Edith	Thorsen	+45 31 10 3040	45	edith.thorsen.040@example.test	1988-07-18	2023-10-05
-41	Egil	Berg	+45 31 10 3041	46	egil.berg.041@example.test	1990-03-04	2022-12-06
-42	Elena	Dahl	+45 31 10 3042	47	elena.dahl.042@example.test	1957-12-16	2023-02-14
-43	Elias	Henriksen	+45 31 10 3043	48	elias.henriksen.043@example.test	1951-01-30	2022-11-13
-44	Ella	Kjær	+45 31 10 3044	49	ella.kjaer.044@example.test	1962-12-23	2023-06-06
-45	Emil	Lind	+45 31 10 3045	50	emil.lind.045@example.test	1971-02-06	2022-09-01
-46	Emily	Olesen	+45 31 10 3046	51	emily.olesen.046@example.test	1957-09-28	2022-08-19
-47	Emma	Schmidt	+45 31 10 3047	52	emma.schmidt.047@example.test	1998-09-14	2022-05-07
-48	Erling	Toft	+45 31 10 3048	53	erling.toft.048@example.test	1989-11-13	2022-09-01
-49	Ester	Berg	+45 31 10 3049	54	ester.berg.049@example.test	1986-11-11	2022-11-14
-50	Felix	Dahl	+45 31 10 3050	55	felix.dahl.050@example.test	1988-05-13	2023-08-18
-51	Finn	Holm	+45 31 10 3051	56	finn.holm.051@example.test	2004-10-24	2022-12-08
-52	Flemming	Knudsen	+45 31 10 3052	57	flemming.knudsen.052@example.test	1991-06-07	2022-08-13
-53	Freja	Lund	+45 31 10 3053	58	freja.lund.053@example.test	1968-05-02	2022-12-12
-54	Frida	Olesen	+45 31 10 3054	59	frida.olesen.054@example.test	1988-08-17	2023-07-03
-55	Gitte	Schmidt	+45 31 10 3055	60	gitte.schmidt.055@example.test	1993-11-02	2023-09-18
-56	Grethe	Vestergaard	+45 31 10 3056	61	grethe.vestergaard.056@example.test	1956-01-30	2022-04-11
-57	Gustav	Bertelsen	+45 31 10 3057	62	gustav.bertelsen.057@example.test	1987-06-08	2022-09-03
-58	Hanna	Damgaard	+45 31 10 3058	63	hanna.damgaard.058@example.test	1973-04-03	2023-04-13
-59	Hans	Holm	+45 31 10 3059	64	hans.holm.059@example.test	1994-05-28	2022-10-19
-60	Helene	Knudsen	+45 31 10 3060	65	helene.knudsen.060@example.test	1957-02-10	2022-10-23
-61	Helle	Madsen	+45 31 10 3061	66	helle.madsen.061@example.test	1968-05-03	2023-09-15
-62	Henrik	Olsen	+45 31 10 3062	67	henrik.olsen.062@example.test	1981-05-09	2022-04-12
-63	Ida	Simonsen	+45 31 10 3063	68	ida.simonsen.063@example.test	1972-07-11	2022-05-24
-64	Ingeborg	Vestergaard	+45 31 10 3064	69	ingeborg.vestergaard.064@example.test	1973-09-03	2022-03-23
-65	Ingrid	Bertelsen	+45 31 10 3065	70	ingrid.bertelsen.065@example.test	1957-02-13	2022-05-26
-66	Isabella	Eriksen	+45 31 10 3066	71	isabella.eriksen.066@example.test	1973-07-30	2023-05-05
-67	Ivan	Iversen	+45 31 10 3067	72	ivan.iversen.067@example.test	1973-12-30	2022-07-15
-68	Jakob	Koch	+45 31 10 3068	73	jakob.koch.068@example.test	1968-10-28	2023-03-18
-69	Jarl	Madsen	+45 31 10 3069	74	jarl.madsen.069@example.test	1973-04-10	2022-01-04
-70	Jasmin	Olsen	+45 31 10 3070	75	jasmin.olsen.070@example.test	1974-01-14	2022-11-26
-71	Jens	Skov	+45 31 10 3071	76	jens.skov.071@example.test	1995-12-25	2023-10-03
-72	Johanne	Winther	+45 31 10 3072	77	johanne.winther.072@example.test	1998-05-02	2023-04-27
-73	Jonas	Brandt	+45 31 10 3073	78	jonas.brandt.073@example.test	1999-04-08	2023-07-08
-74	Josefine	Eriksen	+45 31 10 3074	79	josefine.eriksen.074@example.test	1971-11-07	2022-12-20
-75	Julie	Iversen	+45 31 10 3075	80	julie.iversen.075@example.test	1963-09-12	2022-04-02
-76	Kaj	Kristensen	+45 31 10 3076	81	kaj.kristensen.076@example.test	1973-02-13	2022-03-08
-77	Karen	Mikkelsen	+45 31 10 3077	82	karen.mikkelsen.077@example.test	1985-07-01	2022-11-29
-78	Karla	Pedersen	+45 31 10 3078	83	karla.pedersen.078@example.test	1982-10-03	2023-06-19
-79	Kasper	Skov	+45 31 10 3079	84	kasper.skov.079@example.test	1992-11-12	2022-08-16
-80	Kathrine	Winther	+45 31 10 3080	85	kathrine.winther.080@example.test	1965-11-29	2022-08-04
-81	Kim	Carlsen	+45 31 10 3081	86	kim.carlsen.081@example.test	2005-02-21	2023-09-27
-82	Kirsten	Frandsen	+45 31 10 3082	87	kirsten.frandsen.082@example.test	1997-10-26	2023-06-16
-83	Klara	Jakobsen	+45 31 10 3083	88	klara.jakobsen.083@example.test	1958-07-14	2023-04-04
-84	Kristian	Kristensen	+45 31 10 3084	89	kristian.kristensen.084@example.test	1977-08-26	2022-10-10
-85	Laura	Mikkelsen	+45 31 10 3085	90	laura.mikkelsen.085@example.test	1976-04-10	2022-12-15
-86	Lene	Petersen	+45 31 10 3086	91	lene.petersen.086@example.test	1981-09-10	2022-04-04
-87	Leo	Sørensen	+45 31 10 3087	92	leo.soerensen.087@example.test	1964-09-01	2022-05-02
-88	Liva	Østergaard	+45 31 10 3088	93	liva.oestergaard.088@example.test	1959-02-20	2023-09-03
-89	Lotte	Carlsen	+45 31 10 3089	94	lotte.carlsen.089@example.test	1977-05-04	2022-03-15
-90	Louise	Frandsen	+45 31 10 3090	95	louise.frandsen.090@example.test	1977-11-02	2022-03-15
-91	Mads	Jensen	+45 31 10 3091	96	mads.jensen.091@example.test	1989-07-03	2022-06-26
-92	Magnus	Krogh	+45 31 10 3092	97	magnus.krogh.092@example.test	1984-01-15	2023-06-04
-93	Malene	Mortensen	+45 31 10 3093	98	malene.mortensen.093@example.test	2000-09-28	2022-03-20
-94	Margrethe	Petersen	+45 31 10 3094	99	margrethe.petersen.094@example.test	1953-11-21	2023-06-01
-95	Marie	Sørensen	+45 31 10 3095	100	marie.soerensen.095@example.test	1962-01-20	2022-11-19
-96	Mette	Andersen	+45 31 10 3096	101	mette.andersen.096@example.test	1963-09-01	2022-01-20
-97	Mikkel	Christensen	+45 31 10 3097	102	mikkel.christensen.097@example.test	2003-10-23	2023-03-25
-98	Mille	Frederiksen	+45 31 10 3098	103	mille.frederiksen.098@example.test	1972-02-23	2022-07-09
-99	Morten	Jensen	+45 31 10 3099	104	morten.jensen.099@example.test	1967-12-02	2023-02-28
-100	Naja	Krogh	+45 31 10 3100	105	naja.krogh.100@example.test	1992-04-14	2023-06-25
+1	Ada	Andersen	+45 31103001	6	adaandersen1@hotmail.dk	1996-04-10	2023-07-04
+2	Agnes	Christensen	+45 31103002	7	ag002@gmail.com	1984-07-20	2023-07-20
+3	Aksel	Frederiksen	+45 31103003	8	aksedrengen@live.dk	1968-08-21	2023-03-30
+4	Albert	Jensen	+45 31103004	9	albert.jensen@hotmail.dk	1986-12-11	2022-10-10
+5	Alberte	Krogh	+45 31103005	10	alberte.jensen@hotmail.dk	1977-03-18	2022-12-29
+6	Alfred	Møller	+45 31103006	11	alfred.jensen@hotmail.dk	1964-02-20	2023-01-29
+7	Alma	Poulsen	+45 31103007	12	almapforthewin@windows.eu	1956-12-25	2022-02-03
+8	Amalie	Søndergaard	+45 31103008	13	soendergaard@hotmail.dk	2005-02-15	2022-06-20
+9	Amanda	Andersen	+45 31103009	14	aa@hotmail.dk	1963-09-20	2022-04-16
+10	Anders	Christensen	+45 31103010	15	andersogjosefine@yahoo.dk	1961-06-02	2022-08-20
+11	Andrea	Gregersen	+45 31103011	16	agregersen@hotmail.dk	1966-10-03	2022-01-15
+12	Ane	Jessen	+45 31103012	17	anemone@hotmail.dk	1996-12-16	2022-09-08
+13	Anna	Larsen	+45 31103013	18	annlar@gmail.com	1992-11-22	2022-07-25
+14	Anton	Møller	+45 31103014	19	antonertung@yahoo.com	1975-11-16	2022-06-10
+15	Arthur	Poulsen	+45 31103015	20	kong_arthur@gmail.no	1994-11-02	2022-05-17
+16	Astrid	Thomsen	+45 31103016	21	astridthomsen99@live.dk	2004-02-08	2023-01-17
+17	August	Bach	+45 31103017	22	augustceasarsalat@hotmail.it	1988-01-07	2022-08-20
+18	Augusta	Christiansen	+45 31103018	23	augustachrist@bishnu.net	1974-10-14	2022-10-25
+19	Axel	Gregersen	+45 31103019	24	legionabe@outlook.dk	1975-03-24	2022-07-08
+20	Bente	Jessen	+45 31103020	25	bentebent@outlook.dk	1952-06-02	2023-08-15
+21	Bent	Laursen	+45 31103021	26	b_laur@gmail.com	1953-09-04	2023-06-25
+22	Bertram	Nielsen	+45 31103022	27	berelsen@hotmail.dk	1967-06-12	2023-03-21
+23	Bettina	Rasmussen	+45 31103023	28	bettinamussen@gmail.com	1965-05-18	2023-01-24
+24	Birgit	Thomsen	+45 31103024	29	birgitthomsen55@yahoo.dk	1979-06-09	2023-05-19
+25	Bjørn	Bach	+45 31103025	30	bjoernbach@gmail.com	1993-08-02	2022-07-08
+26	Bo	Clausen	+45 31103026	31	bobobrille@gmail.com	1995-04-09	2023-09-07
+27	Bodil	Hansen	+45 31103027	32	bodil027@test.dk	1998-03-20	2022-10-30
+28	Camilla	Jørgensen	+45 31103028	33	camcam@gmail.com	1977-06-24	2023-08-19
+29	Caroline	Laursen	+45 31103029	34	carlaur9@gmail.com	1962-04-04	2023-05-03
+30	Cecilie	Nielsen	+45 31103030	35	c9@gmail.com	2003-04-09	2023-02-05
+31	Christian	Ravn	+45 31103031	36	ravnen@yahoo.dk	1973-05-22	2022-11-17
+32	Clara	Thorsen	+45 31103032	37	thorsen.clara@odin.nord	1994-04-10	2022-12-17
+33	Dagmar	Bech	+45 31103033	38	DagmarDaggry@gmail.com	1974-10-14	2022-06-22
+34	Dagny	Clausen	+45 31103034	39	dagnynat@gmail.com	1974-07-09	2023-01-21
+35	Daniel	Hansen	+45 31103035	40	shackkiller69@gmail.com	1975-03-05	2022-05-06
+36	David	Kjær	+45 31103036	41	elskedeogkjær@yahoo.dk	2002-07-07	2022-05-14
+37	Ditte	Lind	+45 31103037	42	troelsogditte@gmail.com	1952-08-11	2022-08-23
+38	Doris	Nørgaard	+45 31103038	43	viggoogdoris@gmail.com	1977-10-21	2022-04-14
+39	Ebba	Ravn	+45 31103039	44	ravnemor75@yahoo.dk	1972-04-12	2022-04-16
+40	Edith	Thorsen	+45 31103040	45	EdithThorsen@gmail.com	1988-07-18	2023-10-05
+41	Egil	Berg	+45 31103041	46	bergman@gmail.com	1990-03-04	2022-12-06
+42	Elena	Dahl	+45 31103042	47	bakkeogdahl@yahoo.dk	1957-12-16	2023-02-14
+43	Elias	Henriksen	+45 31103043	48	diskodreng@hotmail.com	1951-01-30	2022-11-13
+44	Ella	Kjær	+45 31103044	49	ellakjaer@gmail.com	1962-12-23	2023-06-06
+45	Emil	Lind	+45 31103045	50	emilstabil@live.dk	1971-02-06	2022-09-01
+46	Emily	Olesen	+45 31103046	51	olsenbandit@yahoo.dk	1957-09-28	2022-08-19
+47	Emma	Schmidt	+45 31103047	52	emselademad@hotmail.dk	1998-09-14	2022-05-07
+48	Erling	Toft	+45 31103048	53	erling2finger@gifted.com	1989-11-13	2022-09-01
+49	Ester	Berg	+45 31103049	54	esterbrolighed@gmail.com	1986-11-11	2022-11-14
+50	Felix	Dahl	+45 31103050	55	heldigfelix@yahoo.dk	1988-05-13	2023-08-18
+51	Finn	Holm	+45 31103051	56	finnsterboy@gmail.com	2004-10-24	2022-12-08
+52	Flemming	Knudsen	+45 31103052	57	flemming@knudsen.com	1991-06-07	2022-08-13
+53	Freja	Lund	+45 31103053	58	frejaaalund@gmail.com	1968-05-02	2022-12-12
+54	Frida	Olesen	+45 31103054	59	frida9000@gmail.com	1988-08-17	2023-07-03
+55	Gitte	Schmidt	+45 31103055	60	erdetgitte@jatak.dk	1993-11-02	2023-09-18
+56	Grethe	Vestergaard	+45 31103056	61	vestergaardgrethe@gmail.com	1956-01-30	2022-04-11
+57	Gustav	Bertelsen	+45 31103057	62	bertelsen22@gmail.com	1987-06-08	2022-09-03
+58	Hanna	Damgaard	+45 31103058	63	hannaloisedamgaard@gmail.com	1973-04-03	2023-04-13
+59	Hans	Holm	+45 31103059	64	dobbelth@gmail.com	1994-05-28	2022-10-19
+60	Helene	Knudsen	+45 31103060	65	heleneknudsen@gmail.com	1957-02-10	2022-10-23
+61	Helle	Madsen	+45 31103061	66	hellebaelle@yahoo.dk	1968-05-03	2023-09-15
+62	Henrik	Olsen	+45 31103062	67	henrioglone@gmail.com	1981-05-09	2022-04-12
+63	Ida	Simonsen	+45 31103063	68	idamodellen@smuk.dk	1972-07-11	2022-05-24
+64	Ingeborg	Vestergaard	+45 31103064	69	troligven@gmail.com	1973-09-03	2022-03-23
+65	Ingrid	Bertelsen	+45 31103065	70	lokalvaskenamager@hotmail.dk	1957-02-13	2022-05-26
+66	Isabella	Eriksen	+45 31103066	71	regndanserinde@gmail.com	1973-07-30	2023-05-05
+67	Ivan	Iversen	+45 31103067	72	ivan@apple.com	1973-12-30	2022-07-15
+68	Jakob	Koch	+45 31103068	73	kocktesten@pervers.dk	1968-10-28	2023-03-18
+69	Jarl	Madsen	+45 31103069	74	skyrimsjarl@hotmail.dk	1973-04-10	2022-01-04
+70	Jasmin	Olsen	+45 31103070	75	jasminstaeppe@aladin.sa	1974-01-14	2022-11-26
+71	Jens	Skov	+45 31103071	76	skovhugger29@gmail.com	1995-12-25	2023-10-03
+72	Johanne	Winther	+45 31103072	77	varmwinther@gmail.com	1998-05-02	2023-04-27
+73	Jonas	Brandt	+45 31103073	78	brandtaf@yahoo.dk	1999-04-08	2023-07-08
+74	Josefine	Eriksen	+45 31103074	79	josejose30@gmail.com	1971-11-07	2022-12-20
+75	Julie	Iversen	+45 31103075	80	dansklærer20@gmail.com	1963-09-12	2022-04-02
+76	Kaj	Kristensen	+45 31103076	81	kajkagemanden@gmail.dk	1973-02-13	2022-03-08
+77	Karen	Mikkelsen	+45 31103077	82	karenmikkelsen77@hotmail.se	1985-07-01	2022-11-29
+78	Karla	Pedersen	+45 31103078	83	karlakloak@gmail.dk	1982-10-03	2023-06-19
+79	Kasper	Skov	+45 31103079	84	kasperskovlunde@gmail.dk	1992-11-12	2022-08-16
+80	Kathrine	Winther	+45 31103080	85	danskepiger@gmail.dk	1965-11-29	2022-08-04
+81	Kim	Carlsen	+45 31103081	86	kimpossible02@gmail.dk	2005-02-21	2023-09-27
+82	Kirsten	Frandsen	+45 31103082	87	frandsenkirsten91@gmail.dk	1997-10-26	2023-06-16
+83	Klara	Jakobsen	+45 31103083	88	altkaklaras@gmail.dk	1958-07-14	2023-04-04
+84	Kristian	Kristensen	+45 31103084	89	kristianmandsted@yahoo.dk	1977-08-26	2022-10-10
+85	Laura	Mikkelsen	+45 31103085	90	lauramikkelsen@gmail.dk	1976-04-10	2022-12-15
+86	Lene	Petersen	+45 31103086	91	lenepetersen24@social.eu	1981-09-10	2022-04-04
+87	Leo	Sørensen	+45 31103087	92	leostjerne@gmail.dk	1964-09-01	2022-05-02
+88	Liva	Østergaard	+45 31103088	93	laengeliva@gmail.dk	1959-02-20	2023-09-03
+89	Lotte	Carlsen	+45 31103089	94	carlsenpågulvet@yahoo.dk	1977-05-04	2022-03-15
+90	Louise	Frandsen	+45 31103090	95	louisefrandsen@gmail.dk	1977-11-02	2022-03-15
+91	Mads	Jensen	+45 31103091	96	madsvinduspudser@gmail.dk	1989-07-03	2022-06-26
+92	Magnus	Krogh	+45 31103092	97	paakroghen@gmail.dk	1984-01-15	2023-06-04
+93	Malene	Mortensen	+45 31103093	98	malene.mortensen@gmail.dk	2000-09-28	2022-03-20
+94	Margrethe	Petersen	+45 31103094	99	sangtest@gmail.dk	1953-11-21	2023-06-01
+95	Marie	Sørensen	+45 31103095	100	kodeven@gmail.dk	1962-01-20	2022-11-19
+96	Mette	Andersen	+45 31103096	101	mandersen@gmail.dk	1963-09-01	2022-01-20
+97	Mikkel	Christensen	+45 31103097	102	mikisen@gmail.dk	2003-10-23	2023-03-25
+98	Mille	Frederiksen	+45 31103098	103	misosuppe@yahoo.dk	1972-02-23	2022-07-09
+99	Morten	Jensen	+45 31103099	104	mortenjensen77@gmail.dk	1967-12-02	2023-02-28
+100	Naja	Krogh	+45 31103100	105	najakrogh01@gmail.dk	1992-04-14	2023-06-25
 \.
 
 

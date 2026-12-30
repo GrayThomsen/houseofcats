@@ -12,8 +12,8 @@ http:
       {
         "first_name": "Bob",
         "last_name": "Kristoffersen",
-        "phone_number": "+4500003001",
-        "email": "seed.customer.001@example.test",
+        "phone_number": "+45 31103001",
+        "email": "adaandersen1@hotmail.dk",
         "birthday_date": "1996-04-09T22:00:00.000Z",
         "address": {
           "city": "Roskilde",
