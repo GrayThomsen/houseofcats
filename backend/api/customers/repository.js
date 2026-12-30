@@ -1,6 +1,12 @@
-import { pool } from "../../db.js";
+import {pool} from "../../db.js";
 
-export const getAllCustomers = async ({ search, under18, isBlacklisted, page = 1, pageSize = 9 }) => {
+export const getAllCustomers = async ({
+  search,
+  under18,
+  isBlacklisted,
+  page = 1,
+  pageSize = 9,
+}) => {
   const offset = (page - 1) * pageSize;
 
   const where = /* SQL */ `
@@ -20,7 +26,10 @@ export const getAllCustomers = async ({ search, under18, isBlacklisted, page = 1
   const filterValues = [search || null, under18 ?? null, isBlacklisted ?? null];
 
   const [countResult, data] = await Promise.all([
-    pool.query(/* SQL */ `SELECT COUNT(*)::integer AS total ${where}`, filterValues),
+    pool.query(
+      /* SQL */ `SELECT COUNT(*)::integer AS total ${where}`,
+      filterValues,
+    ),
     pool.query(
       /* SQL */ `SELECT
         c.id,
@@ -62,7 +71,7 @@ export const getAllCustomers = async ({ search, under18, isBlacklisted, page = 1
 };
 
 export const createCustomer = async (customer) => {
-  const { address } = customer;
+  const {address} = customer;
 
   const data = await pool.query(
     /* SQL */ `WITH new_address AS (
@@ -116,12 +125,15 @@ export const getCustomerById = async (id) => {
 };
 
 export const deleteCustomer = async (id) => {
-  const data = await pool.query(/* SQL */ `DELETE FROM customers WHERE id = $1  RETURNING *`, [id]);
+  const data = await pool.query(
+    /* SQL */ `DELETE FROM customers WHERE id = $1  RETURNING *`,
+    [id],
+  );
   return data.rows;
 };
 
 export const updateCustomer = async (id, customer) => {
-  const { address, ...fields } = customer;
+  const {address, ...fields} = customer;
   const data = await pool.query(
     /*SQL */
     `WITH updated_customer AS (
