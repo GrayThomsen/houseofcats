@@ -73,10 +73,7 @@ const rescueSelect = /* SQL */ `
   LEFT JOIN locations ON locations.id = r.fk_location_id
   LEFT JOIN rescues dependant ON dependant.id = r.fk_dependant_on_other_rescue_id`;
 
-const flattenRescue = ({
-  subtype,
-  ...rescue
-}) => ({...rescue, ...subtype});
+const flattenRescue = ({subtype, ...rescue}) => ({...rescue, ...subtype});
 
 export const getAllRescues = async ({
   search,
@@ -258,8 +255,7 @@ export const deleteRescue = async (id) => {
     return result.rows[0];
   } catch (error) {
     if (
-      getDatabaseErrorType(error) ===
-      DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION
+      getDatabaseErrorType(error) === DATABASE_ERROR_TYPES.FOREIGN_KEY_VIOLATION
     ) {
       error.statusCode = 409;
       error.message = "Rescue is referenced by other records";
