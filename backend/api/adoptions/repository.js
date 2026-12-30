@@ -169,6 +169,26 @@ export const hasRecentAdoption = async (customerId) => {
   return data.rows[0].has_recent_adoption;
 };
 
+export const customerHasAdoptedRescueCantWithOtherAnimals = async (
+  customerId,
+) => {
+  const data = await pool.query(
+    /* SQL */ `SELECT EXISTS (
+       SELECT 1
+       FROM public.adoptions AS a
+       JOIN public.rescues AS r ON r.id = a.fk_rescue_id
+       JOIN public.statuses AS s ON s.id = a.fk_status_id
+       WHERE a.fk_customer_id = $1
+         AND s.title ILIKE 'adopteret'
+         AND s.end_date IS NULL
+         AND r.other_animals = FALSE
+     ) AS customer_has_adopted_rescue_cant_with_other_animals`,
+    [customerId],
+  );
+
+  return data.rows[0].customer_has_adopted_rescue_cant_with_other_animals;
+};
+
 export const isCustomerBlacklisted = async (customerId) => {
   const data = await pool.query(
     /* SQL */ `SELECT EXISTS (
