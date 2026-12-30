@@ -81,29 +81,38 @@ button {
   margin-bottom: 1rem;
 }
 
-.blackButton {
+.blackButton,
+.whiteButton {
   display: inline-flex;
-  min-width: 108px;
-  padding: 4px 12px;
+  padding: 0.5rem 1rem;
   justify-content: center;
   align-items: center;
   height: fit-content;
-  gap: 10px;
-  border-radius: var(--radius-small);
+  border: 1px solid #000;
+  border-radius: 0.5rem;
   background: var(--black);
-  box-shadow:
-    0 26px 7px 0 rgba(0, 0, 0, 0),
-    0 17px 7px 0 rgba(0, 0, 0, 0.01),
-    0 9px 6px 0 rgba(0, 0, 0, 0.05),
-    0 4px 4px 0 rgba(0, 0, 0, 0.09),
-    0 1px 2px 0 rgba(0, 0, 0, 0.1);
-
-  color: #fff;
-  font-family: Gilroy;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 600;
+  color: var(--white);
+  font-family: var(--primary-font);
+  font-size: 0.625rem;
+  font-weight: 700;
   line-height: normal;
+  cursor: pointer;
+  text-transform: capitalize;
+}
+
+.blackButton {
+  background: var(--black);
+  color: var(--white);
+}
+
+.whiteButton {
+  background: var(--white);
+  color: var(--black);
+}
+
+.blackButton:disabled,
+.whiteButton:disabled {
+  opacity: 0.4;
 }
 
 .inputField {
