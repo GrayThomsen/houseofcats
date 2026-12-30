@@ -1,45 +1,71 @@
-import {pool} from "../../db.js";
+import { pool } from "../../db.js";
 
-export const getAllCustomers = async ({search, under18, isBlacklisted}) => {
-  const data = await pool.query(
-    `SELECT
-  c.id,
-  c.first_name,
-  c.last_name,
-  c.phone_number,
-  c.email,
-  c.birthday_date,
-  c.created_at_date,
-  b.fk_customer_id IS NOT NULL AS is_blacklisted,
-  jsonb_build_object(
-    'street', a.street,
-    'house_number', a.house_number,
-    'floor', a.floor,
-    'door', a.door,
-    'post_code', a.post_code,
-    'city', a.city,
-    'country', a.country
-  ) AS address
-FROM customers AS c
-JOIN addresses AS a ON c.fk_address_id = a.id
-LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
-WHERE ($1::text IS NULL
-  OR concat_ws(' ', c.first_name, c.last_name) ILIKE '%' || $1 || '%'
-  OR c.email ILIKE '%' || $1 || '%'
-  OR c.phone_number ILIKE '%' || $1 || '%')
-AND ($2::boolean IS NULL OR (c.birthday_date > CURRENT_DATE - INTERVAL '18 years') = $2)
-AND ($3::boolean IS NULL OR (b.fk_customer_id IS NOT NULL) = $3)`,
-    [search || null, under18 ?? null, isBlacklisted ?? null],
-  );
+export const getAllCustomers = async ({ search, under18, isBlacklisted, page = 1, pageSize = 9 }) => {
+  const offset = (page - 1) * pageSize;
 
-  return data.rows;
+  const where = /* SQL */ `
+    FROM customers AS c
+    JOIN addresses AS a ON c.fk_address_id = a.id
+    LEFT JOIN blacklist AS b ON b.fk_customer_id = c.id
+    WHERE ($1::text IS NULL
+      OR concat_ws(' ', c.first_name, c.last_name) ILIKE '%' || $1 || '%'
+      OR c.email ILIKE '%' || $1 || '%'
+      OR c.phone_number ILIKE '%' || $1 || '%')
+    AND ($2::boolean IS NULL
+      OR (c.birthday_date > CURRENT_DATE - INTERVAL '18 years') = $2)
+    AND ($3::boolean IS NULL
+      OR (b.fk_customer_id IS NOT NULL) = $3)
+  `;
+
+  const filterValues = [search || null, under18 ?? null, isBlacklisted ?? null];
+
+  const [countResult, data] = await Promise.all([
+    pool.query(/* SQL */ `SELECT COUNT(*)::integer AS total ${where}`, filterValues),
+    pool.query(
+      /* SQL */ `SELECT
+        c.id,
+        c.first_name,
+        c.last_name,
+        c.phone_number,
+        c.email,
+        c.birthday_date,
+        c.created_at_date,
+        b.reason AS blacklist_reason,
+        b.fk_customer_id IS NOT NULL AS is_blacklisted,
+        jsonb_build_object(
+          'street', a.street,
+          'house_number', a.house_number,
+          'floor', a.floor,
+          'door', a.door,
+          'post_code', a.post_code,
+          'city', a.city,
+          'country', a.country
+        ) AS address
+       ${where}
+       ORDER BY c.id
+       LIMIT $4 OFFSET $5`,
+      [...filterValues, pageSize, offset],
+    ),
+  ]);
+
+  const total = countResult.rows[0].total;
+
+  return {
+    customers: data.rows,
+    pagination: {
+      page,
+      pageSize,
+      total,
+      totalPages: Math.ceil(total / pageSize),
+    },
+  };
 };
 
 export const createCustomer = async (customer) => {
-  const {address} = customer;
+  const { address } = customer;
 
   const data = await pool.query(
-    `WITH new_address AS (
+    /* SQL */ `WITH new_address AS (
       INSERT INTO addresses (street, house_number, floor, door, post_code, city, country)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING id
@@ -69,7 +95,7 @@ export const createCustomer = async (customer) => {
 
 export const getCustomerById = async (id) => {
   const data = await pool.query(
-    `SELECT c.*,
+    /* SQL */ `SELECT c.*,
       b.fk_customer_id IS NOT NULL AS is_blacklisted,
       jsonb_build_object(
         'street', a.street,
@@ -90,15 +116,12 @@ export const getCustomerById = async (id) => {
 };
 
 export const deleteCustomer = async (id) => {
-  const data = await pool.query(
-    `DELETE FROM customers WHERE id = $1  RETURNING *`,
-    [id],
-  );
+  const data = await pool.query(/* SQL */ `DELETE FROM customers WHERE id = $1  RETURNING *`, [id]);
   return data.rows;
 };
 
 export const updateCustomer = async (id, customer) => {
-  const {address, ...fields} = customer;
+  const { address, ...fields } = customer;
   const data = await pool.query(
     /*SQL */
     `WITH updated_customer AS (
