@@ -5,7 +5,7 @@ import ConfirmationPopup from "./ConfirmationPopup.jsx";
 
 // import Button from "./Button.jsx";
 
-export default function CustomersList({customers, onDelete, onEdit}) {
+export default function CustomersList({ customers, onDelete, onEdit, onBlacklist }) {
   const [customerToDelete, setCustomerToDelete] = useState(null);
 
   if (customers.length === 0) {
@@ -22,6 +22,15 @@ export default function CustomersList({customers, onDelete, onEdit}) {
           <h2 className="font-normal">
             {customer.first_name} {customer.last_name}
           </h2>
+          {customer.is_blacklisted && (
+            <span tabIndex={0} className="group relative w-fit rounded border border-red-400 bg-red-100 px-2 py-1 text-sm text-red-800">
+              På blacklist
+              <span className="absolute left-0 top-8 z-10 hidden w-48 rounded bg-black p-2 text-white group-hover:block group-focus:block">
+                {customer.blacklist_reason || "Ingen begrundelse angivet"}
+              </span>
+            </span>
+          )}
+
           <span>{customer.email}</span>
           <span>Telefon: {customer.phone_number}</span>
           <span>
@@ -33,7 +42,7 @@ export default function CustomersList({customers, onDelete, onEdit}) {
             , {customer.address.post_code} {customer.address.city},{" "}
             {customer.address.country}
           </span>
-          <span>Fødselsdato: {customer.birthday}</span>
+          <span>Fødselsdato: {customer.birthday_date}</span>
           <span>Oprettet: {customer.created_at_date}</span>
           <button
             type="button"

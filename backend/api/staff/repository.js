@@ -2,14 +2,48 @@
 import { pool } from "../../db.js";
 
 // GET all staff
-export async function getAllStaff() {
-  const result = await pool.query(/*sql*/ `SELECT staff.*,
-    roles.title AS role_title,
-    locations.name AS location_name
+export async function getAllStaff({ search, page = 1, pageSize = 9 }) {
+  const offset = (page - 1) * pageSize;
+
+  const fromWhere = /* SQL */ `
     FROM staff
     JOIN roles ON roles.id = staff.fk_role_id
-    JOIN locations ON locations.id = staff.fk_location_id`);
-  return result.rows;
+    JOIN locations ON locations.id = staff.fk_location_id
+    WHERE (
+      $1::text IS NULL
+      OR staff.first_name ILIKE '%' || $1 || '%'
+      OR staff.last_name ILIKE '%' || $1 || '%'
+      OR roles.title ILIKE '%' || $1 || '%'
+      OR locations.name ILIKE '%' || $1 || '%'
+    )
+  `;
+
+  const filterValues = [search || null];
+
+  const [countResult, data] = await Promise.all([
+    pool.query(/* SQL */ `SELECT COUNT(*)::integer AS total ${fromWhere}`, filterValues),
+    pool.query(
+      /* SQL */ `SELECT staff.*,
+        roles.title AS role_title,
+        locations.name AS location_name
+       ${fromWhere}
+       ORDER BY staff.id
+       LIMIT $2 OFFSET $3`,
+      [...filterValues, pageSize, offset],
+    ),
+  ]);
+
+  const total = countResult.rows[0].total;
+
+  return {
+    staff: data.rows,
+    pagination: {
+      page,
+      pageSize,
+      total,
+      totalPages: Math.ceil(total / pageSize),
+    },
+  };
 }
 
 // GET specific staff

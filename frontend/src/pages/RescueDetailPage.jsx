@@ -41,7 +41,7 @@ function InfoList({items}) {
           className="flex justify-between gap-4 border-b border-slate-200 py-2"
         >
           <dt className="text-slate-600">{label}</dt>
-          <dd className="text-right font-medium">
+          <dd className="text-right font-medium capitalize">
             {value === "" || value === null || value === undefined
               ? "Ikke angivet"
               : value}
