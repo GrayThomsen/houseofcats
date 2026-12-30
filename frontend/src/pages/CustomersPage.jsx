@@ -1,8 +1,8 @@
-import {useEffect, useState} from "react";
-import CustomersList from "../CustomersList.jsx";
-import CreateCustomerModal from "../CreateCustomerModal.jsx";
-import UpdateCustomerModal from "../UpdateCustomerModal.jsx";
-import SearchBar from "../SearchBar.jsx";
+import { useEffect, useState } from "react";
+import CustomersList from "../components/CustomersList.jsx";
+import CreateCustomerModal from "../components/CreateCustomerModal.jsx";
+import UpdateCustomerModal from "../components/UpdateCustomerModal.jsx";
+import SearchBar from "../components/SearchBar.jsx";
 import { useSearchParams } from "react-router";
 
 // Til test af ConfirmationPopup.jsx
@@ -113,13 +113,7 @@ export default function CustomersPage() {
       <div className="mb-6">
         <h1>Kunder</h1>
 
-        <SearchBar
-          key={search}
-          initialSearch={search}
-          onSearch={handleSearch}
-          label="Søg på navn, e-mail eller telefonnummer"
-          placeholder="Søg efter navn, e-mail eller telefonnummer..."
-        />
+        <SearchBar key={search} initialSearch={search} onSearch={handleSearch} label="Søg på navn, e-mail eller telefonnummer" placeholder="Søg efter navn, e-mail eller telefonnummer..." />
 
         <button type="button" onClick={() => setCreateModalOpen(true)} className="rounded-lg border border-black bg-black px-4 py-2 text-white">
           Opret ny kunde
@@ -139,20 +133,12 @@ export default function CustomersPage() {
 
       {deleteError && <p role="alert">Fejl ved sletning: {deleteError}</p>}
 
-      {!loading && !error && customers.length === 0 && (
-        <p>{search.trim() ? `Ingen kunder matcher "${search.trim()}".` : "Der er ingen kunder at vise."}</p>
-      )}
+      {!loading && !error && customers.length === 0 && <p>{search.trim() ? `Ingen kunder matcher "${search.trim()}".` : "Der er ingen kunder at vise."}</p>}
 
-      {!loading && !error && customers.length > 0 && (
-        <CustomersList customers={customers} onDelete={handleDeleteCustomer} onEdit={setCustomerToEdit} />
-      )}
+      {!loading && !error && customers.length > 0 && <CustomersList customers={customers} onDelete={handleDeleteCustomer} onEdit={setCustomerToEdit} />}
       {pagination && pagination.totalPages > 1 && (
         <nav aria-label="Sidenavigation" className="mt-6 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={() => changePage(page - 1)}
-            disabled={loading || page === 1}
-            className="rounded-lg border border-black bg-white px-4 py-2 disabled:opacity-40">
+          <button type="button" onClick={() => changePage(page - 1)} disabled={loading || page === 1} className="rounded-lg border border-black bg-white px-4 py-2 disabled:opacity-40">
             Forrige
           </button>
 
@@ -160,11 +146,7 @@ export default function CustomersPage() {
             Side {pagination.page} af {pagination.totalPages}
           </span>
 
-          <button
-            type="button"
-            onClick={() => changePage(page + 1)}
-            disabled={loading || page >= pagination.totalPages}
-            className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-40">
+          <button type="button" onClick={() => changePage(page + 1)} disabled={loading || page >= pagination.totalPages} className="rounded-lg border border-black bg-black px-4 py-2 text-white disabled:opacity-40">
             Næste
           </button>
         </nav>
